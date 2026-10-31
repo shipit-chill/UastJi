@@ -1,0 +1,88 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(cuid())
+  email          String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  password       String
+  telegramChatId String?  @unique
+  clients        Client[]
+
+  @@index([email])
+  @@map("user")
+}
+
+model Client {
+  id          String       @id @default(cuid())
+  ownerId     String
+  owner       User         @relation(fields: [ownerId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  phone       String?
+  memberships Membership[]
+  sessions    Session[]    @relation("ClientSessions")
+  purchases   Purchase[]   @relation("ClientPurchases")
+
+  @@unique([ownerId, phone])
+  @@index([ownerId])
+  @@map("client")
+}
+
+model Membership {
+  id       String @id @default(cuid())
+  clientId String
+  client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
+
+  totalSessions     Int
+  remainingSessions Int
+  createdAt         DateTime   @default(now())
+  expiresAt         DateTime
+  sessions          Session[]  @relation("MembershipSessions")
+  purchases         Purchase[] @relation("MembershipPurchases")
+
+  @@map("membership")
+}
+
+model Session {
+  id           String     @id @default(cuid())
+  clientId     String
+  membershipId String
+  createdAt    DateTime   @default(now())
+  date         DateTime
+  membership   Membership @relation("MembershipSessions", fields: [membershipId], references: [id], onDelete: Cascade)
+  client       Client     @relation("ClientSessions", fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("session")
+}
+
+model Purchase {
+  id           String     @id @default(cuid())
+  clientId     String
+  client       Client     @relation("ClientPurchases", fields: [clientId], references: [id], onDelete: Cascade)
+  membershipId String
+  membership   Membership @relation("MembershipPurchases", fields: [membershipId], references: [id], onDelete: Cascade) // Purchase ссылается на Membership, который он создал
+  createdAt    DateTime   @default(now())
+
+  @@index([clientId])
+  @@map("purchase")
+}
+
+// статус абонемента (ACTIVE/EXPIRED/DEPLETED) вычисляется
+// хелпером getMembershipStatus(membership) на основе 
+// remainingSessions и expiresAt. В БД не хранится, 
+// чтобы избежать рассинхрона.

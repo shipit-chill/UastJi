@@ -43,3 +43,14 @@ next-env.d.ts
 
 # md files
 QUESTS.md
+node_modules/
+dist/
+.env
+
+/src/generated/prisma
+
+/src/generated/prisma
+
+/src/generated/prisma
+
+/src/generated/prisma
