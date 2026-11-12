@@ -1,4 +1,5 @@
 export type RegistrationFieldErrors = {
+  name?: string[];
   email?: string[];
   password?: string[];
 };

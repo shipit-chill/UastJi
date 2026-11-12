@@ -1,8 +1,9 @@
 "use client";
 
-import { useActionState } from "react";
+import { useEffect, useActionState } from "react";
 import { registrationAccount } from "./actions";
-import ErrorNotification from "../components/Error";
+import Button from "../components/Button";
+import { useErrorNotifications } from "../components/NotificationProvider";
 import { initialRegistrationState } from "./types";
 
 const RegistrationForm = () => {
@@ -10,8 +11,15 @@ const RegistrationForm = () => {
     registrationAccount,
     initialRegistrationState,
   );
+  const { showError } = useErrorNotifications();
+
+  useEffect(() => {
+    if (!state.success) {
+      showError(state.error);
+    }
+  }, [state, showError]);
   return (
-    <form className="mt-6 space-y-4" action={formAction}>
+    <form className="mt-6 space-y-4" action={formAction} noValidate>
       <div className="space-y-1.5">
         <label
           htmlFor="email"
@@ -24,12 +32,11 @@ const RegistrationForm = () => {
           name="email"
           type="email"
           autoComplete="email"
-          required
           placeholder="you@example.com"
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         />
         {state.fieldErrors.email && (
-          <div id="password-error" className="text-sm text-red-600">
+          <div id="email-error" className="text-sm text-red-600">
             {state.fieldErrors.email.map((text, i) => {
               return (
                 <p key={`#id-${i}-${text.length}-${text.length - i}`}>{text}</p>
@@ -39,7 +46,7 @@ const RegistrationForm = () => {
         )}
       </div>
 
-      {/* <div className="space-y-1.5">
+      <div className="space-y-1.5">
         <label
           htmlFor="name"
           className="block text-sm font-medium text-slate-700"
@@ -51,20 +58,21 @@ const RegistrationForm = () => {
           name="name"
           type="text"
           autoComplete="name"
-          required
           placeholder="Ваше имя"
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         />
         {state.fieldErrors.name && (
-          <span id="password-error" className="text-sm text-red-600">
+          <div id="name-error" className="text-sm text-red-600">
             {state.fieldErrors.name.map((text, i) => {
               return (
-                <p key={`#id-${i}-${text.length}-${text.length - i}`}>{text}</p>
+                <p key={`#name-${i}-${text.length}-${text.length - i}`}>
+                  {text}
+                </p>
               );
             })}
-          </span>
+          </div>
         )}
-      </div> */}
+      </div>
 
       <div className="space-y-1.5">
         <label
@@ -78,8 +86,6 @@ const RegistrationForm = () => {
           name="password"
           type="password"
           autoComplete="new-password"
-          minLength={8}
-          required
           placeholder="••••••••"
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         />
@@ -94,14 +100,9 @@ const RegistrationForm = () => {
         )}
       </div>
 
-      <button
-        type="submit"
-        className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/40"
-      >
+      <Button type="submit" fullWidth loading={isPending}>
         Зарегистрироваться
-      </button>
-
-      {!state.success && <ErrorNotification message={state.error ?? null} />}
+      </Button>
     </form>
   );
 };

@@ -1,19 +1,25 @@
 "use client";
-
-import { useActionState } from "react";
+import { useEffect, useActionState } from "react";
 import { loginIntoAccount } from "./actions";
-import ErrorNotification from "../components/Error";
+import Button from "../components/Button";
+import { useErrorNotifications } from "../components/NotificationProvider";
 import { initialLoginState } from "./types";
-import { signInWithCredentials } from "@/actions/sign-in";
 
 const LoginForm = () => {
   const [state, formAction, isPending] = useActionState(
     loginIntoAccount,
     initialLoginState,
   );
+  const { showError } = useErrorNotifications();
+
+  useEffect(() => {
+    if (!state.success) {
+      showError(state.error);
+    }
+  }, [state, showError]);
 
   return (
-    <form className="mt-6 space-y-4" action={formAction}>
+    <form className="mt-6 space-y-4" action={formAction} noValidate>
       <div className="space-y-1.5">
         <label
           htmlFor="email"
@@ -26,14 +32,15 @@ const LoginForm = () => {
           name="email"
           type="email"
           autoComplete="email"
-          required
           placeholder="you@example.com"
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         />
         {state.fieldErrors.email && (
-          <p id="email-error" className="text-sm text-red-600">
-            {state.fieldErrors.email}
-          </p>
+          <div id="email-error" className="text-sm text-red-600">
+            {state.fieldErrors.email.map((item, i) => {
+              return <p key={i}>{item}</p>;
+            })}
+          </div>
         )}
       </div>
 
@@ -49,27 +56,21 @@ const LoginForm = () => {
           name="password"
           type="password"
           autoComplete="current-password"
-          minLength={8}
-          required
           placeholder="••••••••"
           className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         />
         {state.fieldErrors.password && (
-          <p id="password-error" className="text-sm text-red-600">
-            {state.fieldErrors.password}
-          </p>
+          <div id="password-error" className="text-sm text-red-600">
+            {state.fieldErrors.password.map((item, i) => {
+              return <p key={i}>{item}</p>;
+            })}
+          </div>
         )}
       </div>
 
-      <button
-        type="submit"
-        className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:cursor-default cursor-pointer"
-        disabled={isPending}
-      >
+      <Button type="submit" fullWidth loading={isPending}>
         {isPending ? "Вход…" : "Войти"}
-      </button>
-
-      {!state.success && <ErrorNotification message={state.error ?? null} />}
+      </Button>
     </form>
   );
 };

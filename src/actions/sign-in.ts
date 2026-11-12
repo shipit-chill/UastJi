@@ -9,7 +9,8 @@ export async function signInWithCredentials(email: string, password: string) {
       where: { email },
     });
 
-    if (!existingUser) return { success: false, error: "Нет пользователя." };
+    if (!existingUser)
+      return { success: false, error: "Неверный email или пароль" };
 
     await signIn("credentials", {
       email,
@@ -17,7 +18,9 @@ export async function signInWithCredentials(email: string, password: string) {
       redirect: false,
     });
     return { success: true };
-  } catch (error: any) {
+  } catch (error) {
+    console.error(error);
+
     if (error instanceof AuthError) {
       if (error.type === "CredentialsSignin") {
         return { success: false, error: "Неверный email или пароль" };

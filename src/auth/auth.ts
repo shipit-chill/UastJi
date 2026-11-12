@@ -34,9 +34,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         return {
+          name: user.name,
           id: user.id,
           email: user.email,
           createdAt: user.createdAt,
+          updatedAt: user.updatedAt,
           telegramChatId: user.telegramChatId,
         };
       },

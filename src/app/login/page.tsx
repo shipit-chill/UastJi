@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import LoginForm from "./LoginForm";
+import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Вход",
 };
-
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
@@ -17,7 +17,10 @@ export default function LoginPage() {
           <p className="text-sm text-slate-500">Войдите в свой аккаунт</p>
         </header>
 
-        <LoginForm />
+        <Suspense fallback={<div>Загрузка формы...</div>}>
+          <LoginForm />
+        </Suspense>
+
         <p className="mt-6 text-center text-sm text-slate-500">
           Нет аккаунта?
           <Link

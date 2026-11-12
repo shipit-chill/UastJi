@@ -21,6 +21,7 @@ export const loginIntoAccount = async function (
       ...initialLoginState,
       success: false,
       fieldErrors,
+      error:"Ошибка валидации данных формы."
     };
   }
 
@@ -37,9 +38,8 @@ export const loginIntoAccount = async function (
         error: result?.error || "Неверный логин или пароль",
       };
     }
-
- 
-  } catch (error: any) {
+  } catch (error) {
+    console.error(error);
     return {
       ...initialLoginState,
       success: false,
