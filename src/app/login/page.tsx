@@ -1,11 +1,18 @@
 import Link from "next/link";
-import { Suspense } from "react";
-import LoginForm from "./LoginForm";
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import UniversalForm, { FormState } from "@/app/components/UniversalForm";
+import { loginIntoAccount } from "./actions";
+import { loginFields } from "./fields";
 
 export const metadata: Metadata = {
   title: "Вход",
 };
+export const initialLoginState: FormState = {
+  success: true,
+  error: null,
+  fieldErrors: {},
+};
+
 export default function LoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
@@ -17,9 +24,14 @@ export default function LoginPage() {
           <p className="text-sm text-slate-500">Войдите в свой аккаунт</p>
         </header>
 
-        <Suspense fallback={<div>Загрузка формы...</div>}>
-          <LoginForm />
-        </Suspense>
+        <UniversalForm
+          action={loginIntoAccount}
+          initialState={initialLoginState}
+          fields={loginFields}
+          submitLabel="Войти"
+          pendingLabel="Вход…"
+          className="mt-6 space-y-4"
+        />
 
         <p className="mt-6 text-center text-sm text-slate-500">
           Нет аккаунта?

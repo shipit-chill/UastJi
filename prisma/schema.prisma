@@ -18,8 +18,8 @@ model User {
    name      String @default("Неизвестно")
 
   email          String   @unique
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  createdAt      DateTime  @db.Date @default(now())
+  updatedAt      DateTime @db.Date @updatedAt
   password       String
   telegramChatId String?  @unique
   clients        Client[]
@@ -33,8 +33,8 @@ model Client {
    name      String  @default("Неизвестно")
   ownerId     String
   owner       User         @relation(fields: [ownerId], references: [id])
-  createdAt   DateTime     @default(now())
-  updatedAt   DateTime     @updatedAt
+  createdAt   DateTime   @db.Date   @default(now())
+  updatedAt   DateTime    @db.Date @updatedAt
   phone       String?
   memberships Membership[]
   sessions    Session[]    @relation("ClientSessions")
@@ -52,8 +52,8 @@ model Membership {
 
   totalSessions     Int
   remainingSessions Int
-  createdAt         DateTime   @default(now())
-  expiresAt         DateTime
+  createdAt         DateTime  @db.Date  @default(now())
+  expiresAt         DateTime @db.Date
   sessions          Session[]  @relation("MembershipSessions")
   purchases         Purchase[] @relation("MembershipPurchases")
 
@@ -64,8 +64,8 @@ model Session {
   id           String     @id @default(cuid())
   clientId     String
   membershipId String
-  createdAt    DateTime   @default(now())
-  date         DateTime
+  createdAt    DateTime  @db.Date  @default(now())
+  date         DateTime @db.Date
   membership   Membership @relation("MembershipSessions", fields: [membershipId], references: [id], onDelete: Cascade)
   client       Client     @relation("ClientSessions", fields: [clientId], references: [id], onDelete: Cascade)
 
@@ -79,7 +79,7 @@ model Purchase {
   client       Client     @relation("ClientPurchases", fields: [clientId], references: [id], onDelete: Cascade)
   membershipId String
   membership   Membership @relation("MembershipPurchases", fields: [membershipId], references: [id], onDelete: Cascade) // Purchase ссылается на Membership, который он создал
-  createdAt    DateTime   @default(now())
+  createdAt    DateTime @db.Date   @default(now())
 
   @@index([clientId])
   @@map("purchase")

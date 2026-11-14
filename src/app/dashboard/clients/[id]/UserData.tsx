@@ -1,0 +1,36 @@
+import getData from "./getData";
+import { notFound } from "next/navigation";
+import { formattedDate } from "@/app/utils/date";
+import ClientInfo from "./components/ClientInfo";
+import MembershipsSection from "./components/MembershipsSection";
+import SessionsSection from "./components/SessionsSection";
+import PurchasesSection from "./components/PurchasesSection";
+
+const UserData = async ({ id }: { id: string }) => {
+  const { data, success } = await getData(id);
+  if (!success) {
+    notFound();
+  }
+
+  if (!data) {
+    notFound();
+  }
+
+  const { client, membership, session, purchase } = data;
+  const createdDate = formattedDate(client?.createdAt);
+
+  return (
+    <div className="space-y-6">
+      <ClientInfo client={client} createdDate={createdDate} />
+
+      <MembershipsSection membership={membership} clientId={id} />
+
+      <div className="grid gap-6 lg:grid-cols-2">
+        <SessionsSection session={session} />
+        <PurchasesSection purchase={purchase} />
+      </div>
+    </div>
+  );
+};
+
+export default UserData;
