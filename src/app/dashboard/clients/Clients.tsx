@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/requireUser";
+import Link from "next/link";
 import prisma from "~/lib/prisma";
 
 const Clients = async () => {
@@ -67,6 +68,12 @@ const Clients = async () => {
 
             <p className="text-xs text-slate-400 sm:text-right">
               Добавлен: {formattedDate}
+            </p>
+
+            <p className="text-xs text-blue-600 sm:text-right hover:text-blue-300">
+              <Link href={`/dashboard/clients/${item.id}`}>
+                Перейти в профиль клиента
+              </Link>
             </p>
           </li>
         );
