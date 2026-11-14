@@ -23,7 +23,7 @@ const Clients = async () => {
 
   return (
     <>
-      {listClients.map((item) => {
+      {listClients.toReversed().map((item) => {
         const formattedDate = item.createdAt
           ? new Date(item.createdAt).toLocaleDateString("ru-RU", {
               year: "numeric",

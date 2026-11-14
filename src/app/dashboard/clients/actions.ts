@@ -1,14 +1,15 @@
 "use server";
 
 import { createClientSchema } from "@/schema/zod";
-import { CreateClientsState, initialCreateClientsState } from "./types";
+import { initialCreateClientsState } from "./types";
 import { flattenError } from "zod/v4/core";
 import { requireUser } from "@/lib/requireUser";
 import prisma from "~/lib/prisma";
 import { revalidatePath } from "next/cache";
+import { FormState } from "@/app/components/UniversalForm";
 
 export const createClient = async (
-  prevState: CreateClientsState,
+  prevState: FormState,
   formuser: FormData,
 ) => {
   const name = formuser.get("name") as string;
@@ -43,7 +44,7 @@ export const createClient = async (
     await prisma.client.create({
       data: {
         name,
-        phone: phone === null || phone.length === 0 ? undefined : phone,
+        phone: parsed.data.phone,
         ownerId: user?.id,
       },
     });

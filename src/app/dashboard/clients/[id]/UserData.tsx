@@ -23,7 +23,7 @@ const UserData = async ({ id }: { id: string }) => {
     <div className="space-y-6">
       <ClientInfo client={client} createdDate={createdDate} />
 
-      <MembershipsSection membership={membership} />
+      <MembershipsSection membership={membership} clientId={id} />
 
       <div className="grid gap-6 lg:grid-cols-2">
         <SessionsSection session={session} />

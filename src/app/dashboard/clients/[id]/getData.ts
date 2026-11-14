@@ -1,14 +1,20 @@
 import { requireUser } from "@/lib/requireUser";
-import { notFound } from "next/navigation";
 import prisma from "~/lib/prisma";
 
 const getData = async (id: string) => {
   try {
-    const { data, success } = await requireUser();
+    const { data } = await requireUser();
 
-    const client = await prisma.client.findUnique({
+    const client = await prisma.client.findFirst({
       where: { id, ownerId: data?.id },
     });
+
+    if (!client)
+      return {
+        data: null,
+        success: false,
+        error: "Запрещен вход.",
+      };
 
     const [membership, session, purchase] = await prisma.$transaction([
       prisma.membership.findMany({

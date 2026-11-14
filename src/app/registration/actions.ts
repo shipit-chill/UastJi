@@ -1,12 +1,12 @@
 "use server";
 
 import { registrationSchema } from "@/schema/zod";
-import { initialRegistrationState, RegistrationState } from "./types";
 import { flattenError } from "zod/v4/core";
 import prisma from "~/lib/prisma";
 import { saltAndHashPassword } from "../utils/password";
 import { redirect } from "next/navigation";
-import { PrismaClientKnownRequestError } from "@prisma/client/runtime/library";
+import { FormState } from "../components/UniversalForm";
+import { initialRegistrationState } from "./page";
 
 function isUniqueViolation(error: unknown): boolean {
   return (
@@ -17,9 +17,9 @@ function isUniqueViolation(error: unknown): boolean {
   );
 }
 export const registrationAccount = async function (
-  prevState: RegistrationState,
+  prevState: FormState,
   formData: FormData,
-): Promise<RegistrationState> {
+): Promise<FormState> {
   const password = formData.get("password") as string;
   const email = formData.get("email") as string;
   const name = formData.get("name") as string;

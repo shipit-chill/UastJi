@@ -2,14 +2,15 @@
 
 import { signInWithCredentials } from "@/actions/sign-in";
 import { signInSchema } from "@/schema/zod";
-import { initialLoginState, LoginState } from "./types";
 import { flattenError } from "zod/v4/core";
 import { redirect } from "next/navigation";
+import { FormState } from "../components/UniversalForm";
+import { initialLoginState } from "./page";
 
 export const loginIntoAccount = async function (
-  prevState: LoginState,
+  prevState: FormState,
   formData: FormData,
-): Promise<LoginState> {
+): Promise<FormState> {
   const email = formData.get("email") as string;
   const password = formData.get("password") as string;
 

@@ -2,24 +2,42 @@ import type { Membership } from "@prisma/client";
 import Button from "@/app/components/Button";
 import { formattedDate } from "@/app/utils/date";
 import EmptyState from "./EmptyState";
+import UniversalForm, { FormState } from "@/app/components/UniversalForm";
+import { membershipsFields } from "../fields";
+import { createMembership } from "../action";
 
 type MembershipsSectionProps = {
   membership: Membership[];
+  clientId: string;
 };
 
+export const initialMembershipsState: FormState = {
+  success: true,
+  error: null,
+  fieldErrors: {},
+};
 export default function MembershipsSection({
+  clientId,
   membership,
 }: MembershipsSectionProps) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm flex-col items-center  ">
+      <div className="flex flex-col justify-center flex-1 gap-4  ">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Абонементы</h2>
           <p className="mt-1 text-sm text-slate-500">
             История абонементов клиента.
           </p>
         </div>
-        <Button type="button">Начислить абонемент</Button>
+
+        <UniversalForm
+          action={createMembership.bind(null, clientId)}
+          initialState={initialMembershipsState}
+          fields={membershipsFields}
+          submitLabel="Добавить абонемент"
+          pendingLabel="Добавление абонемента…"
+          className="mt-6 space-y-4 w-full block"
+        />
       </div>
 
       {membership.length === 0 ? (
@@ -28,7 +46,7 @@ export default function MembershipsSection({
           description="Начислите первый абонемент, чтобы отслеживать остаток занятий."
         />
       ) : (
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-3 sm:grid-cols-2 ">
           {membership.map((item) => {
             const membershipCreated = formattedDate(item.createdAt);
             const expiresAtDate = formattedDate(item.expiresAt);

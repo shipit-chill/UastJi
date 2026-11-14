@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import RegistrationForm from "./RegistrationForm";
+import UniversalForm, { FormState } from "@/app/components/UniversalForm";
+import { registrationFields } from "./fields";
+import { registrationAccount } from "./actions";
 
 export const metadata: Metadata = {
   title: "Регистрация",
+};
+export const initialRegistrationState: FormState = {
+  success: true,
+  error: null,
+  fieldErrors: {},
 };
 
 export default function RegistrationPage() {
@@ -17,10 +24,17 @@ export default function RegistrationPage() {
           <p className="text-sm text-slate-500">Создайте новый аккаунт</p>
         </header>
 
-        <RegistrationForm />
+        <UniversalForm
+          action={registrationAccount}
+          initialState={initialRegistrationState}
+          fields={registrationFields}
+          submitLabel="Зарегистрироваться"
+          pendingLabel="Регистрация…"
+          className="mt-6 space-y-4"
+        />
 
-        <p className="mt-6 text-center text-sm text-slate-500">
-          Уже есть аккаунт?{" "}
+        <p className="mt-6 text-center text-sm text-slate-500 gap-5">
+          Уже есть аккаунт?
           <Link
             href="/login"
             className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
