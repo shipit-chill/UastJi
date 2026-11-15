@@ -5,6 +5,7 @@ import ClientInfo from "./components/ClientInfo";
 import MembershipsSection from "./components/MembershipsSection";
 import SessionsSection from "./components/SessionsSection";
 import PurchasesSection from "./components/PurchasesSection";
+import { SelectionProvider } from "./provider/SectionWrapper";
 
 const UserData = async ({ id }: { id: string }) => {
   const { data, success } = await getData(id);
@@ -21,14 +22,16 @@ const UserData = async ({ id }: { id: string }) => {
 
   return (
     <div className="space-y-6">
-      <ClientInfo client={client} createdDate={createdDate} />
+      <SelectionProvider>
+        <ClientInfo client={client} createdDate={createdDate} />
 
-      <MembershipsSection membership={membership} clientId={id} />
+        <MembershipsSection membership={membership} clientId={id} />
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <SessionsSection session={session} />
-        <PurchasesSection purchase={purchase} />
-      </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          <SessionsSection session={session} clientId={id} />
+          <PurchasesSection purchase={purchase} />
+        </div>
+      </SelectionProvider>
     </div>
   );
 };

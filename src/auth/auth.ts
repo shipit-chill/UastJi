@@ -46,7 +46,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
   session: {
     strategy: "jwt",
-    maxAge: 3600,
+    maxAge: 604800,
   },
   callbacks: {
     async jwt({ token, user }) {
