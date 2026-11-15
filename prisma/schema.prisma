@@ -65,7 +65,6 @@ model Session {
   clientId     String
   membershipId String
   createdAt    DateTime  @db.Date  @default(now())
-  date         DateTime @db.Date
   membership   Membership @relation("MembershipSessions", fields: [membershipId], references: [id], onDelete: Cascade)
   client       Client     @relation("ClientSessions", fields: [clientId], references: [id], onDelete: Cascade)
 

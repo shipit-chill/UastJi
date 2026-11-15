@@ -1,7 +1,14 @@
 import { requireUser } from "@/lib/requireUser";
 import prisma from "~/lib/prisma";
 
-const getData = async (id: string) => {
+const getData = async (id: string | undefined) => {
+  if (!id)
+    return {
+      data: null,
+      success: false,
+      error: "Произошла ошибка. Клиент не найден",
+    };
+
   try {
     const { data } = await requireUser();
 

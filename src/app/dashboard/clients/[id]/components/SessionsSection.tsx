@@ -1,18 +1,26 @@
 import type { Session } from "@prisma/client";
 import { formattedDate } from "@/app/utils/date";
 import EmptyState from "./EmptyState";
+import WriteOffSession from "./WriteOffSession";
 
 type SessionsSectionProps = {
   session: Session[];
+  clientId: string | undefined;
 };
 
-export default function SessionsSection({ session }: SessionsSectionProps) {
+export default function SessionsSection({
+  clientId: id,
+  session,
+}: SessionsSectionProps) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ">
       <h2 className="text-lg font-semibold text-slate-900">Посещения</h2>
-      <p className="mt-1 text-sm text-slate-500">
-        Занятия, которые посетил клиент.
-      </p>
+      <div className="flex flex-col gap-3">
+        <p className="mt-1 text-sm text-slate-500">
+          Занятия, которые посетил клиент.
+        </p>
+        <WriteOffSession clientId={id} />
+      </div>
 
       {session.length === 0 ? (
         <EmptyState
@@ -22,7 +30,6 @@ export default function SessionsSection({ session }: SessionsSectionProps) {
       ) : (
         <ul className="mt-5 space-y-3">
           {session.map((item) => {
-            const sessionDate = formattedDate(item.date);
             const sessionCreated = formattedDate(item.createdAt);
 
             return (
@@ -52,7 +59,6 @@ export default function SessionsSection({ session }: SessionsSectionProps) {
 
                 <div className="min-w-0">
                   <p className="font-medium text-slate-900">Занятие</p>
-                  <p className="text-sm text-slate-600">{sessionDate}</p>
                   <p className="mt-1 text-xs text-slate-400">
                     Запись создана: {sessionCreated}
                   </p>

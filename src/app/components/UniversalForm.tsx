@@ -6,7 +6,7 @@ import {
   useEffect,
   useId,
 } from "react";
-import Button from "./Button";
+import Button, { ButtonVariant } from "./Button";
 import { useErrorNotifications } from "./NotificationProvider";
 
 export type FormFieldConfig = {

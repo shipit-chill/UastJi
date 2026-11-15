@@ -52,19 +52,16 @@ function parseDateParts(str: string) {
 }
 
 export const createMembershipSchema = object({
-  expiresAt: z.coerce
+  expiresAt: z
     .string({ message: "Поле обязательно для заполнения" })
     .trim()
     .min(1, "Поле обязательно для заполнения")
     .refine(
       (str) => {
         const parts = parseDateParts(str);
-        if (!parts) return false; // Не подошел ни один из форматов
-
+        if (!parts) return false;
         const { year, month, day } = parts;
         const date = new Date(Date.UTC(year, month - 1, day));
-
-        // Проверяем, что дата реально существует (отсекаем 31.02.2026 или 2026-13-45)
         return (
           date.getUTCFullYear() === year &&
           date.getUTCMonth() === month - 1 &&
@@ -76,9 +73,32 @@ export const createMembershipSchema = object({
     .transform((str) => {
       const { year, month, day } = parseDateParts(str)!;
       return new Date(Date.UTC(year, month - 1, day));
-    }),
+    })
+    .refine(
+      (dateObj) => {
+        // Сбрасываем время у "сегодня" до начала дня в UTC (или по локальному времени, в зависимости от логики)
+        const now = new Date();
+        const todayUTC = Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate(),
+        );
+
+        // dateObj уже UTC полночь, сравниваем с todayUTC
+        return dateObj.getTime() > todayUTC;
+      },
+      {
+        message:
+          "Дата должна быть в будущем (сегодня и прошедшие даты запрещены)",
+      },
+    ),
   sessionsCount: z
     .number({ error: "field is must be number." })
     .int({ error: "field is must be int." })
     .positive({ error: "field is must be positive." }),
+});
+
+export const createSessionSchema = object({
+  clientId: z.string().cuid({ error: "Такого клиента нету." }),
+  membershipId: z.string().cuid({ error: "Такого абонемента нету." }),
 });
