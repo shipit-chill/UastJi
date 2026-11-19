@@ -1,4 +1,5 @@
 "use server";
+import "server-only";
 import { signIn } from "@/auth/auth";
 import { AuthError } from "next-auth";
 import prisma from "~/lib/prisma";

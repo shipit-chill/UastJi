@@ -1,5 +1,6 @@
 "use server";
 
+import "server-only";
 import { signInWithCredentials } from "@/actions/sign-in";
 import { signInSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";

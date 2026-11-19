@@ -1,13 +1,13 @@
-import { requireUser } from "@/lib/requireUser";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 import Link from "next/link";
 import prisma from "~/lib/prisma";
 
 const Clients = async () => {
-  const { data } = await requireUser();
-  if (data === null || data.id === null) return null;
+  const user = await getCurrentUser();
+  if (!user.success) return null;
 
   const listClients = await prisma.client.findMany({
-    where: { ownerId: data?.id },
+    where: { ownerId: user.data.id },
   });
 
   if (listClients.length === 0) {

@@ -26,14 +26,9 @@ export const createClientSchema = object({
   phone: string({ error: "field is required." })
     .transform((val) => val.replace(/\s+/g, ""))
     .pipe(
-      z
-        .string()
-        .regex(/^\+?\d{11}$/, {
-          message: "The phone number must contain exactly 11 digits.",
-        })
-        .length(11, {
-          error: "The phone number must contain exactly 11 digits.",
-        }),
+      z.string().regex(/^\+?\d{11}$/, {
+        message: "The phone number must contain exactly 11 digits.",
+      }),
     )
 
     .optional(),
@@ -76,7 +71,6 @@ export const createMembershipSchema = object({
     })
     .refine(
       (dateObj) => {
-        // Сбрасываем время у "сегодня" до начала дня в UTC (или по локальному времени, в зависимости от логики)
         const now = new Date();
         const todayUTC = Date.UTC(
           now.getUTCFullYear(),
@@ -84,7 +78,6 @@ export const createMembershipSchema = object({
           now.getUTCDate(),
         );
 
-        // dateObj уже UTC полночь, сравниваем с todayUTC
         return dateObj.getTime() > todayUTC;
       },
       {

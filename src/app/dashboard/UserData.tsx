@@ -1,11 +1,11 @@
-import { requireUser } from "@/lib/requireUser";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 
 const UserData = async () => {
-  const { data, success } = await requireUser();
-  if (!success || !data) return null;
+  const user = await getCurrentUser();
+  if (!user.success) return null;
 
-  const formattedDate = data.createdAt
-    ? new Date(data.createdAt).toLocaleDateString("ru-RU", {
+  const formattedDate = user.data.createdAt
+    ? new Date(user.data.createdAt).toLocaleDateString("ru-RU", {
         year: "numeric",
         month: "long",
         day: "numeric",
@@ -42,13 +42,13 @@ const UserData = async () => {
         <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <dt className="text-sm text-slate-500">Имя</dt>
           <dd className="text-sm font-medium break-words text-slate-900">
-            {data.name || "—"}
+            {user.data.name || "—"}
           </dd>
         </div>
         <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <dt className="text-sm text-slate-500">Email</dt>
           <dd className="text-sm font-medium break-all text-slate-900">
-            {data.email || "—"}
+            {user.data.email || "—"}
           </dd>
         </div>
         <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
