@@ -1,4 +1,5 @@
-import { requireUser } from "@/lib/requireUser";
+import "server-only";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 import prisma from "~/lib/prisma";
 
 const getData = async (id: string | undefined) => {
@@ -10,10 +11,16 @@ const getData = async (id: string | undefined) => {
     };
 
   try {
-    const { data } = await requireUser();
+    const user = await getCurrentUser();
+     if (!user.success)
+      return {
+        data: null,
+        success: false,
+        error: null,
+      };
 
     const client = await prisma.client.findFirst({
-      where: { id, ownerId: data?.id },
+      where: { id, ownerId: user.data.id },
     });
 
     if (!client)

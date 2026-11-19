@@ -1,5 +1,6 @@
 "use server";
 
+import "server-only";
 import { registrationSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
 import prisma from "~/lib/prisma";
@@ -67,5 +68,4 @@ export const registrationAccount = async function (
   }
   redirect("/login");
 
-  return initialRegistrationState;
 };

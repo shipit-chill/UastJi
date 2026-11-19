@@ -1,12 +1,13 @@
 "use server";
+import "server-only";
 import { FormState } from "@/app/components/UniversalForm";
 import { initialMembershipsState } from "./components/MembershipsSection";
-import { requireUser } from "@/lib/requireUser";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 import { createMembershipSchema, createSessionSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
 import prisma from "~/lib/prisma";
-import { revalidatePath } from "next/cache";
 import { initialCreateSession } from "../config";
+import { revalidatePath } from "next/cache";
 
 export const createMembership = async (
   clientId: string | undefined,
@@ -22,8 +23,8 @@ export const createMembership = async (
   }
   const expiresAt = form.get("expiresAt") as string;
   const sessionsCount = Number(form.get("sessionsCount"));
-  const { data, success } = await requireUser();
-  if ((!success && !data) || !data?.id) {
+  const user = await getCurrentUser();
+  if (!user.success) {
     return {
       ...initialMembershipsState,
       success: false,
@@ -42,20 +43,20 @@ export const createMembership = async (
     };
   }
   try {
-    const client = await prisma.client.findUnique({
-      where: { ownerId: data.id, id: clientId },
-    });
+    const membeshipPurchaseCreate = await prisma.$transaction(async (tx) => {
+      const client = await tx.client.findUnique({
+        where: { ownerId: user.data.id, id: clientId },
+      });
 
-    if (!client) {
-      return {
-        ...initialMembershipsState,
-        success: false,
-        error:
-          "Этот клиент не принадлежит вам. Нельзя начислять абонементы не своим клиентам.",
-      };
-    }
+      if (!client) {
+        return {
+          ...initialMembershipsState,
+          success: false,
+          error:
+            "Этот клиент не принадлежит вам. Нельзя начислять абонементы не своим клиентам.",
+        };
+      }
 
-    await prisma.$transaction(async (tx) => {
       const membership = await tx.membership.create({
         data: {
           clientId: client?.id,
@@ -68,8 +69,13 @@ export const createMembership = async (
       await tx.purchase.create({
         data: { clientId: client.id, membershipId: membership.id },
       });
+
+      return { ...initialMembershipsState, success: true };
     });
-    revalidatePath(`/dashboard/clients/${client.id}`);
+
+    if (!membeshipPurchaseCreate.success) {
+      return membeshipPurchaseCreate;
+    }
   } catch (error) {
     console.error(error);
     return {
@@ -78,6 +84,7 @@ export const createMembership = async (
       error: "Произошла непредвиденная ошибка на сервере. Попробуйте позже.",
     };
   }
+  revalidatePath(`/dashboard/clients/${clientId}`);
   return initialMembershipsState;
 };
 
@@ -118,8 +125,8 @@ export const createSession = async (
     };
   }
 
-  const { data, success } = await requireUser();
-  if ((!success && !data) || !data?.id) {
+  const user = await getCurrentUser();
+  if (!user.success) {
     return {
       ...initialCreateSession,
       success: false,
@@ -139,25 +146,32 @@ export const createSession = async (
   }
 
   try {
-    const client = await prisma.client.findUnique({
-      where: { id, ownerId: data.id },
-    });
-    if (!client) {
-      return {
-        ...initialCreateSession,
-        success: false,
-        error:
-          "Этот клиент не принадлежит вам. Нельзя начислять абонементы не своим клиентам.",
-      };
-    }
-
     const result = await prisma.$transaction(async (tx) => {
+      const client = await tx.client.findUnique({
+        where: { id, ownerId: user.data.id },
+      });
+      if (!client) {
+        return {
+          ...initialCreateSession,
+          success: false,
+          error:
+            "Этот клиент не принадлежит вам. Нельзя начислять абонементы не своим клиентам.",
+        };
+      }
+
       const memberships = await tx.membership.findMany({
         where: {
           id: { in: membershipId },
           clientId: id,
         },
       });
+      if (memberships.length != membershipId.length) {
+        return {
+          ...initialCreateSession,
+          success: false,
+          error: `Абонемент не принадлежит клиенту, существует или дублируется в выборе.`,
+        };
+      }
 
       const emptyMembershipIds = memberships
         .filter((item) => item.remainingSessions <= 0)
@@ -185,6 +199,26 @@ export const createSession = async (
         };
       }
 
+      await tx.membership.updateMany({
+        where: {
+          id: { in: membershipId },
+          clientId: id,
+          remainingSessions: {
+            gt: 0,
+          },
+        },
+        data: {
+          remainingSessions: { decrement: 1 },
+        },
+      });
+
+      await tx.session.createMany({
+        data: membershipId.map((mId) => ({
+          membershipId: mId,
+          clientId: id,
+        })),
+      });
+
       return {
         ...initialCreateSession,
         success: true,
@@ -192,24 +226,6 @@ export const createSession = async (
     });
 
     if (!result.success) return result;
-
-    await prisma.membership.updateMany({
-      where: {
-        id: { in: membershipId },
-      },
-      data: {
-        remainingSessions: { decrement: 1 },
-      },
-    });
-
-    await prisma.$transaction(async (tx) => {
-      await tx.session.createMany({
-        data: membershipId.map((mId) => ({
-          membershipId: mId,
-          clientId: id,
-        })),
-      });
-    });
   } catch (error) {
     console.error(error);
     return {

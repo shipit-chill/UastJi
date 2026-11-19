@@ -1,3 +1,4 @@
+import "server-only";
 import bcrypt from "bcryptjs";
 
 export async function saltAndHashPassword(password: string): Promise<string> {

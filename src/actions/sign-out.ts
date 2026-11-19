@@ -1,4 +1,5 @@
 "use server";
+import "server-only";
 import { signOut } from "@/auth/auth";
 import { AuthError } from "next-auth";
 

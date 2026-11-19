@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { requireUser } from "@/lib/requireUser";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 import SignOutButton from "../SignOutButton";
 import Divider from "./Divider";
 import { linkClass, primaryLinkClass } from "./styles";
 
 export default async function SessionLinks() {
-  const { success: user } = await requireUser();
+  const user = await getCurrentUser();
 
-  if (!user) {
+  if (!user.success) {
     return (
       <>
         <Divider />

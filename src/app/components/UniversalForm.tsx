@@ -77,6 +77,9 @@ export default function UniversalForm<S extends FormState>({
         const errorId = `${fieldId}-error`;
         const errors = fieldErrors[name] ?? [];
         const hasErrors = errors.length > 0;
+   
+        
+        
 
         return (
           <div key={name} className="space-y-1.5">
@@ -110,7 +113,7 @@ export default function UniversalForm<S extends FormState>({
 
             {hasErrors ? (
               <div id={errorId} className="space-y-0.5 text-sm text-red-600">
-                {errors.map((error, index) => (
+                {errors?.map((error, index) => (
                   <p key={index}>{error}</p>
                 ))}
               </div>
