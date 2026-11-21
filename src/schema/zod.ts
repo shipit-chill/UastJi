@@ -89,6 +89,12 @@ export const createMembershipSchema = object({
     .number({ error: "field is must be number." })
     .int({ error: "field is must be int." })
     .positive({ error: "field is must be positive." }),
+
+  name: z
+    .string({ error: "field is must be string." })
+    .nullable()
+    .transform((val) => val ?? "Без названия")
+    .optional(),
 });
 
 export const createSessionSchema = object({

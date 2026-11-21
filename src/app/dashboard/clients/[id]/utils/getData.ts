@@ -33,7 +33,6 @@ const getData = async (id: string | undefined) => {
     const [membership, session, purchase] = await prisma.$transaction([
       prisma.membership.findMany({
         where: { clientId: id },
-        take: 3,
       }),
       prisma.session.findMany({
         where: { clientId: id },
@@ -41,7 +40,7 @@ const getData = async (id: string | undefined) => {
       }),
       prisma.purchase.findMany({
         where: { clientId: id },
-        take: 3,  
+        take: 3,
       }),
     ]);
 

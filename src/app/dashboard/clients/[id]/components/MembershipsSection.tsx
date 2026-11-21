@@ -7,6 +7,8 @@ import UniversalForm, { FormState } from "@/app/components/UniversalForm";
 import { membershipsFields } from "../fields";
 import { createMembership } from "../action";
 import { useSelection } from "../provider/SectionWrapper";
+import { getMembershipStatus } from "@/lib/membershipStatus";
+import MembershipStatusBadge from "../../MembershipStatusBadge";
 
 type MembershipsSectionProps = {
   membership: Membership[];
@@ -51,7 +53,7 @@ export default function MembershipsSection({
             fields={membershipsFields}
             submitLabel="Добавить абонемент"
             pendingLabel="Добавление абонемента…"
-            className="space-y-4"
+            className="grid gap-4 sm:grid-cols-2 sm:[&>button]:col-span-2"
           />
         </div>
       </div>
@@ -90,6 +92,7 @@ export default function MembershipsSection({
               const isSelected = selectedIdArr.some((id) => id === item.id);
               const isError =
                 errorListSelectedId.some((id) => id === item.id) && isSelected;
+              const status = getMembershipStatus(item);
 
               return (
                 <li
@@ -102,13 +105,21 @@ export default function MembershipsSection({
                         : "border-slate-200 bg-slate-50/60"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm font-medium text-slate-900">
-                      Абонемент
-                    </p>
-                    <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
-                      {item.remainingSessions} из {item.totalSessions}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold tracking-wide text-slate-400 uppercase">
+                        Абонемент
+                      </p>
+                      <p className="mt-1 truncate text-sm font-semibold text-slate-900">
+                        {item.name}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
+                      <MembershipStatusBadge status={status} />
+                      <span className="shrink-0 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700">
+                        {item.remainingSessions} из {item.totalSessions}
+                      </span>
+                    </div>
                   </div>
 
                   <dl className="space-y-2 text-sm">

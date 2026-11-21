@@ -1,6 +1,7 @@
 import { getCurrentUser } from "@/lib/getCurrentUser";
 import Link from "next/link";
 import prisma from "~/lib/prisma";
+import StatusClientMemberships from "./StatusClientMemberships";
 
 const Clients = async () => {
   const user = await getCurrentUser();
@@ -31,12 +32,14 @@ const Clients = async () => {
               day: "numeric",
             })
           : "Неизвестно";
-
         return (
-          <li key={item.id}>
+          <li
+            key={item.id}
+            className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+          >
             <Link
               href={`/dashboard/clients/${item.id}`}
-              className="group flex flex-col gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 transition-colors hover:border-blue-200 hover:bg-blue-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:flex-row sm:items-center sm:justify-between"
+              className="group flex flex-col gap-3 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex min-w-0 flex-1 items-center gap-3">
                 <span
@@ -77,6 +80,10 @@ const Clients = async () => {
                 </span>
               </div>
             </Link>
+
+            <div className="border-t border-slate-100 pt-3">
+              <StatusClientMemberships clientId={item.id} />
+            </div>
           </li>
         );
       })}

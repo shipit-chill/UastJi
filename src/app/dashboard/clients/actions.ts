@@ -77,3 +77,21 @@ export const createClient = async (
   revalidatePath("/dashboard/clients");
   return initialCreateClientsState;
 };
+
+export const getMemberships = async (clientId: string) => {
+  try {
+    const memberships = await prisma.membership.findMany({
+      where: {
+        clientId,
+      },
+    });
+    if (memberships.length === 0) {
+      return "Абонементы отстутсвуют.";
+    }
+
+    return memberships;
+  } catch (error) {
+    console.error(error);
+    return "Ошибка загрузки статуса абонементов.";
+  }
+};

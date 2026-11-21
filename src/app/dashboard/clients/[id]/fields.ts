@@ -14,4 +14,10 @@ export const membershipsFields = {
     inputMode: "text",
     placeholder: "Дата истечения абонемента",
   },
+  name: {
+    label: "Наименование абонемента",
+    type: "text",
+    inputMode: "text",
+    placeholder: "Наименование абонемента",
+  },
 } satisfies FormFields;
