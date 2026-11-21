@@ -1,4 +1,5 @@
 import type { Client } from "@prisma/client";
+import Link from "next/link";
 
 type ClientInfoProps = {
   client: Client | null;
@@ -8,8 +9,8 @@ type ClientInfoProps = {
 export default function ClientInfo({ client, createdDate }: ClientInfoProps) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 items-center gap-4">
           <span
             aria-hidden="true"
             className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600"
@@ -41,9 +42,21 @@ export default function ClientInfo({ client, createdDate }: ClientInfoProps) {
           </div>
         </div>
 
-        <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm sm:text-right">
-          <p className="text-slate-500">Добавлен</p>
-          <p className="font-medium text-slate-900">{createdDate}</p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm">
+            <p className="text-slate-500">Добавлен</p>
+            <p className="font-medium text-slate-900">{createdDate}</p>
+          </div>
+
+          <Link
+            href={`/dashboard/clients/${client?.id}/history`}
+            className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+          >
+            Полная история
+            <span aria-hidden="true" className="text-blue-600">
+              →
+            </span>
+          </Link>
         </div>
       </div>
     </section>

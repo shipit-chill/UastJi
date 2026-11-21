@@ -1,4 +1,4 @@
-import getData from "./getData";
+import getData from "./utils/getData";
 import { notFound } from "next/navigation";
 import { formattedDate } from "@/app/utils/date";
 import ClientInfo from "./components/ClientInfo";

@@ -6,7 +6,7 @@ import {
   useEffect,
   useId,
 } from "react";
-import Button, { ButtonVariant } from "./Button";
+import Button from "./Button";
 import { useErrorNotifications } from "./NotificationProvider";
 
 export type FormFieldConfig = {
@@ -77,9 +77,6 @@ export default function UniversalForm<S extends FormState>({
         const errorId = `${fieldId}-error`;
         const errors = fieldErrors[name] ?? [];
         const hasErrors = errors.length > 0;
-   
-        
-        
 
         return (
           <div key={name} className="space-y-1.5">

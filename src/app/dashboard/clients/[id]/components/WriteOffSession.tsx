@@ -43,26 +43,35 @@ const WriteOffSession = ({ clientId }: { clientId: string | undefined }) => {
   }, [result, showError]);
 
   return (
-    <div className="p-0 m-0 w-full gap-3 flex flex-row">
-      <Button
-        variant={toggleWriteOff === "confirm" ? "danger" : "primary"}
-        className="w-full "
-        onClick={handleClick}
-        loading={isPending}
-      >
-        {toggleWriteOff === "confirm"
-          ? "Подтвердить списание?"
-          : "Списать занятие (x1)"}
-      </Button>
+    <div className="flex flex-col gap-2">
       {toggleWriteOff === "confirm" && (
-        <Button
-          variant="ghost"
-          className="w-full"
-          onClick={() => setToggleWriteOff("default")}
-        >
-          Отмена
-        </Button>
+        <p className="text-sm text-red-600">
+          Занятие будет списано с выбранных абонементов. Подтвердите действие.
+        </p>
       )}
+
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <Button
+          variant={toggleWriteOff === "confirm" ? "danger" : "primary"}
+          className="w-full sm:flex-1"
+          onClick={handleClick}
+          loading={isPending}
+        >
+          {toggleWriteOff === "confirm"
+            ? "Подтвердить списание"
+            : "Списать занятие (x1)"}
+        </Button>
+
+        {toggleWriteOff === "confirm" && (
+          <Button
+            variant="ghost"
+            className="w-full sm:w-auto"
+            onClick={() => setToggleWriteOff("default")}
+          >
+            Отмена
+          </Button>
+        )}
+      </div>
     </div>
   );
 };
