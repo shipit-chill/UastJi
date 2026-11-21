@@ -49,7 +49,7 @@ model Membership {
   id       String @id @default(cuid())
   clientId String
   client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
-
+  name String @default("Без имени")
   totalSessions     Int
   remainingSessions Int
   createdAt         DateTime  @db.Date  @default(now())
@@ -84,7 +84,3 @@ model Purchase {
   @@map("purchase")
 }
 
-// статус абонемента (ACTIVE/EXPIRED/DEPLETED) вычисляется
-// хелпером getMembershipStatus(membership) на основе 
-// remainingSessions и expiresAt. В БД не хранится, 
-// чтобы избежать рассинхрона.

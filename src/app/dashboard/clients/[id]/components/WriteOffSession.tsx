@@ -40,12 +40,18 @@ const WriteOffSession = ({ clientId }: { clientId: string | undefined }) => {
       )
         handleErrorListSelected(result.fieldErrors);
     }
-  }, [result, showError]);
+  }, [result, showError, handleErrorListSelected]);
 
   return (
     <div className="flex flex-col gap-2">
       {toggleWriteOff === "confirm" && (
-        <p className="text-sm text-red-600">
+        <p className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <span
+            aria-hidden="true"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-red-600"
+          >
+            !
+          </span>
           Занятие будет списано с выбранных абонементов. Подтвердите действие.
         </p>
       )}

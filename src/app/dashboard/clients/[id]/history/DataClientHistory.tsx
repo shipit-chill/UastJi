@@ -6,7 +6,7 @@ import { useErrorNotifications } from "@/app/components/NotificationProvider";
 import { formattedDate } from "@/app/utils/date";
 import EmptyState from "../components/EmptyState";
 
-const DataClientHistory =  ({ id }: { id: string }) => {
+const DataClientHistory = ({ id }: { id: string }) => {
   const [result, setResult] = useState<State>(initialStateHistory);
   const { showError } = useErrorNotifications();
   useEffect(() => {
@@ -99,6 +99,7 @@ const DataClientHistory =  ({ id }: { id: string }) => {
               <ul className="mt-5 space-y-3">
                 {data?.sessions.map((item) => {
                   const createdAt = formattedDate(item.createdAt);
+
                   return (
                     <li
                       key={item.id}

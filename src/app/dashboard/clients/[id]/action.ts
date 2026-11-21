@@ -23,6 +23,7 @@ export const createMembership = async (
   }
   const expiresAt = form.get("expiresAt") as string;
   const sessionsCount = Number(form.get("sessionsCount"));
+  const name = form.get("name") as string;
   const user = await getCurrentUser();
   if (!user.success) {
     return {
@@ -31,7 +32,11 @@ export const createMembership = async (
       error: "Для действия необходимо войти в аккаунт.",
     };
   }
-  const parsed = createMembershipSchema.safeParse({ expiresAt, sessionsCount });
+  const parsed = createMembershipSchema.safeParse({
+    expiresAt,
+    sessionsCount,
+    name: name.length === 0 ? null : name,
+  });
 
   if (!parsed.success) {
     const { fieldErrors } = flattenError(parsed.error);
@@ -63,6 +68,7 @@ export const createMembership = async (
           expiresAt: parsed.data.expiresAt,
           totalSessions: parsed.data.sessionsCount,
           remainingSessions: parsed.data.sessionsCount,
+          name: parsed.data.name,
         },
       });
 
