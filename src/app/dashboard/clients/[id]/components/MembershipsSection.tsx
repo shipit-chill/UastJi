@@ -35,8 +35,8 @@ export default function MembershipsSection({
   };
 
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm items-center flex flex-col gap-1">
-      <div className="flex flex-col justify-center flex-1 gap-4  w-full">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="flex flex-col gap-4">
         <div>
           <h2 className="text-lg font-semibold text-slate-900">Абонементы</h2>
           <p className="mt-1 text-sm text-slate-500">
@@ -44,14 +44,16 @@ export default function MembershipsSection({
           </p>
         </div>
 
-        <UniversalForm
-          action={createMembership.bind(null, clientId)}
-          initialState={initialMembershipsState}
-          fields={membershipsFields}
-          submitLabel="Добавить абонемент"
-          pendingLabel="Добавление абонемента…"
-          className="mt-6 space-y-4 w-full block"
-        />
+        <div className="rounded-xl border border-slate-100 bg-slate-50/60 p-4 sm:p-5">
+          <UniversalForm
+            action={createMembership.bind(null, clientId)}
+            initialState={initialMembershipsState}
+            fields={membershipsFields}
+            submitLabel="Добавить абонемент"
+            pendingLabel="Добавление абонемента…"
+            className="space-y-4"
+          />
+        </div>
       </div>
 
       {membership.length === 0 ? (
@@ -60,16 +62,27 @@ export default function MembershipsSection({
           description="Начислите первый абонемент, чтобы отслеживать остаток занятий."
         />
       ) : (
-        <>
-          <Button
-            variant="danger"
-            fullWidth
-            onClick={() => handleRemoveSelect(undefined, true)}
-          >
-            Убрать все выборы
-          </Button>
+        <div className="mt-6 border-t border-slate-100 pt-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-slate-500">
+              Выбрано:{" "}
+              <span className="font-semibold text-slate-900">
+                {selectedIdArr.length}
+              </span>{" "}
+              из {membership.length}
+            </p>
 
-          <ul className="mt-5 grid gap-3 sm:grid-cols-2  w-full">
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => handleRemoveSelect(undefined, true)}
+              disabled={selectedIdArr.length === 0}
+            >
+              Сбросить выбор
+            </Button>
+          </div>
+
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {membership.map((item) => {
               const membershipCreated = formattedDate(item.createdAt);
               const expiresAtDate = formattedDate(item.expiresAt);
@@ -81,7 +94,13 @@ export default function MembershipsSection({
               return (
                 <li
                   key={item.id}
-                  className={`rounded-xl border ${isError ? "border-red-600" : "border-slate-300"} bg-slate-50/60 p-4 flex flex-col gap-3`}
+                  className={`flex flex-col gap-3 rounded-xl border p-4 transition-colors ${
+                    isError
+                      ? "border-red-300 bg-red-50/40"
+                      : isSelected
+                        ? "border-blue-300 bg-blue-50/40 ring-2 ring-blue-500/20"
+                        : "border-slate-200 bg-slate-50/60"
+                  }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-medium text-slate-900">
@@ -92,7 +111,7 @@ export default function MembershipsSection({
                     </span>
                   </div>
 
-                  <dl className="mt-4 space-y-2 text-sm">
+                  <dl className="space-y-2 text-sm">
                     <div className="flex items-center justify-between gap-4">
                       <dt className="text-slate-500">Создан</dt>
                       <dd className="text-slate-900">{membershipCreated}</dd>
@@ -112,18 +131,19 @@ export default function MembershipsSection({
                       <dd className="text-slate-900">{expiresAtDate}</dd>
                     </div>
                   </dl>
+
                   <Button
-                    className={"w-full h-full"}
+                    className="mt-auto w-full"
                     variant={isSelected ? "secondary" : "primary"}
                     onClick={() => handleClick(item.id, isSelected)}
                   >
-                    {`${isSelected ? "Выбран" : "Выбрать"}`}
+                    {isSelected ? "Выбран" : "Выбрать"}
                   </Button>
                 </li>
               );
             })}
           </ul>
-        </>
+        </div>
       )}
     </section>
   );

@@ -33,48 +33,50 @@ const Clients = async () => {
           : "Неизвестно";
 
         return (
-          <li
-            key={item.id}
-            className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600"
-              >
-                <svg
-                  className="h-4 w-4"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+          <li key={item.id}>
+            <Link
+              href={`/dashboard/clients/${item.id}`}
+              className="group flex flex-col gap-3 rounded-xl border border-slate-100 bg-white px-4 py-3 transition-colors hover:border-blue-200 hover:bg-blue-50/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <div className="flex min-w-0 flex-1 items-center gap-3">
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600"
                 >
-                  <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg>
-              </span>
+                  <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
 
-              <div className="min-w-0">
-                <p className="truncate font-medium text-slate-900">
-                  {item.name}
-                </p>
-                <p className="text-sm text-slate-500">
-                  {item.phone || "Телефон не указан"}
-                </p>
+                <div className="min-w-0">
+                  <p className="truncate font-medium text-slate-900 group-hover:text-blue-700">
+                    {item.name}
+                  </p>
+                  <p className="truncate text-sm text-slate-500">
+                    {item.phone || "Телефон не указан"}
+                  </p>
+                </div>
               </div>
-            </div>
 
-            <p className="text-xs text-slate-400 sm:text-right">
-              Добавлен: {formattedDate}
-            </p>
-
-            <p className="text-xs text-blue-600 sm:text-right hover:text-blue-300">
-              <Link href={`/dashboard/clients/${item.id}`}>
-                Перейти в профиль клиента
-              </Link>
-            </p>
+              <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-1 sm:text-right">
+                <p className="text-xs text-slate-400">
+                  Добавлен: {formattedDate}
+                </p>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 transition-colors group-hover:text-blue-700">
+                  Профиль
+                  <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </Link>
           </li>
         );
       })}

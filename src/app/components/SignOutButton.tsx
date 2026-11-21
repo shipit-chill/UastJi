@@ -19,7 +19,7 @@ const SignOutButton = () => {
 
   return (
     <Button loading={isLoading} onClick={hadleSignOut}>
-      <span className="m-0 p-0">Выйти</span>
+      Выйти
     </Button>
   );
 };

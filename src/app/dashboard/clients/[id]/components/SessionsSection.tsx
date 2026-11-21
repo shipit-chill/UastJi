@@ -13,13 +13,15 @@ export default function SessionsSection({
   session,
 }: SessionsSectionProps) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm ">
-      <h2 className="text-lg font-semibold text-slate-900">Посещения</h2>
-      <div className="flex flex-col gap-3">
+    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="border-b border-slate-100 pb-4">
+        <h2 className="text-lg font-semibold text-slate-900">Посещения</h2>
         <p className="mt-1 text-sm text-slate-500">
           Занятия, которые посетил клиент.
         </p>
-        <WriteOffSession clientId={id} />
+        <div className="mt-4">
+          <WriteOffSession clientId={id} />
+        </div>
       </div>
 
       {session.length === 0 ? (
@@ -29,7 +31,7 @@ export default function SessionsSection({
         />
       ) : (
         <ul className="mt-5 space-y-3">
-          {session.map((item) => {
+          {session.map((item, i) => {
             const sessionCreated = formattedDate(item.createdAt);
 
             return (
@@ -58,7 +60,13 @@ export default function SessionsSection({
                 </span>
 
                 <div className="min-w-0">
-                  <p className="font-medium text-slate-900">Занятие</p>
+                  <p className="font-medium text-slate-900">
+                    Занятие{" "}
+                    <span className="mt-1 text-xs text-slate-400">
+                      #{i + 1}
+                    </span>
+                  </p>
+
                   <p className="mt-1 text-xs text-slate-400">
                     Запись создана: {sessionCreated}
                   </p>
