@@ -1,15 +1,28 @@
+export const instant = false;
 import type { Metadata } from "next";
 import UniversalForm from "@/app/components/UniversalForm";
 import { createClient } from "./actions";
 import { createClientFields } from "./fields";
 import ListClients from "./ListClients";
 import { initialCreateClientsState } from "./types";
+import { parseClientsQuery } from "./searchParams";
 
 export const metadata: Metadata = {
   title: "Клиенты",
 };
 
-const ClientsPage = () => {
+const ClientsPage = async ({
+  searchParams,
+}: {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}) => {
+  const resolvedParams = await searchParams;
+
+  const name = resolvedParams.name;
+  const phone = resolvedParams.phone;
+
+  const result = parseClientsQuery({ name, phone });
+
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <header className="space-y-2">
@@ -41,7 +54,7 @@ const ClientsPage = () => {
           />
         </section>
 
-        <ListClients />
+        <ListClients searchParamsResult={result} />
       </div>
     </div>
   );

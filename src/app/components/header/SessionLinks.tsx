@@ -3,8 +3,11 @@ import { getCurrentUser } from "@/lib/getCurrentUser";
 import SignOutButton from "../SignOutButton";
 import Divider from "./Divider";
 import { linkClass, primaryLinkClass } from "./styles";
+import { connection } from "next/server";
 
 export default async function SessionLinks() {
+  await connection();
+
   const user = await getCurrentUser();
 
   if (!user.success) {
