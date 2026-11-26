@@ -1,19 +1,29 @@
 import { Suspense } from "react";
 import Clients from "./Clients";
+import FindClients from "./FindClients";
+import { ParseResult } from "./searchParams";
 
-const ListClients = () => {
+const ListClients = ({
+  searchParamsResult,
+}: {
+  searchParamsResult: ParseResult;
+}) => {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
-      <header className="p-6 pb-4 lg:sticky lg:top-0 lg:z-10 lg:border-b lg:border-slate-100 lg:bg-white">
-        <h2 className="text-lg font-semibold text-slate-900">Все клиенты</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Список ваших клиентов и дата добавления.
-        </p>
-      </header>
+    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto ">
+      <div className="lg:sticky lg:top-0 lg:z-10 lg:bg-white">
+        <header className="p-6 pb-4">
+          <h2 className="text-lg font-semibold text-slate-900">Все клиенты</h2>
+          <p className="mt-1 text-sm text-slate-500">
+            Список ваших клиентов и дата добавления.
+          </p>
+        </header>
+
+        <FindClients searchParamsResult={searchParamsResult} />
+      </div>
 
       <ul className="flex flex-col gap-3 px-6 pb-6">
         <Suspense fallback={<ClientsSkeleton />}>
-          <Clients />
+          <Clients searchParamsResult={searchParamsResult} />
         </Suspense>
       </ul>
     </section>

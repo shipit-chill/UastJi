@@ -17,3 +17,18 @@ export const createClientFields = {
     placeholder: "+7 (___) ___-__-__",
   },
 } satisfies FormFields;
+
+export const findClientsFields = {
+  name: {
+    label: "Поиск клиента по имени",
+    type: "text",
+    placeholder: "Введите имя клиента",
+  },
+  phone: {
+    label: "Поиск клиента по номеру телефона",
+    type: "tel",
+    inputMode: "tel",
+    maxLength: 32,
+    placeholder: "Введите номер телефона клиента",
+  },
+} satisfies FormFields;

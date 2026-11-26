@@ -2,13 +2,23 @@ import { getCurrentUser } from "@/lib/getCurrentUser";
 import Link from "next/link";
 import prisma from "~/lib/prisma";
 import StatusClientMemberships from "./StatusClientMemberships";
+import { ParseResult } from "./searchParams";
 
-const Clients = async () => {
+const Clients = async ({
+  searchParamsResult,
+}: {
+  searchParamsResult: ParseResult;
+}) => {
   const user = await getCurrentUser();
   if (!user.success) return null;
 
+  const { name, phone } = searchParamsResult.query;
   const listClients = await prisma.client.findMany({
-    where: { ownerId: user.data.id },
+    where: {
+      ownerId: user.data.id,
+      ...(name ? { name: { contains: name, mode: "insensitive" } } : {}),
+      ...(phone ? { phone: { contains: phone } } : {}),
+    },
   });
 
   if (listClients.length === 0) {
@@ -17,6 +27,15 @@ const Clients = async () => {
         <p className="font-medium text-slate-900">Пока нет клиентов</p>
         <p className="mt-1 text-sm text-slate-500">
           Добавьте первого клиента через форму слева.
+        </p>
+      </li>
+    );
+  } else if (!searchParamsResult.ok) {
+    return (
+      <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
+        <p className="font-medium text-slate-900">Некоректный запрос!</p>
+        <p className="mt-1 text-sm text-slate-500">
+          Не удалось найти клиентов по данному запросу.
         </p>
       </li>
     );
