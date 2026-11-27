@@ -1,18 +1,19 @@
-import { findClientSchema } from "@/schema/zod";
+import { findClientSchema, pageSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
 import { FindClientFieldErrors } from "./types";
 
-type ClientsQuery = {
+export type ClientsQuery = {
   name?: string | null;
   phone?: string | null;
-  page: number;
+  page: number | null;
   pageSize: number;
 };
+export const CLIENTS_PAGE_SIZE = 4;
 const initialClientsQuery: ClientsQuery = {
   name: "",
   phone: "",
-  page: 0,
-  pageSize: 0,
+  page: 1,
+  pageSize: CLIENTS_PAGE_SIZE,
 };
 export type ParseResult =
   | { ok: true; query: ClientsQuery; fieldErrors: null }
@@ -28,13 +29,15 @@ const first = (v: string | string[] | undefined) =>
 export function parseClientsQuery(raw: {
   name?: string | string[];
   phone?: string | string[];
+  page?: string | string[];
 }): ParseResult {
-  const { name, phone } = raw;
+  const { name, phone, page } = raw;
 
   const parsed = findClientSchema.safeParse({
     name: first(name),
     phone: first(phone),
   });
+  const currentPage = pageSchema.parse(Number(first(page)) ?? 1);
 
   if (!parsed.success) {
     const { fieldErrors } = flattenError(parsed.error);
@@ -52,6 +55,7 @@ export function parseClientsQuery(raw: {
       ...initialClientsQuery,
       name: parsed.data.name,
       phone: parsed.data.phone,
+      page: currentPage,
     },
   };
 }

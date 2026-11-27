@@ -32,6 +32,7 @@ export default function MembershipsSection({
   } = useSelection();
 
   const handleClick = (id: string, isSelected: boolean) => {
+    
     if (isSelected) handleRemoveSelect(id);
     else if (!isSelected) handleSelect(id);
   };

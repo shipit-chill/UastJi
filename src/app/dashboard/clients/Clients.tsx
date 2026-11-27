@@ -3,6 +3,9 @@ import Link from "next/link";
 import prisma from "~/lib/prisma";
 import StatusClientMemberships from "./StatusClientMemberships";
 import { ParseResult } from "./searchParams";
+import { buildClientsHref } from "./buildClientsHref";
+import { redirect } from "next/navigation";
+import ClientsPagination from "./ClientsPagination";
 
 const Clients = async ({
   searchParamsResult,
@@ -12,37 +15,43 @@ const Clients = async ({
   const user = await getCurrentUser();
   if (!user.success) return null;
 
-  const { name, phone } = searchParamsResult.query;
-  const listClients = await prisma.client.findMany({
-    where: {
-      ownerId: user.data.id,
-      ...(name ? { name: { contains: name, mode: "insensitive" } } : {}),
-      ...(phone ? { phone: { contains: phone } } : {}),
-    },
-  });
+  const { name, phone, page, pageSize } = searchParamsResult.query;
+  const where = {
+    ownerId: user.data.id,
+    ...(name && { name: { contains: name, mode: "insensitive" as const } }),
+    ...(phone && { phone: { contains: phone } }),
+  };
+  const currentPage = page ?? 1;
 
-  if (listClients.length === 0) {
-    return (
-      <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
-        <p className="font-medium text-slate-900">Пока нет клиентов</p>
-        <p className="mt-1 text-sm text-slate-500">
-          Добавьте первого клиента через форму слева.
-        </p>
-      </li>
-    );
-  } else if (!searchParamsResult.ok) {
-    return (
-      <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
-        <p className="font-medium text-slate-900">Некоректный запрос!</p>
-        <p className="mt-1 text-sm text-slate-500">
-          Не удалось найти клиентов по данному запросу.
-        </p>
-      </li>
-    );
+  const [total, listClients] = await prisma.$transaction([
+    prisma.client.count({ where }),
+    prisma.client.findMany({
+      where,
+      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+      skip: (currentPage - 1) * pageSize,
+      take: pageSize,
+    }),
+  ]);
+
+  const totalPages = Math.max(1, Math.ceil(total / pageSize));
+  const isEmpty = listClients.length === 0;
+  if (total === 0 || isEmpty) {
+    return isEmpty ? <EmptySearch /> : <EmptyList />;
+  }
+
+  if (currentPage > totalPages) {
+    redirect(buildClientsHref(searchParamsResult.query, totalPages));
   }
 
   return (
     <>
+      <li className="p-4">
+        <ClientsPagination
+          query={searchParamsResult.query}
+          total={total}
+          totalPages={totalPages}
+        />
+      </li>
       {listClients.toReversed().map((item) => {
         const formattedDate = item.createdAt
           ? new Date(item.createdAt).toLocaleDateString("ru-RU", {
@@ -111,3 +120,25 @@ const Clients = async ({
 };
 
 export default Clients;
+
+const EmptySearch = () => {
+  return (
+    <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
+      <p className="font-medium text-slate-900">Некоректный запрос!</p>
+      <p className="mt-1 text-sm text-slate-500">
+        Не удалось найти клиентов по данному запросу.
+      </p>
+    </li>
+  );
+};
+
+const EmptyList = () => {
+  return (
+    <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
+      <p className="font-medium text-slate-900">Пока нет клиентов</p>
+      <p className="mt-1 text-sm text-slate-500">
+        Добавьте первого клиента через форму слева.
+      </p>
+    </li>
+  );
+};

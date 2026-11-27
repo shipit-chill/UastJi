@@ -133,3 +133,5 @@ export const findClientSchema = object({
     })
     .pipe(z.string().max(11, "Слишком много цифр").nullable()),
 });
+
+export const pageSchema = z.coerce.number().int().min(1).max(10_000).catch(1)
