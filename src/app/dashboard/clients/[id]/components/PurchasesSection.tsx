@@ -1,13 +1,17 @@
 import type { Purchase } from "@prisma/client";
 import { formattedDate } from "@/app/utils/date";
 import EmptyState from "./EmptyState";
+import { TAKE_LIMIT } from "../utils/getData";
+import Link from "next/link";
 
 type PurchasesSectionProps = {
-  purchase: Purchase[];
+  purchaseData: { purchase: Purchase[]; purchaseCount: number };
+  clientId: string | undefined;
 };
 
 export default function PurchasesSection({
-  purchase,
+  purchaseData,
+  clientId: id,
 }: PurchasesSectionProps) {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
@@ -16,14 +20,14 @@ export default function PurchasesSection({
         История покупок абонементов.
       </p>
 
-      {purchase.length === 0 ? (
+      {purchaseData.purchase.length === 0 ? (
         <EmptyState
           title="Покупок пока нет"
           description="Здесь появятся покупки абонементов клиента."
         />
       ) : (
         <ul className="mt-5 space-y-3">
-          {purchase.map((item) => {
+          {purchaseData.purchase.map((item) => {
             const purchaseDate = formattedDate(item.createdAt);
 
             return (
@@ -64,6 +68,24 @@ export default function PurchasesSection({
             );
           })}
         </ul>
+      )}
+
+      {purchaseData.purchaseCount > TAKE_LIMIT && (
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
+          <p className="text-sm text-slate-500">
+            Ещё покупок:{" "}
+            <span className="font-medium text-slate-900">
+              {purchaseData.purchaseCount - TAKE_LIMIT}
+            </span>
+          </p>
+          <Link
+            href={`/dashboard/clients/${id}/history`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+          >
+            Показать всю историю
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
       )}
     </section>
   );

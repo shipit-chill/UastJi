@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Clients from "./Clients";
 import FindClients from "./FindClients";
-import { ParseResult } from "./searchParams";
+import { ParseResult } from "./utils/searchParams";
 
 const ListClients = ({
   searchParamsResult,
@@ -9,7 +9,7 @@ const ListClients = ({
   searchParamsResult: ParseResult;
 }) => {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto ">
+    <section className="rounded-2xl border border-slate-200 bg-white shadow-sm lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto">
       <div className="lg:sticky lg:top-0 lg:z-10 lg:bg-white">
         <header className="p-6 pb-4">
           <h2 className="text-lg font-semibold text-slate-900">Все клиенты</h2>

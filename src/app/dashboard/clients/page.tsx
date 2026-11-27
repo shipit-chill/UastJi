@@ -5,7 +5,7 @@ import { createClient } from "./actions";
 import { createClientFields } from "./fields";
 import ListClients from "./ListClients";
 import { initialCreateClientsState } from "./types";
-import { parseClientsQuery } from "./searchParams";
+import { parseClientsQuery } from "./utils/searchParams";
 
 export const metadata: Metadata = {
   title: "Клиенты",
@@ -20,8 +20,9 @@ const ClientsPage = async ({
 
   const name = resolvedParams.name;
   const phone = resolvedParams.phone;
+  const page = resolvedParams.page;
 
-  const result = parseClientsQuery({ name, phone });
+  const result = parseClientsQuery({ name, phone, page });
 
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
