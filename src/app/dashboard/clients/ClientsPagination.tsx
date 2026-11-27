@@ -1,6 +1,12 @@
 import Link from "next/link";
-import { ClientsQuery } from "./searchParams";
+import { ClientsQuery } from "./utils/searchParams";
 import { buildClientsHref } from "./buildClientsHref";
+
+const linkClass =
+  "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40";
+
+const disabledClass =
+  "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-400";
 
 const ClientsPagination = ({
   query,
@@ -18,15 +24,21 @@ const ClientsPagination = ({
   return (
     <nav
       aria-label="Пагинация клиентов"
-      className="flex items-center justify-between gap-3 px-6 pb-6"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3"
     >
       {page > 1 ? (
-        <Link href={buildClientsHref(query, page - 1)} scroll={false}>
-          ← Назад
+        <Link
+          href={buildClientsHref(query, page - 1)}
+          scroll={false}
+          className={linkClass}
+        >
+          <span aria-hidden="true">←</span>
+          Назад
         </Link>
       ) : (
-        <span aria-disabled="true" className="opacity-40">
-          ← Назад
+        <span aria-disabled="true" className={disabledClass}>
+          <span aria-hidden="true">←</span>
+          Назад
         </span>
       )}
 
@@ -35,12 +47,18 @@ const ClientsPagination = ({
       </span>
 
       {page < totalPages ? (
-        <Link href={buildClientsHref(query, page + 1)} scroll={false}>
-          Вперёд →
+        <Link
+          href={buildClientsHref(query, page + 1)}
+          scroll={false}
+          className={linkClass}
+        >
+          Вперёд
+          <span aria-hidden="true">→</span>
         </Link>
       ) : (
-        <span aria-disabled="true" className="opacity-40">
-          Вперёд →
+        <span aria-disabled="true" className={disabledClass}>
+          Вперёд
+          <span aria-hidden="true">→</span>
         </span>
       )}
     </nav>

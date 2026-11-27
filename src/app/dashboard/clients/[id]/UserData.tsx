@@ -17,7 +17,7 @@ const UserData = async ({ id }: { id: string }) => {
     notFound();
   }
 
-  const { client, membership, session, purchase } = data;
+  const { client, membership, sessionData, purchaseData } = data;
   const createdDate = formattedDate(client?.createdAt);
 
   return (
@@ -28,8 +28,8 @@ const UserData = async ({ id }: { id: string }) => {
         <MembershipsSection membership={membership} clientId={id} />
 
         <div className="grid gap-6 lg:grid-cols-2">
-          <SessionsSection session={session} clientId={id} />
-          <PurchasesSection purchase={purchase} />
+          <SessionsSection sessionData={sessionData} clientId={id} />
+          <PurchasesSection purchaseData={purchaseData} clientId={id}/>
         </div>
       </SelectionProvider>
     </div>

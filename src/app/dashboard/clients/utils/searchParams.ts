@@ -1,6 +1,7 @@
 import { findClientSchema, pageSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
-import { FindClientFieldErrors } from "./types";
+import { FindClientFieldErrors } from "../types";
+import { firstParams } from "./firstParams";
 
 export type ClientsQuery = {
   name?: string | null;
@@ -9,7 +10,7 @@ export type ClientsQuery = {
   pageSize: number;
 };
 export const CLIENTS_PAGE_SIZE = 4;
-const initialClientsQuery: ClientsQuery = {
+export const initialClientsQuery: ClientsQuery = {
   name: "",
   phone: "",
   page: 1,
@@ -19,13 +20,6 @@ export type ParseResult =
   | { ok: true; query: ClientsQuery; fieldErrors: null }
   | { ok: false; query: ClientsQuery; fieldErrors: FindClientFieldErrors };
 
-const first = (v: string | string[] | undefined) =>
-  Array.isArray(v)
-    ? (v.find((item) => item.trim() !== "") ?? undefined)
-    : v && v.length > 0
-      ? v
-      : undefined;
-
 export function parseClientsQuery(raw: {
   name?: string | string[];
   phone?: string | string[];
@@ -34,10 +28,10 @@ export function parseClientsQuery(raw: {
   const { name, phone, page } = raw;
 
   const parsed = findClientSchema.safeParse({
-    name: first(name),
-    phone: first(phone),
+    name: firstParams(name),
+    phone: firstParams(phone),
   });
-  const currentPage = pageSchema.parse(Number(first(page)) ?? 1);
+  const currentPage = pageSchema.parse(Number(firstParams(page)) ?? 1);
 
   if (!parsed.success) {
     const { fieldErrors } = flattenError(parsed.error);

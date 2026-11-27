@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ClientHistory from "./ClientHistory";
+import { parseHistoryQuery } from "./utils/parseHistoryQuery";
+import { notFound } from "next/navigation";
+import { DataClientHistory } from "./DataClientHistory";
+import { getHistoryPage } from "./utils/getHistoryPage";
 
 export const metadata: Metadata = {
   title: "История клиента",
@@ -8,10 +11,17 @@ export const metadata: Metadata = {
 
 interface IProps {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-const ClientHistoryPage = async ({ params }: IProps) => {
+const ClientHistoryPage = async ({ params, searchParams }: IProps) => {
   const { id } = await params;
+  const { page, tab } = parseHistoryQuery({
+    ...(await searchParams),
+  });
+  const kind = tab === "sessions" || tab === "purchase" ? tab : undefined;
+  const result = await getHistoryPage({ page, tab: kind, clientId: id });
+  if (!result.success || !id) notFound();
 
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
@@ -33,7 +43,7 @@ const ClientHistoryPage = async ({ params }: IProps) => {
       </header>
 
       <div className="mt-8">
-        <ClientHistory />
+        <DataClientHistory result={result} tab={kind} page={page} id={id} />
       </div>
     </div>
   );

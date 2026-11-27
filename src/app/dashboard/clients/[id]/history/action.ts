@@ -40,9 +40,11 @@ export const getHistory = async (clientId: string): Promise<State> => {
 
       const sessions = await tx.session.findMany({
         where: { clientId: client.id },
+        orderBy: { createdAt: "desc" },
       });
       const purchases = await tx.purchase.findMany({
         where: { clientId: client.id },
+        orderBy: { createdAt: "desc" },
       });
 
       return {

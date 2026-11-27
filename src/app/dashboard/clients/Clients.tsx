@@ -2,7 +2,7 @@ import { getCurrentUser } from "@/lib/getCurrentUser";
 import Link from "next/link";
 import prisma from "~/lib/prisma";
 import StatusClientMemberships from "./StatusClientMemberships";
-import { ParseResult } from "./searchParams";
+import { ParseResult } from "./utils/searchParams";
 import { buildClientsHref } from "./buildClientsHref";
 import { redirect } from "next/navigation";
 import ClientsPagination from "./ClientsPagination";
@@ -45,7 +45,7 @@ const Clients = async ({
 
   return (
     <>
-      <li className="p-4">
+      <li>
         <ClientsPagination
           query={searchParamsResult.query}
           total={total}

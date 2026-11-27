@@ -5,7 +5,7 @@ import { createClient } from "./actions";
 import { createClientFields } from "./fields";
 import ListClients from "./ListClients";
 import { initialCreateClientsState } from "./types";
-import { parseClientsQuery } from "./searchParams";
+import { parseClientsQuery } from "./utils/searchParams";
 
 export const metadata: Metadata = {
   title: "Клиенты",
@@ -56,8 +56,6 @@ const ClientsPage = async ({
         </section>
 
         <ListClients searchParamsResult={result} />
-
-        
       </div>
     </div>
   );

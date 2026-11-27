@@ -1,7 +1,7 @@
 import Button from "@/app/components/Button";
 import Link from "next/link";
 import { findClientsFields } from "./fields";
-import { ParseResult } from "./searchParams";
+import { ParseResult } from "./utils/searchParams";
 
 const inputClass =
   "w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";

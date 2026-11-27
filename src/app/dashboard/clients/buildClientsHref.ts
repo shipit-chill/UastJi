@@ -1,4 +1,4 @@
-import { ClientsQuery } from "./searchParams";
+import { ClientsQuery } from "./utils/searchParams";
 
 export function buildClientsHref(query: ClientsQuery, page: number) {
   const params = new URLSearchParams();

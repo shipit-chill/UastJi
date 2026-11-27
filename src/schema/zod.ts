@@ -32,7 +32,7 @@ export const createClientSchema = object({
       const digits = val.replace(/\D/g, "");
       if (digits.length !== 11) {
         ctx.addIssue({
-          code: "custom", 
+          code: "custom",
           message: "Номер должен содержать ровно 11 цифр",
         });
         return z.NEVER;
@@ -134,4 +134,5 @@ export const findClientSchema = object({
     .pipe(z.string().max(11, "Слишком много цифр").nullable()),
 });
 
-export const pageSchema = z.coerce.number().int().min(1).max(10_000).catch(1)
+export const pageSchema = z.coerce.number().int().min(1).max(10_000).catch(1);
+export const tabSchema = z.enum(["sessions", "purchase"]).catch("sessions");
