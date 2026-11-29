@@ -40,12 +40,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           email: user.email,
           createdAt: user.createdAt,
           updatedAt: user.updatedAt,
-          telegramChatId: user.telegramChatId,
         };
       },
     }),
   ],
-  
+
   session: {
     strategy: "jwt",
     maxAge: 604800,
@@ -57,14 +56,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           id: string;
           createdAt: Date | string;
           updatedAt: Date | string;
-          telegramChatId: string | null;
         };
 
         token.id = u.id;
         token.createdAt =
           user.createdAt instanceof Date ? u.createdAt.toString() : u.createdAt;
         token.updatedAt = u.updatedAt;
-        token.telegramChatId = u.telegramChatId;
       }
       return token;
     },
@@ -73,13 +70,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         id: string;
         createdAt: string | Date;
         updatedAt: string | Date;
-        telegramChatId: string | null;
       };
       if (session.user && token) {
         session.user.id = customToken.id;
         session.user.createdAt = customToken.createdAt;
         session.user.updatedAt = customToken.updatedAt;
-        session.user.telegramChatId = customToken.telegramChatId;
       }
       return session;
     },

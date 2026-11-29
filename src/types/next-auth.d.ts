@@ -7,7 +7,6 @@ declare module "next-auth" {
       id: string;
       createdAt: Date | string;
       updatedAt: Date | string;
-      telegramChatId: string | null;
     } & DefaultSession["user"];
   }
 
@@ -16,14 +15,12 @@ declare module "next-auth" {
     id?: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
-    telegramChatId?: string | null;
   }
 
   interface AdapterUser {
     id?: string;
     createdAt?: Date | string;
     updatedAt?: Date | string;
-    telegramChatId?: string | null;
   }
 }
 
@@ -32,6 +29,5 @@ declare module "next-auth/jwt" {
     id: string;
     createdAt: Date | string;
     updatedAt: Date | string;
-    telegramChatId: string | null;
   }
 }

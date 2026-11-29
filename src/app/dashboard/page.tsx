@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import UserData from "./UserData";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: "Дашборд",
 };
 
 export default async function DashboardPage() {
+   await connection();
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <header className="space-y-2">
