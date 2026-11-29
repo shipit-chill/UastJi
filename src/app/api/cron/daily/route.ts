@@ -1,25 +1,46 @@
-import { Resend } from "resend";
+import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+import {
+  createDailyNotifications,
+  sendPending,
+} from "~/services/notifications";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+export const maxDuration = 60;
 
 export async function GET(request: Request) {
-  // 1. Проверка безопасности
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-    return new NextResponse("Unauthorized", { status: 401 });
+  const secret = process.env.CRON_SECRET;
+  if (!secret) {
+    console.error("[cron] CRON_SECRET is not set");
+    return NextResponse.json(
+      { ok: false, error: "CRON_SECRET is not configured" },
+      { status: 500 },
+    );
+  }
+
+  const authHeader = request.headers.get("authorization") ?? "";
+  if (!isAuthorized(authHeader, secret)) {
+    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
   }
 
   try {
-    await resend.emails.send({
-      from: "frajz7177@gmail.com",
-      to: "user@example.com",
-      subject: "Ваше ежедневное уведомление",
-      html: "<p>Текст уведомления</p>",
-    });
+    const { created } = await createDailyNotifications();
+    const { sent, failed } = await sendPending();
 
-    return NextResponse.json({ success: true });
+    return NextResponse.json({ ok: true, created, sent, failed });
   } catch (error) {
-    return NextResponse.json({ error }, { status: 500 });
+    console.error("[cron] daily run failed", error);
+    return NextResponse.json(
+      { ok: false, error: "Cron run failed" },
+      { status: 500 },
+    );
   }
+}
+
+function isAuthorized(header: string, secret: string): boolean {
+  const provided = Buffer.from(header);
+  const expected = Buffer.from(`Bearer ${secret}`);
+
+  return (
+    provided.length === expected.length && timingSafeEqual(provided, expected)
+  );
 }
