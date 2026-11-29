@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import EnablePushButton from "../components/EnablePushButton";
 import UserData from "./UserData";
 import { connection } from "next/server";
 
@@ -52,6 +53,18 @@ export default async function DashboardPage() {
               На главную
               <span aria-hidden="true">→</span>
             </Link>
+          </div>
+
+          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+            <p className="text-sm font-semibold text-slate-900">
+              Push-уведомления
+            </p>
+            <p className="mt-1 text-xs text-slate-500">
+              Напоминания о заканчивающихся абонементах.
+            </p>
+            <div className="mt-3">
+              <EnablePushButton />
+            </div>
           </div>
         </aside>
       </div>
