@@ -20,6 +20,8 @@ model User {
   createdAt         DateTime           @default(now()) @db.Date
   updatedAt         DateTime           @updatedAt @db.Date
   password          String
+  emailNotifications Boolean @default(true)
+  pushNotifications  Boolean @default(true)
   clients           Client[]
   pushSubscriptions PushSubscription[]
   notifications     Notification[]

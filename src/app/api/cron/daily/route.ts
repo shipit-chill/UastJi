@@ -1,9 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
-import {
-  createDailyNotifications,
-  sendPending,
-} from "~/services/notifications";
+import { createDailyNotifications } from "~/services/notifications/daily-notifications";
+import { sendPending } from "~/services/notifications/send";
 
 export const maxDuration = 60;
 
@@ -19,7 +17,10 @@ export async function GET(request: Request) {
 
   const authHeader = request.headers.get("authorization") ?? "";
   if (!isAuthorized(authHeader, secret)) {
-    return NextResponse.json({ ok: false, error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { ok: false, error: "Unauthorized" },
+      { status: 401 },
+    );
   }
 
   try {
