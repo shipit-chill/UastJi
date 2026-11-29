@@ -4,38 +4,89 @@ import prisma from "~/lib/prisma";
 import { emailTransport } from "./email";
 import { pushTransport } from "./push";
 
-export async function deliver(n: Notification): Promise<void> {
+export type ChannelStatus = "sent" | "skipped" | "failed";
+
+export type DeliveryResult = {
+  email: ChannelStatus;
+  push: ChannelStatus;
+  notes: string[];
+};
+
+type ChannelName = "email" | "push";
+
+export async function deliver(n: Notification): Promise<DeliveryResult> {
   const user = await prisma.user.findUnique({ where: { id: n.userId } });
-  if (!user) return;
 
-  const channels: Promise<void>[] = [];
-
-  if (user.emailNotifications && user.email) {
-    channels.push(emailTransport.send(n, user));
+  if (!user) {
+    return {
+      email: "skipped",
+      push: "skipped",
+      notes: ["пользователь не найден"],
+    };
   }
 
-  if (user.pushNotifications) {
+  const channels: Array<{ name: ChannelName; promise: Promise<void> }> = [];
+  const notes: string[] = [];
+
+  if (!user.emailNotifications) {
+    notes.push("email: отключён пользователем");
+  } else if (!user.email) {
+    notes.push("email: не указан");
+  } else {
+    channels.push({ name: "email", promise: emailTransport.send(n, user) });
+  }
+
+  if (!user.pushNotifications) {
+    notes.push("push: отключён пользователем");
+  } else {
     const subscriptions = await prisma.pushSubscription.count({
       where: { userId: user.id },
     });
 
-    if (subscriptions > 0) {
-      channels.push(pushTransport.send(n, user));
+    if (subscriptions === 0) {
+      notes.push("push: нет подписок на устройствах");
+    } else {
+      channels.push({ name: "push", promise: pushTransport.send(n, user) });
     }
   }
 
-  if (channels.length === 0) return;
+  const statuses: Record<ChannelName, ChannelStatus> = {
+    email: "skipped",
+    push: "skipped",
+  };
 
-  const results = await Promise.allSettled(channels);
-  const rejected = results.filter(
-    (result): result is PromiseRejectedResult => result.status === "rejected",
+  if (channels.length === 0) {
+    return { ...statuses, notes };
+  }
+
+  const results = await Promise.allSettled(
+    channels.map((channel) => channel.promise),
   );
+  const errors: string[] = [];
 
-  if (rejected.length === results.length) {
-    throw rejected[0].reason;
+  results.forEach((result, index) => {
+    const name = channels[index].name;
+
+    if (result.status === "fulfilled") {
+      statuses[name] = "sent";
+      return;
+    }
+
+    statuses[name] = "failed";
+    const message =
+      result.reason instanceof Error
+        ? result.reason.message
+        : String(result.reason);
+    errors.push(`${name}: ${message}`);
+  });
+
+  if (errors.length === channels.length) {
+    throw new Error(errors.join("; "));
   }
 
-  for (const result of rejected) {
-    console.error("[notifications] канал не доставлен:", result.reason);
+  if (errors.length > 0) {
+    console.error("[notifications] часть каналов не доставлена:", errors);
   }
+
+  return { ...statuses, notes: [...notes, ...errors] };
 }

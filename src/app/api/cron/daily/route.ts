@@ -25,9 +25,9 @@ export async function GET(request: Request) {
 
   try {
     const { created } = await createDailyNotifications();
-    const { sent, failed } = await sendPending();
+    const { sent, failed, deliveries } = await sendPending();
 
-    return NextResponse.json({ ok: true, created, sent, failed });
+    return NextResponse.json({ ok: true, created, sent, failed, deliveries });
   } catch (error) {
     console.error("[cron] daily run failed", error);
     return NextResponse.json(
