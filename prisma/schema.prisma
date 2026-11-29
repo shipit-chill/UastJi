@@ -14,31 +14,66 @@ datasource db {
 }
 
 model User {
-  id             String   @id @default(cuid())
-   name      String @default("Неизвестно")
+  id                String             @id @default(cuid())
+  name              String             @default("Неизвестно")
+  email             String             @unique
+  createdAt         DateTime           @default(now()) @db.Date
+  updatedAt         DateTime           @updatedAt @db.Date
+  password          String
+  clients           Client[]
+  pushSubscriptions PushSubscription[]
+  notifications     Notification[]
 
-  email          String   @unique
-  createdAt      DateTime  @db.Date @default(now())
-  updatedAt      DateTime @db.Date @updatedAt
-  password       String
-  telegramChatId String?  @unique
-  clients        Client[]
-
-  @@index([email])
   @@map("user")
 }
 
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@map("push_subscription")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  clientId  String
+  type      String // "subscription_expiring"
+  text      String
+  status    String    @default("pending") // pending | sent | failed
+  attempts  Int       @default(0)
+  dedupeKey String    @unique // защита от дублей
+  createdAt DateTime  @default(now())
+  sentAt    DateTime?
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  client    Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  membershipId String?
+  membership   Membership? @relation(fields: [membershipId], references: [id], onDelete: SetNull)
+
+@@index([membershipId])
+
+  @@index([userId])
+  @@index([status])
+}
+
 model Client {
-  id          String       @id @default(cuid())
-   name      String  @default("Неизвестно")
-  ownerId     String
-  owner       User         @relation(fields: [ownerId], references: [id])
-  createdAt   DateTime   @db.Date   @default(now())
-  updatedAt   DateTime    @db.Date @updatedAt
-  phone       String?
-  memberships Membership[]
-  sessions    Session[]    @relation("ClientSessions")
-  purchases   Purchase[]   @relation("ClientPurchases")
+  id            String         @id @default(cuid())
+  name          String         @default("Неизвестно")
+  ownerId       String
+  owner         User           @relation(fields: [ownerId], references: [id])
+  createdAt     DateTime       @default(now()) @db.Date
+  updatedAt     DateTime       @updatedAt @db.Date
+  phone         String?
+  memberships   Membership[]
+  sessions      Session[]      @relation("ClientSessions")
+  purchases     Purchase[]     @relation("ClientPurchases")
+  notifications Notification[]
 
   @@unique([ownerId, phone])
   @@index([ownerId])
@@ -46,16 +81,18 @@ model Client {
 }
 
 model Membership {
-  id       String @id @default(cuid())
-  clientId String
-  client   Client @relation(fields: [clientId], references: [id], onDelete: Cascade)
-  name String @default("Без имени")
+  id                String     @id @default(cuid())
+  clientId          String
+  client            Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name              String     @default("Без имени")
   totalSessions     Int
   remainingSessions Int
-  createdAt         DateTime  @db.Date  @default(now())
-  expiresAt         DateTime @db.Date
+  createdAt         DateTime   @default(now()) @db.Date
+  expiresAt         DateTime   @db.Date
+  lastNotifiedAt    DateTime?  @db.Date
   sessions          Session[]  @relation("MembershipSessions")
   purchases         Purchase[] @relation("MembershipPurchases")
+  notifications Notification[]
 
   @@map("membership")
 }
@@ -64,7 +101,7 @@ model Session {
   id           String     @id @default(cuid())
   clientId     String
   membershipId String
-  createdAt    DateTime  @db.Date  @default(now())
+  createdAt    DateTime   @default(now()) @db.Date
   membership   Membership @relation("MembershipSessions", fields: [membershipId], references: [id], onDelete: Cascade)
   client       Client     @relation("ClientSessions", fields: [clientId], references: [id], onDelete: Cascade)
 
@@ -78,9 +115,8 @@ model Purchase {
   client       Client     @relation("ClientPurchases", fields: [clientId], references: [id], onDelete: Cascade)
   membershipId String
   membership   Membership @relation("MembershipPurchases", fields: [membershipId], references: [id], onDelete: Cascade) // Purchase ссылается на Membership, который он создал
-  createdAt    DateTime @db.Date   @default(now())
+  createdAt    DateTime   @default(now()) @db.Date
 
   @@index([clientId])
   @@map("purchase")
 }
-
