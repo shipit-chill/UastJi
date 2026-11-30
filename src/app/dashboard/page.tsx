@@ -1,7 +1,7 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import EnablePushButton from "../components/EnablePushButton";
 import UserData from "./UserData";
 import { connection } from "next/server";
 
@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function DashboardPage() {
-   await connection();
+  await connection();
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <header className="space-y-2">
@@ -47,24 +47,19 @@ export default async function DashboardPage() {
               <span aria-hidden="true">→</span>
             </Link>
             <Link
+              href="/dashboard/notifications"
+              className="flex items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+            >
+              Уведомления
+              <span aria-hidden="true">→</span>
+            </Link>
+            <Link
               href="/"
               className="flex items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
             >
               На главную
               <span aria-hidden="true">→</span>
             </Link>
-          </div>
-
-          <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-            <p className="text-sm font-semibold text-slate-900">
-              Push-уведомления
-            </p>
-            <p className="mt-1 text-xs text-slate-500">
-              Напоминания о заканчивающихся абонементах.
-            </p>
-            <div className="mt-3">
-              <EnablePushButton />
-            </div>
           </div>
         </aside>
       </div>

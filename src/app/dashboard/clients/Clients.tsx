@@ -124,7 +124,7 @@ export default Clients;
 const EmptySearch = () => {
   return (
     <li className="rounded-xl border border-dashed border-slate-200 bg-slate-50 px-6 py-10 text-center">
-      <p className="font-medium text-slate-900">Некоректный запрос!</p>
+      <p className="font-medium text-slate-900">Некорректный запрос!</p>
       <p className="mt-1 text-sm text-slate-500">
         Не удалось найти клиентов по данному запросу.
       </p>

@@ -9,7 +9,6 @@ export type SendPendingResult = {
     id: string;
     outcome: "sent" | "failed";
     email: DeliveryResult["email"];
-    push: DeliveryResult["push"];
     notes: string[];
   }>;
 };
@@ -40,7 +39,6 @@ export async function sendPending(
         id: notification.id,
         outcome: "sent",
         email: result.email,
-        push: result.push,
         notes: result.notes,
       });
     } catch (error) {
@@ -57,7 +55,6 @@ export async function sendPending(
         id: notification.id,
         outcome: "failed",
         email: "skipped",
-        push: "skipped",
         notes: [error instanceof Error ? error.message : String(error)],
       });
       console.error(

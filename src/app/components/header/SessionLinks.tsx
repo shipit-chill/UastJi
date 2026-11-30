@@ -29,9 +29,13 @@ export default async function SessionLinks() {
       <Link href="/dashboard" className={linkClass}>
         Дашборд
       </Link>
+      <Link href="/dashboard/notifications" className={linkClass}>
+        Уведомления
+      </Link>
       <Link href="/dashboard/clients" className={linkClass}>
         Клиенты
       </Link>
+
       <Divider />
       <SignOutButton />
     </>
