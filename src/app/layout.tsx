@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s — UastJi",
   },
   description:
-    "UastJi — лёгкая CRM для тренеров и студий: клиенты, абонементы, списание занятий, история и Telegram-напоминания.",
+    "UastJi — лёгкая CRM для тренеров и студий: клиенты, абонементы, списание занятий, история и email-напоминания.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

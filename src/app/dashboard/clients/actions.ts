@@ -86,7 +86,7 @@ export const getMemberships = async (clientId: string) => {
       },
     });
     if (memberships.length === 0) {
-      return "Абонементы отстутсвуют.";
+      return "Абонементов пока нет.";
     }
 
     return memberships;

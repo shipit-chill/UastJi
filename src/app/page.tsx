@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "CRM для тренеров и студий",
   description:
-    "Клиенты, абонементы и списания занятий в одном месте. UastJi напоминает в Telegram, когда абонемент заканчивается.",
+    "Клиенты, абонементы и списания занятий в одном месте. UastJi присылает email, когда абонемент заканчивается.",
 };
 
 const features = [
@@ -73,9 +73,9 @@ const features = [
     ),
   },
   {
-    title: "Telegram-напоминания",
+    title: "Email-напоминания",
     description:
-      "Приходит сообщение, когда у клиента заканчивается абонемент — не нужно проверять вручную.",
+      "Приходит письмо, когда у клиента заканчивается абонемент — не нужно проверять вручную.",
     icon: (
       <svg
         className="h-5 w-5"
@@ -86,8 +86,8 @@ const features = [
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="m22 2-7 20-4-9-9-4Z" />
-        <path d="M22 2 11 13" />
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
       </svg>
     ),
   },
@@ -133,7 +133,7 @@ export default function Home() {
 
           <p className="mt-4 max-w-xl text-lg text-slate-600">
             UastJi помогает вести учёт без Excel и блокнота: остаток занятий,
-            срок действия абонемента, история списаний и Telegram-напоминания,
+            срок действия абонемента, история списаний и email-напоминания,
             когда пора продлить.
           </p>
 

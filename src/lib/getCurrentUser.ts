@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Session } from "next-auth";
 import { auth } from "~/src/auth/auth";
+import { unstable_rethrow } from "next/navigation";
 
 export type CurrentUser = NonNullable<Session["user"]>;
 

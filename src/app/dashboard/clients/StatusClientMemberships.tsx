@@ -6,63 +6,93 @@ import { useEffect, useState } from "react";
 import { getMemberships } from "./actions";
 import MembershipStatusBadge from "./MembershipStatusBadge";
 
+const VISIBLE_COUNT = 2;
+
 const StatusClientMemberships = ({ clientId }: { clientId: string }) => {
-  const [result, setResult] = useState<Membership[] | string>(
-    "Абонементы отстутсвуют.",
-  );
+  const [result, setResult] = useState<Membership[] | string | null>(null);
   const [showStatuses, setShowStatuses] = useState<boolean>(true);
 
   useEffect(() => {
-    const fethData = async () => {
+    let active = true;
+
+    const fetchData = async () => {
       const response = await getMemberships(clientId);
-      setResult(response);
+      if (active) setResult(response);
     };
-    fethData();
+
+    fetchData();
+
+    return () => {
+      active = false;
+    };
   }, [clientId]);
 
-  if (typeof result === "string")
+  if (result === null) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-200 bg-white px-3 py-4 text-sm text-slate-500">
-        {result}
+      <div className="space-y-2" aria-hidden="true">
+        <span className="block h-9 animate-pulse rounded-lg bg-slate-100" />
+        <span className="block h-9 w-3/4 animate-pulse rounded-lg bg-slate-100" />
+      </div>
+    );
+  }
+
+  if (typeof result === "string" || result.length === 0) {
+    return (
+      <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-500">
+        {typeof result === "string"
+          ? result
+          : "Абонементов пока нет — добавьте первый в профиле клиента."}
       </p>
     );
+  }
+
+  const hiddenCount = result.length - VISIBLE_COUNT;
 
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-3 sm:p-4">
+    <div className="flex flex-col gap-2">
       <ul className="flex flex-col gap-2">
         {result.map((item, i) => {
           const statusMembership = getMembershipStatus(item);
-          if (i + 1 >= 3 && showStatuses) {
+          if (i >= VISIBLE_COUNT && showStatuses) {
             return null;
           }
 
           return (
             <li
               key={item.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-white px-3 py-2"
+              className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2"
             >
               <p className="min-w-0 truncate text-sm font-medium text-slate-900">
                 {item.name}
               </p>
-              <MembershipStatusBadge status={statusMembership} />
+              <div className="flex shrink-0 items-center gap-2">
+                <span className="hidden text-xs text-slate-500 sm:inline">
+                  осталось {item.remainingSessions}
+                </span>
+                <MembershipStatusBadge status={statusMembership} />
+              </div>
             </li>
           );
         })}
       </ul>
 
-      {result.length > 2 && (
+      {hiddenCount > 0 && (
         <Button
           size="sm"
-          className="self-end"
+          variant="ghost"
+          className="self-start px-2"
           aria-expanded={!showStatuses}
           onClick={() => {
             setShowStatuses((prev) => !prev);
           }}
-          variant={showStatuses ? "primary" : "secondary"}
         >
-          {showStatuses
-            ? `Показать еще + ${result.length - 2}x`
-            : `Скрыть  ${result.length - 2}x`}
+          {showStatuses ? `Показать ещё ${hiddenCount}` : "Свернуть"}
+          <span
+            aria-hidden="true"
+            className={`transition-transform ${showStatuses ? "" : "rotate-180"}`}
+          >
+            ⌄
+          </span>
         </Button>
       )}
     </div>
