@@ -38,6 +38,7 @@ export const getData = async (): Promise<State> => {
     const notification = await prisma.notification.findMany({
       where: { userId: user.data.id },
       include: { membership: true, client: true, user: true },
+      orderBy: { createdAt: "desc" },
     });
     if (notification.length === 0) {
       return {

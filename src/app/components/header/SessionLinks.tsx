@@ -2,7 +2,7 @@ import Link from "next/link";
 import { getCurrentUser } from "@/lib/getCurrentUser";
 import SignOutButton from "../SignOutButton";
 import Divider from "./Divider";
-import { linkClass, primaryLinkClass } from "./styles";
+import { linkClass } from "./styles";
 import { connection } from "next/server";
 
 export default async function SessionLinks() {
@@ -17,9 +17,9 @@ export default async function SessionLinks() {
         <Link href="/login" className={linkClass}>
           Вход
         </Link>
-        <Link href="/registration" className={primaryLinkClass}>
+        {/* <Link href="/registration" className={primaryLinkClass}>
           Регистрация
-        </Link>
+        </Link> */}
       </>
     );
   }

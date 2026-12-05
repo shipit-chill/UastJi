@@ -3,7 +3,9 @@ import type { Membership } from "@prisma/client";
 import Button from "@/app/components/Button";
 import { formattedDate } from "@/app/utils/date";
 import EmptyState from "./EmptyState";
-import UniversalForm, { FormState } from "@/app/components/UniversalForm";
+import UniversalForm, {
+  FormState,
+} from "@/app/components/UniversalForm/UniversalForm";
 import { membershipsFields } from "../fields";
 import { createMembership } from "../action";
 import { useSelection } from "../provider/SectionWrapper";
@@ -32,7 +34,6 @@ export default function MembershipsSection({
   } = useSelection();
 
   const handleClick = (id: string, isSelected: boolean) => {
-    
     if (isSelected) handleRemoveSelect(id);
     else if (!isSelected) handleSelect(id);
   };

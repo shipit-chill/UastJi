@@ -7,7 +7,7 @@ import { flattenError } from "zod/v4/core";
 import { getCurrentUser } from "@/lib/getCurrentUser";
 import prisma from "~/lib/prisma";
 import { revalidatePath } from "next/cache";
-import { FormState } from "@/app/components/UniversalForm";
+import { FormState } from "@/app/components/UniversalForm/UniversalForm";
 import { Prisma } from "@prisma/client";
 
 export const createClient = async (

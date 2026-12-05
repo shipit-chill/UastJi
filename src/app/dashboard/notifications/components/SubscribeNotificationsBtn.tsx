@@ -1,6 +1,6 @@
 "use client";
 import Button from "@/app/components/Button";
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useErrorNotifications } from "@/app/components/NotificationProvider";
 import { setEmailNotifications } from "../actions/setEmailNotifications";
 
@@ -9,6 +9,12 @@ const SubscribeNotificationsBtn = ({ subscribed }: { subscribed: boolean }) => {
   const [isPending, startTransition] = useTransition();
 
   const { showError } = useErrorNotifications();
+
+  useEffect(() => {
+    startTransition(() => {
+      setSubscribe(subscribed);
+    });
+  }, [subscribed]);
 
   const handleClick = () => {
     const next = !subscribe;

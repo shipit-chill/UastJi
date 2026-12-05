@@ -5,8 +5,9 @@ import { signInWithCredentials } from "@/actions/sign-in";
 import { signInSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
 import { redirect } from "next/navigation";
-import { FormState } from "../components/UniversalForm";
-import { initialLoginState } from "./page";
+import { signIn } from "@/auth/auth";
+import { FormState } from "../components/UniversalForm/types";
+import { initialLoginState } from "./state";
 
 export const loginIntoAccount = async function (
   prevState: FormState,
@@ -23,7 +24,7 @@ export const loginIntoAccount = async function (
       ...initialLoginState,
       success: false,
       fieldErrors,
-      error:"Ошибка валидации данных формы."
+      error: "Ошибка валидации данных формы.",
     };
   }
 
@@ -50,3 +51,10 @@ export const loginIntoAccount = async function (
   }
   redirect("/dashboard");
 };
+
+export async function loginWithGithub() {
+  await signIn("github", { redirectTo: "/dashboard" });
+}
+export async function loginWithGoogle() {
+  await signIn("google", { redirectTo: "/dashboard" });
+}

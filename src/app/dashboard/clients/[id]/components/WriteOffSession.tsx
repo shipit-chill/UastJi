@@ -3,7 +3,7 @@
 import Button from "@/app/components/Button";
 import { useEffect, useState, useTransition } from "react";
 import { createSession, FormStateWithErrorsArr } from "../action";
-import { FormState } from "@/app/components/UniversalForm";
+import { FormState } from "@/app/components/UniversalForm/UniversalForm";
 import { initialCreateSession } from "../../config";
 import { useErrorNotifications } from "@/app/components/NotificationProvider";
 import { useSelection } from "../provider/SectionWrapper";

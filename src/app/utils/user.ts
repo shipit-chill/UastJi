@@ -8,3 +8,18 @@ export async function getUserFromDb(email: string) {
     },
   });
 }
+
+export async function createOAuthUser({
+  email,
+  name,
+}: {
+  email: string;
+  name: string;
+}) {
+  return await prisma.user.create({
+    data: {
+      email,
+      name,
+    },
+  });
+}

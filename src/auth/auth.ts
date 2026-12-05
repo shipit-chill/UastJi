@@ -2,9 +2,11 @@ import "server-only";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { signInSchema } from "@/schema/zod";
-import { getUserFromDb } from "@/app/utils/user";
+import { createOAuthUser, getUserFromDb } from "@/app/utils/user";
 import bcrypt from "bcryptjs";
 import { JWT } from "next-auth/jwt";
+import Github from "next-auth/providers/github";
+import Google from "next-auth/providers/google";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -43,6 +45,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         };
       },
     }),
+    Github,
+    Google,
   ],
 
   session: {
@@ -50,7 +54,56 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     maxAge: 604800,
   },
   callbacks: {
-    async jwt({ token, user }) {
+    async signIn({ user, account }) {
+      const oauthProviders = ["github", "google"];
+
+      if (account && oauthProviders.includes(account.provider)) {
+        if (!user.email) {
+          return "/login?error=NoEmailProvided";
+        }
+
+        const existingUser = await getUserFromDb(user.email);
+
+        if (existingUser) {
+          if (existingUser.password) {
+            return "/login?error=EmailAlreadyExists";
+          }
+          return true;
+        }
+
+        await createOAuthUser({
+          email: user.email,
+          name: user.name ?? "Пользователь",
+        });
+      }
+
+      return true;
+    },
+    async jwt({ token, user, account }) {
+      const oauthProviders = ["github", "google"];
+
+      if (account && oauthProviders.includes(account.provider) && user?.email) {
+        let dbUser = await getUserFromDb(user.email);
+
+        if (!dbUser) {
+          dbUser = await createOAuthUser({
+            email: user.email,
+            name: user.name ?? "Без имени",
+          });
+        }
+
+        token.id = dbUser.id;
+        token.name = dbUser.name;
+        token.createdAt =
+          dbUser.createdAt instanceof Date
+            ? dbUser.createdAt.toString()
+            : dbUser.createdAt;
+        token.updatedAt =
+          dbUser.updatedAt instanceof Date
+            ? dbUser.updatedAt.toString()
+            : dbUser.updatedAt;
+        return token;
+      }
       if (user) {
         const u = user as {
           id: string;

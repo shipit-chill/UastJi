@@ -6,7 +6,7 @@ import { flattenError } from "zod/v4/core";
 import prisma from "~/lib/prisma";
 import { saltAndHashPassword } from "../utils/password";
 import { redirect } from "next/navigation";
-import { FormState } from "../components/UniversalForm";
+import { FormState } from "../components/UniversalForm/UniversalForm";
 import { initialRegistrationState } from "./page";
 
 function isUniqueViolation(error: unknown): boolean {
@@ -67,5 +67,4 @@ export const registrationAccount = async function (
     };
   }
   redirect("/login");
-
 };
