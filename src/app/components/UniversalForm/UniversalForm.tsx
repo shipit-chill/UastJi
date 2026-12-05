@@ -1,44 +1,18 @@
 "use client";
 
-import {
-  HTMLInputTypeAttribute,
-  useActionState,
-  useEffect,
-  useId,
-} from "react";
-import Button from "./Button";
-import { useErrorNotifications } from "./NotificationProvider";
+import { useActionState, useEffect, useId } from "react";
+import Button from "../Button";
+import { useErrorNotifications } from "../NotificationProvider";
+import { FormState, UniversalFormProps } from "./types";
 
-export type FormFieldConfig = {
-  label: string;
-  type?: HTMLInputTypeAttribute;
-  placeholder?: string;
-  autoComplete?: string;
-  required?: boolean;
-  minLength?: number;
-  maxLength?: number;
-  inputMode?: "text" | "tel" | "email" | "numeric" | "decimal" | "url";
-  hint?: string;
-  disabled?: boolean;
-};
+export type {
+  FormFieldConfig,
+  FormFields,
+  FormState,
+  UniversalFormProps,
+} from "./types";
 
-export type FormFields = Record<string, FormFieldConfig>;
 
-export type FormState = {
-  success: boolean;
-  error: string | null;
-  fieldErrors: Record<string, string[] | undefined>;
-};
-
-export type UniversalFormProps<S extends FormState> = {
-  action: (state: S, formData: FormData) => S | Promise<S>;
-  initialState: S;
-  fields: FormFields;
-  submitLabel: string;
-  pendingLabel?: string;
-  className?: string;
-  fullWidth?: boolean;
-};
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";

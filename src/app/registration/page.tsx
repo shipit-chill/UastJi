@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import UniversalForm, { FormState } from "@/app/components/UniversalForm";
+import UniversalForm, {
+  FormState,
+} from "@/app/components/UniversalForm/UniversalForm";
 import { registrationFields } from "./fields";
 import { registrationAccount } from "./actions";
 

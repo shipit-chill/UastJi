@@ -1,6 +1,7 @@
 import prisma from "~/lib/prisma";
 import { deliver, type DeliveryResult } from "./deliver";
 import { MAX_ATTEMPTS } from "./notifications";
+import { getCurrentUser } from "@/lib/getCurrentUser";
 
 export type SendPendingResult = {
   sent: number;
@@ -30,17 +31,33 @@ export async function sendPending(
   for (const notification of pending) {
     try {
       const result = await deliverN(notification);
-      await prisma.notification.update({
-        where: { id: notification.id },
-        data: { status: "sent", sentAt: new Date() },
+
+      const getUser = await getCurrentUser();
+      if (!getUser.success) {
+        throw new Error();
+      }
+      const user = await prisma.user.findUnique({
+        where: {
+          id: getUser.data.id,
+        },
       });
-      sent += 1;
-      deliveries.push({
-        id: notification.id,
-        outcome: "sent",
-        email: result.email,
-        notes: result.notes,
-      });
+
+      if (user?.appNotifications) {
+        await prisma.notification.update({
+          where: { id: notification.id },
+          data: { status: "sent", sentAt: new Date() },
+        });
+        sent += 1;
+        deliveries.push({
+          id: notification.id,
+          outcome: "sent",
+          email: result.email,
+          notes: result.notes,
+        });
+      }
+      else if(!user?.appNotifications){
+     
+      }
     } catch (error) {
       const attempts = notification.attempts + 1;
       await prisma.notification.update({

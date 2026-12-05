@@ -3,6 +3,9 @@ import getSubscription from "../utils/getSubscription";
 
 const SubscribeData = async () => {
   const sub = await getSubscription();
+  if (!sub.success) {
+    return null;
+  }
   const subscribed = sub.subscribed ?? false;
 
   return (
@@ -44,8 +47,8 @@ const SubscribeData = async () => {
         }
       >
         {subscribed
-          ? "Подписка активна — письма будут приходить на вашу почту."
-          : "Подписка выключена — вы не получаете письма."}
+          ? "Подписка активна — письма будут приходить на вашу почту и на сайт."
+          : "Подписка выключена — вы не получаете письма на почту или на сайт."}
       </div>
 
       <SubscribeNotificationsBtn subscribed={subscribed} />

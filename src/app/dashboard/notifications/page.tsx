@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import NotificationsList from "./components/NotificationsList";
 import SubscribeData from "./components/SubscribeData";
+import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: "Уведомления",
 };
 
-const NotificationsPage = () => {
+const NotificationsPage = async () => {
+  await connection();
   return (
     <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
       <header className="space-y-2">

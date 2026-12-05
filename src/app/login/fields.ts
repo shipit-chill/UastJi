@@ -1,4 +1,4 @@
-import type { FormFields } from "@/app/components/UniversalForm";
+import type { FormFields } from "@/app/components/UniversalForm/UniversalForm";
 
 export const loginFields = {
   email: {

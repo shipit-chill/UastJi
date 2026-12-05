@@ -1,6 +1,6 @@
 export const instant = false;
 import type { Metadata } from "next";
-import UniversalForm from "@/app/components/UniversalForm";
+import UniversalForm from "@/app/components/UniversalForm/UniversalForm";
 import { createClient } from "./actions";
 import { createClientFields } from "./fields";
 import ListClients from "./ListClients";

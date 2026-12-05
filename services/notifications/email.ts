@@ -7,7 +7,7 @@ export const emailTransport: Transport = {
   async send(n, user) {
     const { error } = await resend.emails.send({
       from: "onboarding@resend.dev", // пока нет домена
-      to: "frajz7177@gmail.com",
+      to: user.email,
       subject: "Абонемент заканчивается",
       text: n.text,
     });

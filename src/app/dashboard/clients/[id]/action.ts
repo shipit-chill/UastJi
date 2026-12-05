@@ -1,6 +1,6 @@
 "use server";
 import "server-only";
-import { FormState } from "@/app/components/UniversalForm";
+import { FormState } from "@/app/components/UniversalForm/UniversalForm";
 import { initialMembershipsState } from "./components/MembershipsSection";
 import { getCurrentUser } from "@/lib/getCurrentUser";
 import { createMembershipSchema, createSessionSchema } from "@/schema/zod";
