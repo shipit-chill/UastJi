@@ -42,6 +42,7 @@ next-env.d.ts
 
 
 # md files
+REWIEW.md
 QUESTS.md
 node_modules/
 dist/
