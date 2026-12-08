@@ -1,7 +1,9 @@
-export const instant = false;
 import type { Metadata } from "next";
 import Link from "next/link";
+
 import { UserCard } from "./UserCard";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Профиль клиента",

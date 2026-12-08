@@ -1,6 +1,8 @@
-import { formattedDate } from "@/app/utils/date";
 import Link from "next/link";
-import { getData } from "../utils/getData";
+
+import { formattedDate } from "@/lib/date";
+
+import { getNotificationsData } from "../utils/getNotificationsData";
 
 const statusStyles: Record<string, string> = {
   sent: "border-emerald-200 bg-emerald-50 text-emerald-700",
@@ -15,7 +17,7 @@ const statusLabels: Record<string, string> = {
 };
 
 const NotificationsList = async () => {
-  const { data, error, message, success } = await getData();
+  const { data, error, message, success } = await getNotificationsData();
 
   if (!success) {
     return (

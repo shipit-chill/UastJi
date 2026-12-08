@@ -1,10 +1,11 @@
 import { Suspense } from "react";
-import UserData from "./UserData";
+
+import ClientProfileData from "./ClientProfileData";
 
 export const UserCard = ({ id }: { id: string }) => {
   return (
     <Suspense fallback={<UserCardSkeleton />}>
-      <UserData id={id} />
+      <ClientProfileData id={id} />
     </Suspense>
   );
 };

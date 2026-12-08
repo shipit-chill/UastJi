@@ -1,14 +1,19 @@
 "use server";
 
 import "server-only";
-import { createClientSchema } from "@/schema/zod";
-import { CreateClientsState, initialCreateClientsState } from "./types";
-import { flattenError } from "zod/v4/core";
-import { getCurrentUser } from "@/lib/getCurrentUser";
-import prisma from "~/lib/prisma";
+
 import { revalidatePath } from "next/cache";
-import { FormState } from "@/app/components/UniversalForm/UniversalForm";
+
 import { Prisma } from "@prisma/client";
+import { flattenError } from "zod/v4/core";
+
+import type { FormState } from "@/app/components/UniversalForm/types";
+import { getActionUser } from "@/lib/auth/requireUser";
+import { createClientSchema } from "@/schema";
+
+import prisma from "~/lib/prisma";
+
+import { CreateClientsState, initialCreateClientsState } from "./types";
 
 export const createClient = async (
   prevState: FormState,
@@ -17,9 +22,9 @@ export const createClient = async (
   const name = formuser.get("name") as string;
   const phone = (formuser.get("phone") as string) || null;
 
-  const user = await getCurrentUser();
+  const user = await getActionUser();
 
-  if (!user.success) {
+  if (!user) {
     return {
       ...initialCreateClientsState,
       success: false,
@@ -45,9 +50,9 @@ export const createClient = async (
   try {
     await prisma.client.create({
       data: {
-        name,
+        name: parsed.data.name,
         phone: parsed.data.phone,
-        ownerId: user.data.id,
+        ownerId: user.id,
       },
     });
   } catch (error) {
@@ -76,22 +81,4 @@ export const createClient = async (
   }
   revalidatePath("/dashboard/clients");
   return initialCreateClientsState;
-};
-
-export const getMemberships = async (clientId: string) => {
-  try {
-    const memberships = await prisma.membership.findMany({
-      where: {
-        clientId,
-      },
-    });
-    if (memberships.length === 0) {
-      return "Абонементов пока нет.";
-    }
-
-    return memberships;
-  } catch (error) {
-    console.error(error);
-    return "Ошибка загрузки статуса абонементов.";
-  }
 };

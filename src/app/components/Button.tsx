@@ -1,5 +1,7 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
+import { cn } from "@/lib/cn";
+
 const variantClasses = {
   primary:
     "border border-blue-600 bg-blue-600 text-white hover:bg-blue-700 focus-visible:ring-blue-500/40",
@@ -47,17 +49,15 @@ export default function Button({
       type={type}
       disabled={disabled || loading}
       aria-busy={loading || undefined}
-      className={[
-        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-semibold transition-colors",
+      className={cn(
+        "inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg font-semibold transition-colors duration-500",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-        "disabled:cursor-not-allowed disabled:opacity-60 duration-500",
+        "disabled:cursor-not-allowed disabled:opacity-60",
         variantClasses[variant],
         sizeClasses[size],
-        fullWidth ? "w-full" : "",
+        fullWidth && "w-full",
         className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      )}
       {...props}
     >
       {loading ? (

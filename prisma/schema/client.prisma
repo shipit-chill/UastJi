@@ -1,0 +1,17 @@
+model Client {
+  id            String         @id @default(cuid())
+  name          String         @default("Неизвестно")
+  ownerId       String
+  owner         User           @relation(fields: [ownerId], references: [id])
+  createdAt     DateTime       @default(now()) @db.Date
+  updatedAt     DateTime       @updatedAt @db.Date
+  phone         String?
+  memberships   Membership[]
+  sessions      Session[]      @relation("ClientSessions")
+  purchases     Purchase[]     @relation("ClientPurchases")
+  notifications Notification[]
+
+  @@unique([ownerId, phone])
+  @@index([ownerId])
+  @@map("client")
+}

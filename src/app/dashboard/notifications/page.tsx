@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
+
+import type { Metadata } from "next";
+import { connection } from "next/server";
+
 import NotificationsList from "./components/NotificationsList";
 import SubscribeData from "./components/SubscribeData";
-import { connection } from "next/server";
 
 export const metadata: Metadata = {
   title: "Уведомления",

@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
+
 import { signOutFunc } from "@/actions/sign-out";
+
 import Button from "./Button";
 import { useErrorNotifications } from "./NotificationProvider";
 

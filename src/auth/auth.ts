@@ -1,12 +1,14 @@
 import "server-only";
-import NextAuth from "next-auth";
-import Credentials from "next-auth/providers/credentials";
-import { signInSchema } from "@/schema/zod";
-import { createOAuthUser, getUserFromDb } from "@/app/utils/user";
+
 import bcrypt from "bcryptjs";
+import NextAuth from "next-auth";
 import { JWT } from "next-auth/jwt";
+import Credentials from "next-auth/providers/credentials";
 import Github from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
+
+import { createOAuthUser, getUserFromDb } from "@/lib/auth/user";
+import { signInSchema } from "@/schema";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [

@@ -1,5 +1,7 @@
-import Link from "next/link";
 import { Suspense } from "react";
+
+import Link from "next/link";
+
 import NavFallback from "./NavFallback";
 import SessionLinks from "./SessionLinks";
 import { linkClass } from "./styles";

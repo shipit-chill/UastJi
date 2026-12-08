@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  type ReactNode,
   createContext,
   useCallback,
   useContext,
@@ -8,9 +9,9 @@ import {
   useMemo,
   useRef,
   useState,
-  type ReactNode,
 } from "react";
-import ErrorNotification from "./Error";
+
+import ErrorNotification from "./ErrorToast";
 
 const AUTO_DISMISS_MS = 6000;
 const EXIT_ANIMATION_MS = 250;

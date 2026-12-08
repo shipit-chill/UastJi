@@ -1,26 +1,21 @@
 "use client";
 import type { Membership } from "@prisma/client";
+
 import Button from "@/app/components/Button";
-import { formattedDate } from "@/app/utils/date";
-import EmptyState from "./EmptyState";
-import UniversalForm, {
-  FormState,
-} from "@/app/components/UniversalForm/UniversalForm";
-import { membershipsFields } from "../fields";
-import { createMembership } from "../action";
-import { useSelection } from "../provider/SectionWrapper";
+import EmptyState from "@/app/components/EmptyState";
+import UniversalForm from "@/app/components/UniversalForm/UniversalForm";
+import { formattedDate } from "@/lib/date";
 import { getMembershipStatus } from "@/lib/membershipStatus";
-import MembershipStatusBadge from "../../MembershipStatusBadge";
+
+import MembershipStatusBadge from "../../components/MembershipStatusBadge";
+import { createMembership } from "../action";
+import { membershipsFields } from "../fields";
+import { useSelection } from "../selection/SectionWrapper";
+import { initialMembershipsState } from "../state";
 
 type MembershipsSectionProps = {
   membership: Membership[];
   clientId: string;
-};
-
-export const initialMembershipsState: FormState = {
-  success: true,
-  error: null,
-  fieldErrors: {},
 };
 export default function MembershipsSection({
   clientId,

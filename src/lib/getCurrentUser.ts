@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { Session } from "next-auth";
+
 import { auth } from "~/src/auth/auth";
 
 export type CurrentUser = NonNullable<Session["user"]>;

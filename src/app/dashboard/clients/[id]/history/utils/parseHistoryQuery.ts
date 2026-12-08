@@ -1,4 +1,5 @@
-import { pageSchema, tabSchema } from "@/schema/zod";
+import { pageSchema, tabSchema } from "@/schema";
+
 import { firstParams } from "../../../utils/firstParams";
 
 export const parseHistoryQuery = (params: {

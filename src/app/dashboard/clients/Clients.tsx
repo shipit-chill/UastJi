@@ -1,11 +1,13 @@
-import { getCurrentUser } from "@/lib/getCurrentUser";
 import Link from "next/link";
-import prisma from "~/lib/prisma";
-import StatusClientMemberships from "./StatusClientMemberships";
-import { ParseResult } from "./utils/searchParams";
-import { buildClientsHref } from "./buildClientsHref";
 import { redirect } from "next/navigation";
+
+import { getCurrentUser } from "@/lib/getCurrentUser";
+import { getClientsPage } from "@/server/queries/clients";
+
 import ClientsPagination from "./ClientsPagination";
+import StatusClientMemberships from "./StatusClientMemberships";
+import { buildClientsHref } from "./utils/buildClientsHref";
+import { ParseResult } from "./utils/searchParams";
 
 const Clients = async ({
   searchParamsResult,
@@ -16,31 +18,28 @@ const Clients = async ({
   if (!user.success) return null;
 
   const { name, phone, page, pageSize } = searchParamsResult.query;
-  const where = {
-    ownerId: user.data.id,
-    ...(name && { name: { contains: name, mode: "insensitive" as const } }),
-    ...(phone && { phone: { contains: phone } }),
-  };
   const currentPage = page ?? 1;
 
-  const [total, listClients] = await prisma.$transaction([
-    prisma.client.count({ where }),
-    prisma.client.findMany({
-      where,
-      orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-      skip: (currentPage - 1) * pageSize,
-      take: pageSize,
-    }),
-  ]);
+  const { total, items: listClients } = await getClientsPage(user.data.id, {
+    name,
+    phone,
+    page: currentPage,
+    pageSize,
+  });
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
-  const isEmpty = listClients.length === 0;
-  if (total === 0 || isEmpty) {
-    return isEmpty ? <EmptySearch /> : <EmptyList />;
+  const hasFilters = Boolean(name || phone);
+
+  if (total === 0) {
+    return hasFilters ? <EmptySearch /> : <EmptyList />;
   }
 
   if (currentPage > totalPages) {
     redirect(buildClientsHref(searchParamsResult.query, totalPages));
+  }
+
+  if (listClients.length === 0) {
+    return <EmptySearch />;
   }
 
   return (
@@ -52,7 +51,7 @@ const Clients = async ({
           totalPages={totalPages}
         />
       </li>
-      {listClients.toReversed().map((item) => {
+      {listClients.map((item) => {
         const formattedDate = item.createdAt
           ? new Date(item.createdAt).toLocaleDateString("ru-RU", {
               year: "numeric",
@@ -110,7 +109,7 @@ const Clients = async ({
             </Link>
 
             <div className="border-t border-slate-100 pt-3">
-              <StatusClientMemberships clientId={item.id} />
+              <StatusClientMemberships memberships={item.memberships} />
             </div>
           </li>
         );

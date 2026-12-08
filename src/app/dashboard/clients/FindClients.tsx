@@ -1,10 +1,10 @@
-import Button from "@/app/components/Button";
 import Link from "next/link";
+
+import Button from "@/app/components/Button";
+import { Input } from "@/components/ui/Input";
+
 import { findClientsFields } from "./fields";
 import { ParseResult } from "./utils/searchParams";
-
-const inputClass =
-  "w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
 
 const FindClients = ({
   searchParamsResult,
@@ -32,21 +32,16 @@ const FindClients = ({
           >
             {findClientsFields.name.label}
           </label>
-          <input
+          <Input
             id="find-client-name"
             name="name"
             type="text"
             defaultValue={name ?? ""}
             placeholder={findClientsFields.name.placeholder}
-            aria-invalid={hasNameError || undefined}
+            invalid={hasNameError}
             aria-describedby={
               hasNameError ? "find-client-name-error" : undefined
             }
-            className={`${inputClass} ${
-              hasNameError
-                ? "border-red-300 focus:border-red-400 focus:ring-red-500/20"
-                : "border-slate-300 focus:border-blue-500 focus:ring-blue-500/20"
-            }`}
           />
           {hasNameError && (
             <div
@@ -67,7 +62,7 @@ const FindClients = ({
           >
             {findClientsFields.phone.label}
           </label>
-          <input
+          <Input
             id="find-client-phone"
             name="phone"
             type="tel"
@@ -75,15 +70,10 @@ const FindClients = ({
             maxLength={findClientsFields.phone.maxLength}
             defaultValue={phone ?? ""}
             placeholder={findClientsFields.phone.placeholder}
-            aria-invalid={hasPhoneError || undefined}
+            invalid={hasPhoneError}
             aria-describedby={
               hasPhoneError ? "find-client-phone-error" : undefined
             }
-            className={`${inputClass} ${
-              hasPhoneError
-                ? "border-red-300 focus:border-red-400 focus:ring-red-500/20"
-                : "border-slate-300 focus:border-blue-500 focus:ring-blue-500/20"
-            }`}
           />
           {hasPhoneError && (
             <div

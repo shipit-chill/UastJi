@@ -1,4 +1,5 @@
 import Link from "next/link";
+
 import { buildHistoryHref } from "../utils/buildHistoryHref";
 
 interface HistoryPaginationProps {
@@ -29,7 +30,7 @@ const HistoryPagination = ({
     >
       {page > 1 ? (
         <Link
-          href={`/dashboard/clients/${id}/history/${buildHistoryHref(tab, page - 1)}`}
+          href={`/dashboard/clients/${id}/history${buildHistoryHref(tab, page - 1)}`}
           scroll={false}
           className={linkClass}
         >
@@ -49,7 +50,7 @@ const HistoryPagination = ({
 
       {page < (totalPages ?? 1) ? (
         <Link
-          href={`/dashboard/clients/${id}/history/${buildHistoryHref(tab, page + 1)}`}
+          href={`/dashboard/clients/${id}/history${buildHistoryHref(tab, page + 1)}`}
           scroll={false}
           className={linkClass}
         >

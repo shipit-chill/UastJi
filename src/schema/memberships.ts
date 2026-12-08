@@ -1,0 +1,70 @@
+import z, { object } from "zod";
+
+function parseDateParts(str: string) {
+  if (/^\d{2}\.\d{2}\.\d{4}$/.test(str)) {
+    const [day, month, year] = str.split(".").map(Number);
+    return { year, month, day };
+  }
+  if (/^\d{4}-\d{2}-\d{2}$/.test(str)) {
+    const [year, month, day] = str.split("-").map(Number);
+    return { year, month, day };
+  }
+  return null;
+}
+
+export const createMembershipSchema = object({
+  expiresAt: z
+    .string({ message: "Поле обязательно для заполнения" })
+    .trim()
+    .min(1, "Поле обязательно для заполнения")
+    .refine(
+      (str) => {
+        const parts = parseDateParts(str);
+        if (!parts) return false;
+        const { year, month, day } = parts;
+        const date = new Date(Date.UTC(year, month - 1, day));
+        return (
+          date.getUTCFullYear() === year &&
+          date.getUTCMonth() === month - 1 &&
+          date.getUTCDate() === day
+        );
+      },
+      { message: "Некорректная дата (используйте ДД.ММ.ГГГГ или ГГГГ-ММ-ДД)" },
+    )
+    .transform((str) => {
+      const { year, month, day } = parseDateParts(str)!;
+      return new Date(Date.UTC(year, month - 1, day));
+    })
+    .refine(
+      (dateObj) => {
+        const now = new Date();
+        const todayUTC = Date.UTC(
+          now.getUTCFullYear(),
+          now.getUTCMonth(),
+          now.getUTCDate(),
+        );
+
+        return dateObj.getTime() > todayUTC;
+      },
+      {
+        message:
+          "Дата должна быть в будущем (сегодня и прошедшие даты запрещены)",
+      },
+    ),
+  sessionsCount: z
+    .number({ error: "field is must be number." })
+    .int({ error: "field is must be int." })
+    .positive({ error: "field is must be positive." })
+    .max(2_147_483_647, { error: "Слишком большое количество занятий." }),
+
+  name: z
+    .string({ error: "field is must be string." })
+    .nullable()
+    .optional()
+    .transform((val) => (val && val.length > 0 ? val : "Без названия")),
+});
+
+export const createSessionSchema = object({
+  clientId: z.string().cuid({ error: "Такого клиента нету." }),
+  membershipId: z.string().cuid({ error: "Такого абонемента нету." }),
+});

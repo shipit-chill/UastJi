@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+
 import Clients from "./Clients";
 import FindClients from "./FindClients";
 import { ParseResult } from "./utils/searchParams";

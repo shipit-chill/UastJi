@@ -1,7 +1,9 @@
 "use client";
-import Button from "@/app/components/Button";
 import { useEffect, useState, useTransition } from "react";
+
+import Button from "@/app/components/Button";
 import { useErrorNotifications } from "@/app/components/NotificationProvider";
+
 import { setEmailNotifications } from "../actions/setEmailNotifications";
 
 const SubscribeNotificationsBtn = ({ subscribed }: { subscribed: boolean }) => {

@@ -1,6 +1,7 @@
 import Link from "next/link";
+
+import { buildClientsHref } from "./utils/buildClientsHref";
 import { ClientsQuery } from "./utils/searchParams";
-import { buildClientsHref } from "./buildClientsHref";
 
 const linkClass =
   "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40";

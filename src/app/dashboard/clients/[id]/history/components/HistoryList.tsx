@@ -1,6 +1,7 @@
-import { formattedDate } from "@/app/utils/date";
 import { Purchase, Session } from "@prisma/client";
-import EmptyState from "../../components/EmptyState";
+
+import EmptyState from "@/app/components/EmptyState";
+import { formattedDate } from "@/lib/date";
 
 interface HistoryListProps {
   items: Purchase[] | Session[] | undefined;

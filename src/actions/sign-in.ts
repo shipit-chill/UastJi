@@ -1,7 +1,10 @@
 "use server";
-import { signIn } from "@/auth/auth";
-import { AuthError } from "next-auth";
 import "server-only";
+
+import { AuthError } from "next-auth";
+
+import { signIn } from "@/auth/auth";
+
 import prisma from "~/lib/prisma";
 
 export async function signInWithCredentials(email: string, password: string) {

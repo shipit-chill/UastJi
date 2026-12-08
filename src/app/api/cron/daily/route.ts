@@ -1,12 +1,16 @@
-import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
+
+import { timingSafeEqual } from "node:crypto";
+
+import { env } from "@/env";
+
 import { createDailyNotifications } from "~/services/notifications/daily-notifications";
 import { sendPending } from "~/services/notifications/send";
 
 export const maxDuration = 60;
 
 export async function GET(request: Request) {
-  const secret = process.env.CRON_SECRET;
+  const secret = env.CRON_SECRET;
   if (!secret) {
     console.error("[cron] CRON_SECRET is not set");
     return NextResponse.json(

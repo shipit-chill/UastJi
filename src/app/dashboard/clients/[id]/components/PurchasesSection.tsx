@@ -1,8 +1,10 @@
-import type { Purchase } from "@prisma/client";
-import { formattedDate } from "@/app/utils/date";
-import EmptyState from "./EmptyState";
-import { TAKE_LIMIT } from "../utils/getData";
 import Link from "next/link";
+
+import type { Purchase } from "@prisma/client";
+
+import EmptyState from "@/app/components/EmptyState";
+import { TAKE_LIMIT } from "@/lib/constants";
+import { formattedDate } from "@/lib/date";
 
 type PurchasesSectionProps = {
   purchaseData: { purchase: Purchase[]; purchaseCount: number };
@@ -79,7 +81,7 @@ export default function PurchasesSection({
             </span>
           </p>
           <Link
-            href={`/dashboard/clients/${id}/history`}
+            href={`/dashboard/clients/${id}/history?tab=purchase`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
           >
             Показать всю историю

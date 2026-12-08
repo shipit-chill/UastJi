@@ -1,16 +1,20 @@
-import { Resend } from "resend";
-import { Transport } from "./notifications";
+import "server-only";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+import { sendEmail } from "@/lib/email/sendEmail";
+
+import type { Transport } from "./notifications";
+import { buildNotificationEmail } from "./templates";
 
 export const emailTransport: Transport = {
-  async send(n, user) {
-    const { error } = await resend.emails.send({
-      from: "onboarding@resend.dev", // пока нет домена
+  async send(notification, user) {
+    const { subject, text, html } = buildNotificationEmail(notification);
+
+    await sendEmail({
       to: user.email,
-      subject: "Абонемент заканчивается",
-      text: n.text,
+      subject,
+      text,
+      html,
+      idempotencyKey: notification.id,
     });
-    if (error) throw new Error(error.message);
   },
 };

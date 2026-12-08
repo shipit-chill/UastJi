@@ -1,11 +1,15 @@
-export const instant = false;
 import type { Metadata } from "next";
+
 import UniversalForm from "@/app/components/UniversalForm/UniversalForm";
+import { Card } from "@/components/ui/Card";
+
+import ListClients from "./ListClients";
 import { createClient } from "./actions";
 import { createClientFields } from "./fields";
-import ListClients from "./ListClients";
 import { initialCreateClientsState } from "./types";
 import { parseClientsQuery } from "./utils/searchParams";
+
+export const instant = false;
 
 export const metadata: Metadata = {
   title: "Клиенты",
@@ -36,7 +40,7 @@ const ClientsPage = async ({
       </header>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <Card className="p-6">
           <header>
             <h2 className="text-lg font-semibold text-slate-900">
               Новый клиент
@@ -53,7 +57,7 @@ const ClientsPage = async ({
             submitLabel="Записать"
             className="mt-5 space-y-4"
           />
-        </section>
+        </Card>
 
         <ListClients searchParamsResult={result} />
       </div>

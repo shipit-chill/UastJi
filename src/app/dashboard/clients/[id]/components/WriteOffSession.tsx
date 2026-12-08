@@ -1,12 +1,14 @@
 "use client";
 
-import Button from "@/app/components/Button";
 import { useEffect, useState, useTransition } from "react";
-import { createSession, FormStateWithErrorsArr } from "../action";
-import { FormState } from "@/app/components/UniversalForm/UniversalForm";
-import { initialCreateSession } from "../../config";
+
+import Button from "@/app/components/Button";
 import { useErrorNotifications } from "@/app/components/NotificationProvider";
-import { useSelection } from "../provider/SectionWrapper";
+import { FormState } from "@/app/components/UniversalForm/UniversalForm";
+
+import { initialCreateSession } from "../../config";
+import { FormStateWithErrorsArr, createSession } from "../action";
+import { useSelection } from "../selection/SectionWrapper";
 
 type state = "confirm" | "default";
 const WriteOffSession = ({ clientId }: { clientId: string | undefined }) => {
@@ -17,14 +19,19 @@ const WriteOffSession = ({ clientId }: { clientId: string | undefined }) => {
   const [isPending, startTransition] = useTransition();
 
   const [toggleWriteOff, setToggleWriteOff] = useState<state>("default");
-  const { selectedIdArr, handleErrorListSelected } = useSelection();
+  const { selectedIdArr, handleErrorListSelected, handleRemoveSelect } =
+    useSelection();
+  const hasSelection = selectedIdArr.length > 0;
   const handleClick = () => {
+    if (!hasSelection) return;
+
     if (toggleWriteOff === "default") {
       setToggleWriteOff("confirm");
     } else if (toggleWriteOff === "confirm") {
       startTransition(async () => {
         const response = await createSession(clientId, selectedIdArr);
         setResult(response);
+        if (response.success) handleRemoveSelect(undefined, true);
       });
 
       setToggleWriteOff("default");
@@ -62,6 +69,7 @@ const WriteOffSession = ({ clientId }: { clientId: string | undefined }) => {
           className="w-full sm:flex-1"
           onClick={handleClick}
           loading={isPending}
+          disabled={!hasSelection}
         >
           {toggleWriteOff === "confirm"
             ? "Подтвердить списание"

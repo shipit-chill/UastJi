@@ -1,5 +1,5 @@
-import SubscribeNotificationsBtn from "./SubscribeNotificationsBtn";
 import getSubscription from "../utils/getSubscription";
+import SubscribeNotificationsBtn from "./SubscribeNotificationsBtn";
 
 const SubscribeData = async () => {
   const sub = await getSubscription();

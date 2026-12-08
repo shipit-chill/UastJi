@@ -1,9 +1,10 @@
+import { Suspense } from "react";
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import UserData from "./UserData";
 import { connection } from "next/server";
+
+import DashboardUserData from "./DashboardUserData";
 
 export const metadata: Metadata = {
   title: "Дашборд",
@@ -26,7 +27,7 @@ export default async function DashboardPage() {
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Suspense fallback={<ProfileSkeleton />}>
-            <UserData />
+            <DashboardUserData />
           </Suspense>
         </div>
 

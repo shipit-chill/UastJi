@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useId } from "react";
+
 import Button from "../Button";
 import { useErrorNotifications } from "../NotificationProvider";
 import { FormState, UniversalFormProps } from "./types";
@@ -11,8 +12,6 @@ export type {
   FormState,
   UniversalFormProps,
 } from "./types";
-
-
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
@@ -36,7 +35,7 @@ export default function UniversalForm<S extends FormState>({
   const { showError } = useErrorNotifications();
   const formId = useId();
 
-  const fieldErrors = state.fieldErrors;
+  const fieldErrors = state.fieldErrors ?? {};
 
   useEffect(() => {
     if (!state.success) {

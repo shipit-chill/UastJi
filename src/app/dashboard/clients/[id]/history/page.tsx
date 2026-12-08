@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { parseHistoryQuery } from "./utils/parseHistoryQuery";
 import { notFound } from "next/navigation";
+
 import { DataClientHistory } from "./DataClientHistory";
 import { getHistoryPage } from "./utils/getHistoryPage";
+import { parseHistoryQuery } from "./utils/parseHistoryQuery";
 
 export const metadata: Metadata = {
   title: "История клиента",

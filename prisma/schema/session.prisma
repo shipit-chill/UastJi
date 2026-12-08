@@ -1,0 +1,11 @@
+model Session {
+  id           String     @id @default(cuid())
+  clientId     String
+  membershipId String
+  createdAt    DateTime   @default(now()) @db.Date
+  membership   Membership @relation("MembershipSessions", fields: [membershipId], references: [id], onDelete: Cascade)
+  client       Client     @relation("ClientSessions", fields: [clientId], references: [id], onDelete: Cascade)
+
+  @@index([clientId])
+  @@map("session")
+}

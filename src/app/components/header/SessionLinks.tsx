@@ -1,9 +1,11 @@
 import Link from "next/link";
+import { connection } from "next/server";
+
 import { getCurrentUser } from "@/lib/getCurrentUser";
+
 import SignOutButton from "../SignOutButton";
 import Divider from "./Divider";
 import { linkClass } from "./styles";
-import { connection } from "next/server";
 
 export default async function SessionLinks() {
   await connection();
