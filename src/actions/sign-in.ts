@@ -5,17 +5,8 @@ import { AuthError } from "next-auth";
 
 import { signIn } from "@/auth/auth";
 
-import prisma from "~/lib/prisma";
-
 export async function signInWithCredentials(email: string, password: string) {
   try {
-    const existingUser = await prisma.user.findFirst({
-      where: { email },
-    });
-
-    if (!existingUser)
-      return { success: false, error: "Неверный email или пароль" };
-
     await signIn("credentials", {
       email,
       password,

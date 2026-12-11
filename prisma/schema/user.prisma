@@ -7,8 +7,12 @@ model User {
   password           String?
   emailNotifications Boolean        @default(true)
   appNotifications   Boolean        @default(true)
+  provider String?
+  providerAccountId String?
   clients            Client[]
   notifications      Notification[]
 
+
   @@map("user")
+  @@unique([providerAccountId,provider])
 }

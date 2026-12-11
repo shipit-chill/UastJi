@@ -7,8 +7,16 @@ import Credentials from "next-auth/providers/credentials";
 import Github from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
 
-import { createOAuthUser, getUserFromDb } from "@/lib/auth/user";
+import {
+  createOAuthUser,
+  getUserFromDb,
+  getUserFromOauthData,
+  linkOAuthAccount,
+} from "@/lib/auth/user";
+import { normalizeEmail } from "@/lib/email/normalizeEmail";
 import { signInSchema } from "@/schema";
+
+import prisma from "~/lib/prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
@@ -25,18 +33,12 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
 
         const { email, password } = parsed.data;
         const user = await getUserFromDb(email);
-        if (!user) {
-          return null;
-        }
+        const hash =
+          user?.password ??
+          "$2b$10$AQZUq3LcV.R3ziCW2c9A0uDKJIkzR7ZHXck2vknsWbcpN3jiw39pC";
+        const isValid = await bcrypt.compare(password, hash);
 
-        if (!user?.password) {
-          return null;
-        }
-
-        const isPasswordValid = await bcrypt.compare(password, user.password);
-        if (!isPasswordValid) {
-          return null;
-        }
+        if (!user || !user.password || !isValid) return null;
 
         return {
           name: user.name,
@@ -56,28 +58,65 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     maxAge: 604800,
   },
   callbacks: {
-    async signIn({ user, account }) {
+    async signIn({ user, account, profile }) {
       const oauthProviders = ["github", "google"];
 
-      if (account && oauthProviders.includes(account.provider)) {
-        if (!user.email) {
-          return "/login?error=NoEmailProvided";
-        }
-
-        const existingUser = await getUserFromDb(user.email);
-
-        if (existingUser) {
-          if (existingUser.password) {
-            return "/login?error=EmailAlreadyExists";
-          }
-          return true;
-        }
-
-        await createOAuthUser({
-          email: user.email,
-          name: user.name ?? "Пользователь",
-        });
+      if (!account || !oauthProviders.includes(account.provider)) return true;
+      if (!user.email) {
+        return "/login?error=NoEmailProvided";
       }
+      const { provider, providerAccountId } = account;
+
+      if (!providerAccountId) return "/login?error=NoProviderId";
+
+      const existingUser = await getUserFromOauthData(account);
+
+      if (existingUser) {
+        const normalized = normalizeEmail(user.email);
+        if (existingUser.email !== normalized) {
+          await prisma.user.update({
+            where: { id: existingUser.id },
+            data: { email: normalized },
+          });
+        }
+
+        return true;
+      }
+
+      const byEmail = await getUserFromDb(user.email);
+
+      if (byEmail) {
+        if (byEmail.provider && byEmail.provider !== provider) {
+          return "/login?error=AccountLinkedToAnotherProvider";
+        }
+
+        if (
+          byEmail.provider === provider &&
+          byEmail.providerAccountId &&
+          byEmail.providerAccountId !== providerAccountId
+        ) {
+          return "/login?error=AccountAlreadyLinked";
+        }
+        if (byEmail.password) {
+          const verified = (profile as { email_verified?: boolean } | undefined)
+            ?.email_verified;
+          if (verified === false) return "/login?error=EmailNotVerified";
+
+          await prisma.user.update({
+            where: { id: byEmail.id },
+            data: { password: null },
+          });
+        }
+        await linkOAuthAccount(byEmail.id, provider, providerAccountId);
+        return true;
+      }
+
+      await createOAuthUser({
+        email: normalizeEmail(user.email),
+        name: user.name ?? "Пользователь",
+        providerAccountId,
+        provider,
+      });
 
       return true;
     },
@@ -85,25 +124,20 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       const oauthProviders = ["github", "google"];
 
       if (account && oauthProviders.includes(account.provider) && user?.email) {
-        let dbUser = await getUserFromDb(user.email);
+        const existingUser = await getUserFromOauthData(account);
 
-        if (!dbUser) {
-          dbUser = await createOAuthUser({
-            email: user.email,
-            name: user.name ?? "Без имени",
-          });
-        }
+        if (!existingUser) return token;
 
-        token.id = dbUser.id;
-        token.name = dbUser.name;
+        token.id = existingUser.id;
+        token.name = existingUser.name;
         token.createdAt =
-          dbUser.createdAt instanceof Date
-            ? dbUser.createdAt.toString()
-            : dbUser.createdAt;
+          existingUser.createdAt instanceof Date
+            ? existingUser.createdAt.toString()
+            : existingUser.createdAt;
         token.updatedAt =
-          dbUser.updatedAt instanceof Date
-            ? dbUser.updatedAt.toString()
-            : dbUser.updatedAt;
+          existingUser.updatedAt instanceof Date
+            ? existingUser.updatedAt.toString()
+            : existingUser.updatedAt;
         return token;
       }
       if (user) {

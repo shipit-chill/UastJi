@@ -60,7 +60,7 @@ export const registrationAccount = async function (
     if (isUniqueViolation(error)) {
       return {
         ...initialRegistrationState,
-        error: "Пользователь с таким email уже существует",
+        error: "Неверный email или пароль",
         success: false,
       };
     }
