@@ -1,0 +1,17 @@
+{
+  "sidebar": {
+    "dashboard": "Дашборд",
+    "clients": "Клиенты",
+    "notifications": "Напоминания",
+    "home": "На главную",
+    "logout": "Выйти",
+    "account": "Аккаунт",
+    "role": "Тренер"
+  },
+  "topbar": {
+    "searchPlaceholder": "Поиск по клиентам, телефону…",
+    "searchLabel": "Поиск клиентов",
+    "menu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
+  }
+}

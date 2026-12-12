@@ -1,5 +1,7 @@
 "use client";
 
+import { common } from "@/content/common";
+
 export type ErrorNotificationProps = {
   message: string;
   onClose: () => void;
@@ -15,16 +17,16 @@ export default function ErrorNotification({
     <div
       role="alert"
       aria-live="assertive"
-      className={`relative w-full overflow-hidden rounded-xl border border-red-200 bg-white shadow-lg ring-1 ring-black/5 ${
-        leaving ? "animate-notification-out" : "animate-notification-in"
+      className={`u-card relative w-full overflow-hidden rounded-xl border border-[var(--u-color-danger-line)] bg-white shadow-lg ring-1 ring-black/5 ${
+        leaving ? "u-animate-notification-out" : "u-animate-notification-in"
       }`}
     >
-      <div className="h-1 w-full bg-red-500" />
+      <div className="h-1 w-full bg-[var(--u-color-danger)]" />
 
       <div className="flex items-start gap-3 p-4 pr-12">
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600"
+          className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--u-color-danger-soft)] text-[var(--u-color-danger)]"
         >
           <svg
             className="h-5 w-5"
@@ -42,18 +44,20 @@ export default function ErrorNotification({
         </span>
 
         <div className="min-w-0 flex-1">
-          <h2 className="text-sm font-semibold text-slate-900">
-            Что-то пошло не так
+          <h2 className="text-sm font-semibold text-[var(--u-color-ink)]">
+            {common.notificationsToast.title}
           </h2>
-          <p className="mt-1 text-sm break-words text-slate-600">{message}</p>
+          <p className="mt-1 text-sm break-words text-[var(--u-color-muted)]">
+            {message}
+          </p>
         </div>
       </div>
 
       <button
         type="button"
         onClick={onClose}
-        aria-label="Закрыть уведомление"
-        className="absolute top-2 right-2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
+        aria-label={common.notificationsToast.close}
+        className="absolute top-2 right-2 rounded-lg p-1.5 text-[var(--u-color-subtle)] transition-colors hover:bg-[var(--u-color-canvas-2)] hover:text-[var(--u-color-ink)] focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40"
       >
         <svg
           className="h-4 w-4"

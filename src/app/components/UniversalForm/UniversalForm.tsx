@@ -13,9 +13,6 @@ export type {
   UniversalFormProps,
 } from "./types";
 
-const inputClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
-
 export default function UniversalForm<S extends FormState>({
   action,
   initialState,
@@ -52,16 +49,11 @@ export default function UniversalForm<S extends FormState>({
         const hasErrors = errors.length > 0;
 
         return (
-          <div key={name} className="space-y-1.5">
-            <label
-              htmlFor={fieldId}
-              className="block text-sm font-medium text-slate-700"
-            >
+          <div key={name} className="u-field">
+            <label htmlFor={fieldId} className="u-label">
               {field.label}
               {field.hint ? (
-                <span className="ml-1 font-normal text-slate-400">
-                  {field.hint}
-                </span>
+                <span className="u-label__hint">{field.hint}</span>
               ) : null}
             </label>
 
@@ -78,11 +70,11 @@ export default function UniversalForm<S extends FormState>({
               disabled={field.disabled}
               aria-invalid={hasErrors || undefined}
               aria-describedby={hasErrors ? errorId : undefined}
-              className={inputClass}
+              className={`u-input${hasErrors ? "u-input--invalid" : ""}`}
             />
 
             {hasErrors ? (
-              <div id={errorId} className="space-y-0.5 text-sm text-red-600">
+              <div id={errorId} className="u-error">
                 {errors?.map((error, index) => (
                   <p key={index}>{error}</p>
                 ))}

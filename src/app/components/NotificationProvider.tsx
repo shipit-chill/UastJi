@@ -11,11 +11,13 @@ import {
   useState,
 } from "react";
 
+import { common } from "@/content/common";
+
 import ErrorNotification from "./ErrorToast";
 
 const AUTO_DISMISS_MS = 6000;
 const EXIT_ANIMATION_MS = 250;
-const DEFAULT_MESSAGE = "Произошла непредвиденная ошибка. Попробуйте ещё раз.";
+const DEFAULT_MESSAGE = common.errors.default;
 
 type NotificationItem = {
   id: string;
@@ -101,7 +103,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
 
       <div
         role="region"
-        aria-label="Уведомления об ошибках"
+        aria-label={common.notificationsToast.region}
         className="pointer-events-none fixed right-4 bottom-4 left-4 z-50 flex max-h-[calc(100dvh-2rem)] flex-col gap-3 overflow-y-auto sm:right-6 sm:bottom-6 sm:left-auto sm:w-full sm:max-w-md"
       >
         {notifications.map((notification) => (

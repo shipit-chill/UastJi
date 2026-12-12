@@ -3,11 +3,12 @@ import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  neutral: "border-slate-200 bg-slate-100 text-slate-600",
-  success: "border-emerald-200 bg-emerald-50 text-emerald-700",
-  warning: "border-amber-200 bg-amber-50 text-amber-700",
-  danger: "border-red-200 bg-red-50 text-red-700",
-  info: "border-blue-200 bg-blue-50 text-blue-700",
+  neutral: "u-badge--neutral",
+  success: "u-badge--success",
+  warning: "u-badge--warning",
+  danger: "u-badge--danger",
+  info: "u-badge--info",
+  violet: "u-badge--violet",
 } as const;
 
 export type BadgeVariant = keyof typeof variants;
@@ -18,13 +19,6 @@ export function Badge({
   ...props
 }: HTMLAttributes<HTMLSpanElement> & { variant?: BadgeVariant }) {
   return (
-    <span
-      className={cn(
-        "inline-flex shrink-0 items-center rounded-full border px-2.5 py-1 text-xs font-medium",
-        variants[variant],
-        className,
-      )}
-      {...props}
-    />
+    <span className={cn("u-badge", variants[variant], className)} {...props} />
   );
 }

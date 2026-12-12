@@ -1,8 +1,18 @@
+import { Icon } from "@/app/components/ui/Icon";
+import { dashboard as dashboardContent } from "@/content/dashboard";
 import { getCurrentUser } from "@/lib/getCurrentUser";
+
+function initialsOf(name: string) {
+  const parts = name.trim().split(/\s+/).slice(0, 2);
+  return (parts.map((part) => part.charAt(0)).join("") || "U").toUpperCase();
+}
 
 const DashboardUserData = async () => {
   const user = await getCurrentUser();
   if (!user.success) return null;
+
+  const name = user.data.name || dashboardContent.profile.empty;
+  const email = user.data.email || dashboardContent.profile.empty;
 
   const formattedDate = user.data.createdAt
     ? new Date(user.data.createdAt).toLocaleDateString("ru-RU", {
@@ -10,52 +20,50 @@ const DashboardUserData = async () => {
         month: "long",
         day: "numeric",
       })
-    : "Неизвестно";
+    : dashboardContent.profile.empty;
 
   return (
-    <section className="h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="flex items-center gap-4">
-        <span
-          aria-hidden="true"
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600"
-        >
-          <svg
-            className="h-6 w-6"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-            <circle cx="9" cy="7" r="4" />
-          </svg>
-        </span>
-        <div>
-          <h2 className="text-lg font-semibold text-slate-900">Профиль</h2>
-          <p className="text-sm text-slate-500">Данные вашего аккаунта</p>
+    <section className="u-card overflow-hidden">
+      <div className="flex flex-col gap-4 border-b border-[var(--u-color-line-soft)] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+        <div className="flex min-w-0 items-center gap-4">
+          <span className="u-avatar u-avatar--brand u-avatar--lg">
+            {initialsOf(name)}
+          </span>
+          <div className="min-w-0">
+            <p className="u-eyebrow">{dashboardContent.profile.title}</p>
+            <h2 className="mt-1 truncate font-[family-name:var(--u-font-display)] text-xl font-bold tracking-tight">
+              {name}
+            </h2>
+            <p className="mt-0.5 truncate text-[0.8rem] text-[var(--u-color-subtle)]">
+              {dashboardContent.profile.subtitle}
+            </p>
+          </div>
         </div>
+
+        <span className="u-chip u-chip--brand self-start sm:self-auto">
+          <Icon name="shield" size={13} />
+          {dashboardContent.sidebar.role}
+        </span>
       </div>
 
-      <dl className="mt-6 divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-100">
-        <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <dt className="text-sm text-slate-500">Имя</dt>
-          <dd className="text-sm font-medium break-words text-slate-900">
-            {user.data.name || "—"}
-          </dd>
+      <dl className="divide-y divide-[var(--u-color-line-soft)]">
+        <div className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+          <dt className="text-[0.78rem] text-[var(--u-color-subtle)]">
+            {dashboardContent.profile.name}
+          </dt>
+          <dd className="text-[0.82rem] font-medium break-words">{name}</dd>
         </div>
-        <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <dt className="text-sm text-slate-500">Email</dt>
-          <dd className="text-sm font-medium break-all text-slate-900">
-            {user.data.email || "—"}
-          </dd>
+        <div className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+          <dt className="text-[0.78rem] text-[var(--u-color-subtle)]">
+            {dashboardContent.profile.email}
+          </dt>
+          <dd className="text-[0.82rem] font-medium break-all">{email}</dd>
         </div>
-        <div className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <dt className="text-sm text-slate-500">Дата регистрации</dt>
-          <dd className="text-sm font-medium text-slate-900">
-            {formattedDate}
-          </dd>
+        <div className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-6">
+          <dt className="text-[0.78rem] text-[var(--u-color-subtle)]">
+            {dashboardContent.profile.createdAt}
+          </dt>
+          <dd className="text-[0.82rem] font-medium">{formattedDate}</dd>
         </div>
       </dl>
     </section>

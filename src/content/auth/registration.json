@@ -1,0 +1,28 @@
+{
+  "registration": {
+    "metaTitle": "Регистрация",
+    "title": "Регистрация",
+    "lead": "Создайте аккаунт — первый месяц бесплатно.",
+    "submit": "Зарегистрироваться",
+    "pending": "Регистрация…",
+    "altPrefix": "Уже есть аккаунт?",
+    "altAction": "Войти",
+    "altHref": "/login",
+    "legal": "Создавая аккаунт, вы соглашаетесь с правилами сервиса и политикой конфиденциальности.",
+    "fields": {
+      "email": {
+        "label": "Email",
+        "placeholder": "you@example.com"
+      },
+      "name": {
+        "label": "Имя",
+        "placeholder": "Ваше имя"
+      },
+      "password": {
+        "label": "Пароль",
+        "placeholder": "••••••••",
+        "hint": "Минимум 8 символов"
+      }
+    }
+  }
+}

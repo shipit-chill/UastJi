@@ -1,0 +1,17 @@
+{
+  "status": {
+    "sent": "Отправлено",
+    "pending": "В очереди",
+    "failed": "Ошибка"
+  },
+  "membershipStatus": {
+    "active": "Активен",
+    "expired": "Истёк",
+    "depleted": "Заканчивается"
+  },
+  "unknown": {
+    "client": "Неизвестно",
+    "phone": "Телефон не указан",
+    "date": "Неизвестно"
+  }
+}

@@ -25,13 +25,13 @@ const ClientProfileData = async ({ id }: { id: string }) => {
   const createdDate = formattedDate(client?.createdAt);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <SelectionProvider>
         <ClientInfo client={client} createdDate={createdDate} />
 
         <MembershipsSection membership={memberships} clientId={id} />
 
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2">
           <SessionsSection sessionData={sessionData} clientId={id} />
           <PurchasesSection purchaseData={purchaseData} clientId={id} />
         </div>

@@ -1,18 +1,19 @@
 import type { FormFields } from "@/app/components/UniversalForm/UniversalForm";
+import { auth } from "@/content/auth";
 
 export const loginFields = {
   email: {
-    label: "Email",
+    label: auth.registration.fields.email.label,
     type: "email",
     autoComplete: "email",
-    placeholder: "you@example.com",
+    placeholder: auth.registration.fields.email.placeholder,
     required: true,
   },
   password: {
-    label: "Пароль",
+    label: auth.registration.fields.password.label,
     type: "password",
     autoComplete: "current-password",
-    placeholder: "••••••••",
+    placeholder: auth.registration.fields.password.placeholder,
     required: true,
     minLength: 8,
     maxLength: 32,

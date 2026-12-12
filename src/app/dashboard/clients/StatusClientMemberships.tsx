@@ -1,5 +1,6 @@
 import type { Membership } from "@prisma/client";
 
+import { clients as clientsContent } from "@/content/clients";
 import { getMembershipStatus } from "@/lib/membershipStatus";
 
 import MembershipStatusBadge from "./components/MembershipStatusBadge";
@@ -8,13 +9,13 @@ const VISIBLE_COUNT = 2;
 
 function MembershipRow({ membership }: { membership: Membership }) {
   return (
-    <li className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2">
-      <p className="min-w-0 truncate text-sm font-medium text-slate-900">
+    <li className="flex items-center justify-between gap-3 rounded-lg border border-[var(--u-color-line-soft)] bg-[var(--u-color-raised)] px-3 py-2">
+      <p className="min-w-0 truncate text-[0.76rem] font-medium text-[var(--u-color-ink)]">
         {membership.name}
       </p>
       <div className="flex shrink-0 items-center gap-2">
-        <span className="hidden text-xs text-slate-500 sm:inline">
-          Осталось {membership.remainingSessions}
+        <span className="hidden text-[0.68rem] text-[var(--u-color-subtle)] sm:inline">
+          {clientsContent.list.all.remaining} {membership.remainingSessions}
         </span>
         <MembershipStatusBadge status={getMembershipStatus(membership)} />
       </div>
@@ -29,8 +30,8 @@ export default function StatusClientMemberships({
 }) {
   if (memberships.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-500">
-        Абонементов пока нет — добавьте первый в карточке клиента.
+      <p className="rounded-lg border border-dashed border-[var(--u-color-line-strong)] bg-[var(--u-color-raised)] px-3 py-2.5 text-[0.74rem] text-[var(--u-color-subtle)]">
+        {clientsContent.list.all.membershipsEmpty}
       </p>
     );
   }
@@ -48,8 +49,8 @@ export default function StatusClientMemberships({
 
       {hidden.length > 0 ? (
         <details className="group">
-          <summary className="cursor-pointer list-none text-sm font-medium text-slate-600 transition-colors hover:text-slate-900">
-            Показать ещё {hidden.length}
+          <summary className="cursor-pointer list-none text-[0.72rem] font-semibold text-[var(--u-color-muted)] transition-colors hover:text-[var(--u-color-ink)]">
+            {clientsContent.list.all.more} {hidden.length}
           </summary>
           <ul className="mt-2 flex flex-col gap-2">
             {hidden.map((membership) => (

@@ -1,23 +1,15 @@
-import { Suspense } from "react";
-
 import Link from "next/link";
 
-import NavFallback from "./NavFallback";
-import SessionLinks from "./SessionLinks";
-import { linkClass } from "./styles";
+import { landing } from "@/content/landing";
 
 export default function HeaderNav() {
   return (
-    <nav
-      aria-label="Основная навигация"
-      className="flex flex-wrap items-center gap-1 text-sm"
-    >
-      <Link href="/" className={linkClass}>
-        Главная
-      </Link>
-      <Suspense fallback={<NavFallback />}>
-        <SessionLinks />
-      </Suspense>
+    <nav aria-label="Основная навигация" className="u-topnav">
+      {landing.nav.map((item) => (
+        <Link key={item.label} href={item.href} className="u-topnav__link">
+          {item.label}
+        </Link>
+      ))}
     </nav>
   );
 }

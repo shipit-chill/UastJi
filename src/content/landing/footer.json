@@ -1,0 +1,58 @@
+{
+  "footer": {
+    "description": "Учёт клиентов и абонементов для тренеров и небольших студий. Спокойно, честно и без Excel.",
+    "columns": [
+      {
+        "title": "Продукт",
+        "links": [
+          {
+            "label": "Возможности",
+            "href": "#features"
+          },
+          {
+            "label": "Как начать",
+            "href": "#steps"
+          },
+          {
+            "label": "Демо",
+            "href": "#clients"
+          }
+        ]
+      },
+      {
+        "title": "Помощь",
+        "links": [
+          {
+            "label": "Вход",
+            "href": "/login"
+          },
+          {
+            "label": "Регистрация",
+            "href": "/registration"
+          },
+          {
+            "label": "Дашборд",
+            "href": "/dashboard"
+          }
+        ]
+      },
+      {
+        "title": "Компания",
+        "links": [
+          {
+            "label": "О проекте",
+            "href": "/"
+          },
+          {
+            "label": "Контакты",
+            "href": "/"
+          },
+          {
+            "label": "Политика",
+            "href": "/"
+          }
+        ]
+      }
+    ]
+  }
+}

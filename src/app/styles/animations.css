@@ -1,0 +1,172 @@
+/* ==========================================================================
+   UastJi motion library
+   Reusable keyframes + utility classes. Imported once from global.css.
+   ========================================================================== */
+
+@keyframes u-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes u-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes u-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes u-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes u-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes u-notification-in {
+  from {
+    opacity: 0;
+    transform: translate(12px, 16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes u-notification-out {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(12px, 16px) scale(0.98);
+  }
+}
+
+@keyframes u-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes u-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes u-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.u-animate-fade-in {
+  animation: u-fade-in var(--u-duration-slow) var(--u-ease) both;
+}
+
+.u-animate-fade-up {
+  animation: u-fade-up var(--u-duration-slow) var(--u-ease) both;
+}
+
+.u-animate-fade-down {
+  animation: u-fade-down var(--u-duration) var(--u-ease) both;
+}
+
+.u-animate-scale-in {
+  animation: u-scale-in var(--u-duration) var(--u-ease) both;
+}
+
+.u-animate-slide-in {
+  animation: u-slide-in-right var(--u-duration-slow) var(--u-ease) both;
+}
+
+.u-animate-float {
+  animation: u-float 6s ease-in-out infinite;
+}
+
+.u-animate-notification-in {
+  animation: u-notification-in 350ms var(--u-ease) both;
+}
+
+.u-animate-notification-out {
+  animation: u-notification-out 250ms var(--u-ease-out) both;
+}
+
+.u-delay-1 {
+  animation-delay: 60ms;
+}
+.u-delay-2 {
+  animation-delay: 120ms;
+}
+.u-delay-3 {
+  animation-delay: 180ms;
+}
+.u-delay-4 {
+  animation-delay: 240ms;
+}
+.u-delay-5 {
+  animation-delay: 300ms;
+}
+
+.u-spinner {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  animation: u-spin 700ms linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-animate-fade-in,
+  .u-animate-fade-up,
+  .u-animate-fade-down,
+  .u-animate-scale-in,
+  .u-animate-slide-in,
+  .u-animate-float,
+  .u-animate-notification-in,
+  .u-animate-notification-out,
+  .u-spinner {
+    animation: none;
+  }
+}

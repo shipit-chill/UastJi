@@ -1,0 +1,3 @@
+# UastJi is a private project. Indexing is disabled on purpose.
+User-agent: *
+Disallow: /

@@ -1,34 +1,35 @@
 import type { FormFields } from "@/app/components/UniversalForm/UniversalForm";
+import { clients } from "@/content/clients";
 
 export const createClientFields = {
   name: {
-    label: "Имя",
+    label: clients.list.fields.name.label,
     type: "text",
-    placeholder: "Имя клиента",
+    placeholder: clients.list.fields.name.placeholder,
     required: true,
     minLength: 1,
     maxLength: 32,
   },
   phone: {
-    label: "Телефон",
-    hint: "(необязательно)",
+    label: clients.list.fields.phone.label,
+    hint: clients.list.fields.phone.hint,
     type: "tel",
     inputMode: "tel",
-    placeholder: "+7 (___) ___-__-__",
+    placeholder: clients.list.fields.phone.placeholder,
   },
 } satisfies FormFields;
 
 export const findClientsFields = {
   name: {
-    label: "Поиск клиента по имени",
+    label: clients.list.all.searchName,
     type: "text",
-    placeholder: "Введите имя клиента",
+    placeholder: clients.list.all.searchNamePlaceholder,
   },
   phone: {
-    label: "Поиск клиента по номеру телефона",
+    label: clients.list.all.searchPhone,
     type: "tel",
     inputMode: "tel",
     maxLength: 32,
-    placeholder: "Введите номер телефона клиента",
+    placeholder: clients.list.all.searchPhonePlaceholder,
   },
 } satisfies FormFields;

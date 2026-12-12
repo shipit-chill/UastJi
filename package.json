@@ -2,6 +2,7 @@
   "name": "uastji",
   "version": "0.1.0",
   "private": true,
+  "description": "UastJi — лёгкая CRM для тренеров и студий: клиенты, абонементы, списание занятий, история и email-напоминания.",
   "scripts": {
     "dev": "next dev",
     "start": "next start",
