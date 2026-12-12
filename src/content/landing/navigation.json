@@ -1,20 +1,8 @@
 {
   "nav": [
-    {
-      "label": "Возможности",
-      "href": "#features"
-    },
-    {
-      "label": "Клиенты",
-      "href": "#clients"
-    },
-    {
-      "label": "Абонементы",
-      "href": "#features"
-    },
-    {
-      "label": "Как начать",
-      "href": "#steps"
-    }
+    { "label": "Возможности", "href": "/#features" },
+    { "label": "Клиенты", "href": "/#clients" },
+    { "label": "Абонементы", "href": "/#features" },
+    { "label": "Как начать", "href": "/#steps" }
   ]
 }

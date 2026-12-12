@@ -3,6 +3,7 @@ import "server-only";
 import type { Session } from "next-auth";
 
 import { auth } from "~/src/auth/auth";
+import { unstable_rethrow } from "next/navigation";
 
 export type CurrentUser = NonNullable<Session["user"]>;
 
@@ -23,7 +24,7 @@ export const getCurrentUser = async (): Promise<CurrentUserResult> => {
 
     return { data: session.user, success: true, error: null };
   } catch (error) {
-    console.error(error);
+    unstable_rethrow(error);
     return {
       data: null,
       success: false,

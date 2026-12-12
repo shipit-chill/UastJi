@@ -76,14 +76,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${inter.variable} h-full`}>
-      <body className="flex min-h-full flex-col bg-[var(--u-color-canvas)] text-[var(--u-color-ink)] antialiased">
+    <html lang="ru" className={`${inter.variable} h-full overscroll-none`}>
+      {/*<--- overscroll-none❗*/}
+      <body className="flex min-h-full flex-col overscroll-none bg-[var(--u-color-canvas)] text-[var(--u-color-ink)] antialiased">
+        {/*<--- overscroll-none❗*/}
         <NotificationProvider>
-          {/* <Header /> */}
-
           <main className="flex flex-1 flex-col">{children}</main>
-
-          {/* <Footer /> */}
         </NotificationProvider>
       </body>
     </html>

@@ -1,40 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 import SignOutButton from "@/app/components/SignOutButton";
-import { Icon, type IconName } from "@/app/components/ui/Icon";
+import { Icon } from "@/app/components/ui/Icon";
 import { Logo } from "@/app/components/ui/Logo";
 import { dashboard as dashboardContent } from "@/content/dashboard";
-
-type NavItem = {
-  href: string;
-  label: string;
-  icon: IconName;
-  exact?: boolean;
-};
-
-const navItems: NavItem[] = [
-  {
-    href: "/dashboard",
-    label: dashboardContent.sidebar.dashboard,
-    icon: "home",
-    exact: true,
-  },
-  {
-    href: "/dashboard/clients",
-    label: dashboardContent.sidebar.clients,
-    icon: "users",
-  },
-  {
-    href: "/dashboard/notifications",
-    label: dashboardContent.sidebar.notifications,
-    icon: "bell",
-  },
-];
+import { NavItem } from "./NavItem";
 
 export default function DashboardShell({
   children,
@@ -43,12 +17,8 @@ export default function DashboardShell({
   children: React.ReactNode;
   userSlot: React.ReactNode;
 }) {
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const closeMenu = () => setOpen(false);
-
-  const isActive = (item: NavItem) =>
-    item.exact ? pathname === item.href : pathname.startsWith(item.href);
 
   return (
     <div className="app-shell">
@@ -67,18 +37,10 @@ export default function DashboardShell({
         </div>
 
         <nav className="app-nav" aria-label="Разделы приложения">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="app-nav__link"
-              data-active={isActive(item)}
-              onClick={closeMenu}
-            >
-              <Icon name={item.icon} />
-              {item.label}
-            </Link>
-          ))}
+         
+          <Suspense fallback={"Загрузка..."}>
+            <NavItem closeMenu={closeMenu} />
+          </Suspense>
 
           <div className="app-nav__sep" />
 

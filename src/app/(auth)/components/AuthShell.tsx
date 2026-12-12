@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 
 import { Icon } from "@/app/components/ui/Icon";
-import { Logo } from "@/app/components/ui/Logo";
 import { auth } from "@/content/auth";
 
 export default function AuthShell({
@@ -16,10 +15,7 @@ export default function AuthShell({
   return (
     <div className="auth-shell">
       <section className="auth-panel">
-        <div className="auth-form">
-          <Logo priority />
-          {children}
-        </div>
+        <div className="auth-form">{children}</div>
       </section>
 
       <aside className="auth-aside">

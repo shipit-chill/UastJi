@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 
-import DashboardShell from "./components/DashboardShell";
+import DashboardShell from "./components/dashboard/DashboardShell";
 import SidebarUser from "./components/SidebarUser";
 
 export default function DashboardLayout({

@@ -15,10 +15,7 @@ export default async function SessionLinks() {
   if (!user.success) {
     return (
       <>
-        <Link
-          href="/login"
-          className="u-btn u-btn--ghost u-btn--sm hidden sm:inline-flex"
-        >
+        <Link href="/login" className="u-btn u-btn--ghost u-btn--sm">
           {common.nav.login}
         </Link>
         <Link href="/registration" className="u-btn u-btn--primary u-btn--sm">
@@ -30,15 +27,12 @@ export default async function SessionLinks() {
 
   return (
     <>
-      <Link
-        href="/dashboard/clients"
-        className="u-btn u-btn--ghost u-btn--sm hidden md:inline-flex"
-      >
+      <Link href="/dashboard/clients" className="u-btn u-btn--ghost u-btn--sm">
         {common.nav.clients}
       </Link>
       <Link
         href="/dashboard/notifications"
-        className="u-btn u-btn--ghost u-btn--sm hidden lg:inline-flex"
+        className="u-btn u-btn--ghost u-btn--sm"
       >
         {common.nav.notifications}
       </Link>

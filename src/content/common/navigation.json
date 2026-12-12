@@ -5,6 +5,8 @@
     "clients": "Клиенты",
     "notifications": "Уведомления",
     "login": "Вход",
-    "logout": "Выйти"
+    "logout": "Выйти",
+    "menu": "Открыть меню",
+    "closeMenu": "Закрыть меню"
   }
 }
