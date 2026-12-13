@@ -1,4 +1,5 @@
 import { getCurrentUser } from "@/lib/getCurrentUser";
+
 import prisma from "~/lib/prisma";
 
 const initialState = { success: true, error: null, subscribed: null };

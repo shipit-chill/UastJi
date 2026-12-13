@@ -1,13 +1,18 @@
 "use server";
 import "server-only";
-import { FormState } from "@/app/components/UniversalForm/UniversalForm";
-import { initialMembershipsState } from "./components/MembershipsSection";
-import { getCurrentUser } from "@/lib/getCurrentUser";
-import { createMembershipSchema, createSessionSchema } from "@/schema/zod";
-import { flattenError } from "zod/v4/core";
-import prisma from "~/lib/prisma";
-import { initialCreateSession } from "../config";
+
 import { revalidatePath } from "next/cache";
+
+import { flattenError } from "zod/v4/core";
+
+import type { FormState } from "@/app/components/UniversalForm/types";
+import { getActionUser } from "@/lib/auth/requireUser";
+import { createMembershipSchema, createSessionSchema } from "@/schema";
+
+import prisma from "~/lib/prisma";
+
+import { initialCreateSession } from "../config";
+import { initialMembershipsState } from "./state";
 
 export const createMembership = async (
   clientId: string | undefined,
@@ -24,8 +29,8 @@ export const createMembership = async (
   const expiresAt = form.get("expiresAt") as string;
   const sessionsCount = Number(form.get("sessionsCount"));
   const name = form.get("name") as string;
-  const user = await getCurrentUser();
-  if (!user.success) {
+  const user = await getActionUser();
+  if (!user) {
     return {
       ...initialMembershipsState,
       success: false,
@@ -50,7 +55,7 @@ export const createMembership = async (
   try {
     const membeshipPurchaseCreate = await prisma.$transaction(async (tx) => {
       const client = await tx.client.findUnique({
-        where: { ownerId: user.data.id, id: clientId },
+        where: { ownerId: user.id, id: clientId },
       });
 
       if (!client) {
@@ -91,6 +96,7 @@ export const createMembership = async (
     };
   }
   revalidatePath(`/dashboard/clients/${clientId}`);
+  revalidatePath("/dashboard/clients");
   return initialMembershipsState;
 };
 
@@ -131,8 +137,8 @@ export const createSession = async (
     };
   }
 
-  const user = await getCurrentUser();
-  if (!user.success) {
+  const user = await getActionUser();
+  if (!user) {
     return {
       ...initialCreateSession,
       success: false,
@@ -154,7 +160,7 @@ export const createSession = async (
   try {
     const result = await prisma.$transaction(async (tx) => {
       const client = await tx.client.findUnique({
-        where: { id, ownerId: user.data.id },
+        where: { id, ownerId: user.id },
       });
       if (!client) {
         return {
@@ -241,5 +247,6 @@ export const createSession = async (
     };
   }
   revalidatePath(`/dashboard/clients/${id}`);
+  revalidatePath("/dashboard/clients");
   return initialCreateSession;
 };

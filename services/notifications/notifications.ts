@@ -1,9 +1,6 @@
 import "server-only";
-import type { Notification, User } from "@prisma/client";
 
-export const DAY_MS = 24 * 60 * 60 * 1000;
-export const NOTIFICATION_TYPE = "subscription_expiring";
-export const MAX_ATTEMPTS = 3;
+import type { Notification, User } from "@prisma/client";
 
 export const RULES = [
   { key: "d3", days: 3, label: "заканчивается через 3 дня" },

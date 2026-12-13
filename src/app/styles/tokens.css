@@ -1,0 +1,104 @@
+/* ==========================================================================
+   UastJi design tokens (01-aurora)
+   Single source of truth for colour, type, size, radius and motion values.
+   Use these variables from CSS modules or via var(--u-*) in components.
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --u-font-sans:
+    var(--font-inter), "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui,
+    -apple-system, sans-serif;
+  --u-font-display:
+    var(--font-inter), "Inter", "Segoe UI Variable Display", "Segoe UI",
+    system-ui, sans-serif;
+
+  /* Brand + palette */
+  --u-color-brand: #0088ff;
+  --u-color-brand-strong: #0074e0;
+  --u-color-brand-deep: #005fbd;
+  --u-color-brand-soft: #eaf4ff;
+  --u-color-brand-soft-2: #f4f8fd;
+  --u-color-brand-ring: rgba(0, 136, 255, 0.18);
+
+  --u-color-ink: #0a1426;
+  --u-color-ink-soft: #22304a;
+  --u-color-muted: #5a6b85;
+  --u-color-subtle: #8494ac;
+  --u-color-faint: #a1afc2;
+  --u-color-inverse: #ffffff;
+
+  --u-color-surface: #ffffff;
+  --u-color-canvas: #f4f8fd;
+  --u-color-canvas-2: #eef5fd;
+  --u-color-raised: #f8fbff;
+
+  --u-color-line: #e6eef9;
+  --u-color-line-strong: #dce6f4;
+  --u-color-line-soft: #f1f6fc;
+
+  --u-color-success: #0f8a4f;
+  --u-color-success-soft: #e7f8ef;
+  --u-color-success-line: #c9eedb;
+  --u-color-warning: #b26b00;
+  --u-color-warning-soft: #fff4e0;
+  --u-color-warning-line: #f6e0b8;
+  --u-color-danger: #c0392b;
+  --u-color-danger-soft: #fdecec;
+  --u-color-danger-line: #f4c9c4;
+  --u-color-violet: #6d4ad8;
+  --u-color-violet-soft: #f1edff;
+
+  /* Layout */
+  --u-container: 72rem;
+  --u-container-wide: 80rem;
+  --u-gutter: 1rem;
+  --u-sidebar-w: 15.625rem;
+  --u-topbar-h: 5.25rem;
+  --u-header-h: 4.25rem;
+
+  /* Radii */
+  --u-radius-xs: 0.5rem;
+  --u-radius-sm: 0.625rem;
+  --u-radius-md: 0.75rem;
+  --u-radius-lg: 0.875rem;
+  --u-radius-xl: 1.125rem;
+  --u-radius-2xl: 1.375rem;
+  --u-radius-pill: 999px;
+
+  /* Shadows */
+  --u-shadow-xs: 0 1px 2px rgba(20, 50, 90, 0.04);
+  --u-shadow-card:
+    0 1px 2px rgba(20, 50, 90, 0.04), 0 14px 34px -28px rgba(20, 50, 90, 0.4);
+  --u-shadow-lift:
+    0 2px 4px rgba(20, 50, 90, 0.05), 0 24px 48px -28px rgba(20, 50, 90, 0.35);
+  --u-shadow-brand: 0 12px 26px -12px rgba(0, 136, 255, 0.7);
+  --u-shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+  /* Motion */
+  --u-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --u-ease-out: cubic-bezier(0.4, 0, 1, 1);
+  --u-duration-fast: 150ms;
+  --u-duration: 220ms;
+  --u-duration-slow: 420ms;
+  --u-transition:
+    color var(--u-duration) var(--u-ease),
+    background-color var(--u-duration) var(--u-ease),
+    border-color var(--u-duration) var(--u-ease),
+    box-shadow var(--u-duration) var(--u-ease),
+    transform var(--u-duration) var(--u-ease);
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --u-gutter: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --u-duration-fast: 0ms;
+    --u-duration: 0ms;
+    --u-duration-slow: 0ms;
+  }
+}

@@ -1,102 +1,64 @@
-"use client";
-import Button from "@/app/components/Button";
+import type { Membership } from "@prisma/client";
+
+import { clients as clientsContent } from "@/content/clients";
 import { getMembershipStatus } from "@/lib/membershipStatus";
-import { Membership } from "@prisma/client";
-import { useEffect, useState } from "react";
-import { getMemberships } from "./actions";
-import MembershipStatusBadge from "./MembershipStatusBadge";
+
+import MembershipStatusBadge from "./components/MembershipStatusBadge";
 
 const VISIBLE_COUNT = 2;
 
-const StatusClientMemberships = ({ clientId }: { clientId: string }) => {
-  const [result, setResult] = useState<Membership[] | string | null>(null);
-  const [showStatuses, setShowStatuses] = useState<boolean>(true);
-
-  useEffect(() => {
-    let active = true;
-
-    const fetchData = async () => {
-      const response = await getMemberships(clientId);
-      if (active) setResult(response);
-    };
-
-    fetchData();
-
-    return () => {
-      active = false;
-    };
-  }, [clientId]);
-
-  if (result === null) {
-    return (
-      <div className="space-y-2" aria-hidden="true">
-        <span className="block h-9 animate-pulse rounded-lg bg-slate-100" />
-        <span className="block h-9 w-3/4 animate-pulse rounded-lg bg-slate-100" />
+function MembershipRow({ membership }: { membership: Membership }) {
+  return (
+    <li className="flex items-center justify-between gap-3 rounded-lg border border-[var(--u-color-line-soft)] bg-[var(--u-color-raised)] px-3 py-2">
+      <p className="min-w-0 truncate text-[0.76rem] font-medium text-[var(--u-color-ink)]">
+        {membership.name}
+      </p>
+      <div className="flex shrink-0 items-center gap-2">
+        <span className="hidden text-[0.68rem] text-[var(--u-color-subtle)] sm:inline">
+          {clientsContent.list.all.remaining} {membership.remainingSessions}
+        </span>
+        <MembershipStatusBadge status={getMembershipStatus(membership)} />
       </div>
-    );
-  }
+    </li>
+  );
+}
 
-  if (typeof result === "string" || result.length === 0) {
+export default function StatusClientMemberships({
+  memberships,
+}: {
+  memberships: Membership[];
+}) {
+  if (memberships.length === 0) {
     return (
-      <p className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-3 py-3 text-sm text-slate-500">
-        {typeof result === "string"
-          ? result
-          : "Абонементов пока нет — добавьте первый в профиле клиента."}
+      <p className="rounded-lg border border-dashed border-[var(--u-color-line-strong)] bg-[var(--u-color-raised)] px-3 py-2.5 text-[0.74rem] text-[var(--u-color-subtle)]">
+        {clientsContent.list.all.membershipsEmpty}
       </p>
     );
   }
 
-  const hiddenCount = result.length - VISIBLE_COUNT;
+  const visible = memberships.slice(0, VISIBLE_COUNT);
+  const hidden = memberships.slice(VISIBLE_COUNT);
 
   return (
     <div className="flex flex-col gap-2">
       <ul className="flex flex-col gap-2">
-        {result.map((item, i) => {
-          const statusMembership = getMembershipStatus(item);
-          if (i >= VISIBLE_COUNT && showStatuses) {
-            return null;
-          }
-
-          return (
-            <li
-              key={item.id}
-              className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50/60 px-3 py-2"
-            >
-              <p className="min-w-0 truncate text-sm font-medium text-slate-900">
-                {item.name}
-              </p>
-              <div className="flex shrink-0 items-center gap-2">
-                <span className="hidden text-xs text-slate-500 sm:inline">
-                  осталось {item.remainingSessions}
-                </span>
-                <MembershipStatusBadge status={statusMembership} />
-              </div>
-            </li>
-          );
-        })}
+        {visible.map((membership) => (
+          <MembershipRow key={membership.id} membership={membership} />
+        ))}
       </ul>
 
-      {hiddenCount > 0 && (
-        <Button
-          size="sm"
-          variant="ghost"
-          className="self-start px-2"
-          aria-expanded={!showStatuses}
-          onClick={() => {
-            setShowStatuses((prev) => !prev);
-          }}
-        >
-          {showStatuses ? `Показать ещё ${hiddenCount}` : "Свернуть"}
-          <span
-            aria-hidden="true"
-            className={`transition-transform ${showStatuses ? "" : "rotate-180"}`}
-          >
-            ⌄
-          </span>
-        </Button>
-      )}
+      {hidden.length > 0 ? (
+        <details className="group">
+          <summary className="cursor-pointer list-none text-[0.72rem] font-semibold text-[var(--u-color-muted)] transition-colors hover:text-[var(--u-color-ink)]">
+            {clientsContent.list.all.more} {hidden.length}
+          </summary>
+          <ul className="mt-2 flex flex-col gap-2">
+            {hidden.map((membership) => (
+              <MembershipRow key={membership.id} membership={membership} />
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </div>
   );
-};
-
-export default StatusClientMemberships;
+}

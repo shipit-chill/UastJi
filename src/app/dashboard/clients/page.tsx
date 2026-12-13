@@ -1,14 +1,19 @@
-export const instant = false;
 import type { Metadata } from "next";
+
 import UniversalForm from "@/app/components/UniversalForm/UniversalForm";
+import { Card } from "@/components/ui/Card";
+import { clients as clientsContent } from "@/content/clients";
+
+import ListClients from "./ListClients";
 import { createClient } from "./actions";
 import { createClientFields } from "./fields";
-import ListClients from "./ListClients";
 import { initialCreateClientsState } from "./types";
 import { parseClientsQuery } from "./utils/searchParams";
 
+export const instant = false;
+
 export const metadata: Metadata = {
-  title: "Клиенты",
+  title: clientsContent.meta.listTitle,
 };
 
 const ClientsPage = async ({
@@ -25,24 +30,21 @@ const ClientsPage = async ({
   const result = parseClientsQuery({ name, phone, page });
 
   return (
-    <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Клиенты
-        </h1>
-        <p className="text-slate-600">
-          Добавляйте клиентов и просматривайте список.
-        </p>
+    <>
+      <header className="u-page-head">
+        <div className="u-page-head__text">
+          <p className="u-eyebrow">UastJi</p>
+          <h1 className="u-page-title">{clientsContent.list.title}</h1>
+          <p className="u-lead">{clientsContent.list.lead}</p>
+        </div>
       </header>
 
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[22rem_minmax(0,1fr)]">
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+      <div className="mt-6 grid items-start gap-4 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <Card className="u-card--pad">
           <header>
-            <h2 className="text-lg font-semibold text-slate-900">
-              Новый клиент
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Заполните имя. Телефон можно добавить позже.
+            <h2 className="u-h3">{clientsContent.list.create.title}</h2>
+            <p className="mt-1 text-[0.78rem] leading-relaxed text-[var(--u-color-subtle)]">
+              {clientsContent.list.create.subtitle}
             </p>
           </header>
 
@@ -50,14 +52,19 @@ const ClientsPage = async ({
             action={createClient}
             initialState={initialCreateClientsState}
             fields={createClientFields}
-            submitLabel="Записать"
+            submitLabel={clientsContent.list.create.submit}
+            pendingLabel={clientsContent.list.create.pending}
             className="mt-5 space-y-4"
           />
-        </section>
+
+          <p className="u-hint mt-3 text-center">
+            {clientsContent.list.create.note}
+          </p>
+        </Card>
 
         <ListClients searchParamsResult={result} />
       </div>
-    </div>
+    </>
   );
 };
 

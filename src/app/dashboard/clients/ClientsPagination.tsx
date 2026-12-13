@@ -1,12 +1,14 @@
 import Link from "next/link";
+
+import { Icon } from "@/app/components/ui/Icon";
+import { clients as clientsContent } from "@/content/clients";
+
+import { buildClientsHref } from "./utils/buildClientsHref";
 import { ClientsQuery } from "./utils/searchParams";
-import { buildClientsHref } from "./buildClientsHref";
 
-const linkClass =
-  "inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40";
-
+const linkClass = "u-btn u-btn--secondary u-btn--sm";
 const disabledClass =
-  "inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-400";
+  "u-btn u-btn--secondary u-btn--sm pointer-events-none opacity-50";
 
 const ClientsPagination = ({
   query,
@@ -20,11 +22,12 @@ const ClientsPagination = ({
   if (!query) return null;
   const { page: queryPage } = query;
   const page = queryPage ?? 1;
+  const labels = clientsContent.list.pagination;
 
   return (
     <nav
-      aria-label="Пагинация клиентов"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/60 px-4 py-3"
+      aria-label={labels.aria}
+      className="flex flex-wrap items-center justify-between gap-2"
     >
       {page > 1 ? (
         <Link
@@ -32,18 +35,19 @@ const ClientsPagination = ({
           scroll={false}
           className={linkClass}
         >
-          <span aria-hidden="true">←</span>
-          Назад
+          <Icon name="arrow-left" size={14} />
+          {labels.back}
         </Link>
       ) : (
         <span aria-disabled="true" className={disabledClass}>
-          <span aria-hidden="true">←</span>
-          Назад
+          <Icon name="arrow-left" size={14} />
+          {labels.back}
         </span>
       )}
 
-      <span className="text-sm text-slate-500">
-        Страница {query.page} из {totalPages} · всего {total}
+      <span className="text-[0.72rem] text-[var(--u-color-subtle)]">
+        {labels.page} {query.page} {labels.of} {totalPages} · {labels.total}{" "}
+        {total}
       </span>
 
       {page < totalPages ? (
@@ -52,13 +56,13 @@ const ClientsPagination = ({
           scroll={false}
           className={linkClass}
         >
-          Вперёд
-          <span aria-hidden="true">→</span>
+          {labels.next}
+          <Icon name="arrow-right" size={14} />
         </Link>
       ) : (
         <span aria-disabled="true" className={disabledClass}>
-          Вперёд
-          <span aria-hidden="true">→</span>
+          {labels.next}
+          <Icon name="arrow-right" size={14} />
         </span>
       )}
     </nav>

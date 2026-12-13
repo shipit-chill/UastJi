@@ -1,0 +1,11 @@
+model Purchase {
+  id           String     @id @default(cuid())
+  clientId     String
+  client       Client     @relation("ClientPurchases", fields: [clientId], references: [id], onDelete: Cascade)
+  membershipId String
+  membership   Membership @relation("MembershipPurchases", fields: [membershipId], references: [id], onDelete: Cascade) // Purchase ссылается на Membership, который он создал
+  createdAt    DateTime   @default(now()) @db.Date
+
+  @@index([clientId])
+  @@map("purchase")
+}

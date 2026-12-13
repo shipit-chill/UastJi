@@ -1,1 +1,5 @@
-export const initialCreateSession = { success: true, error: null, fieldErrors: {} };
+export const initialCreateSession = {
+  success: true,
+  error: null,
+  fieldErrors: {},
+};

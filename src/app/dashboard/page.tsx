@@ -1,86 +1,136 @@
+import { Suspense } from "react";
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
-import UserData from "./UserData";
 import { connection } from "next/server";
 
+import { Icon } from "@/app/components/ui/Icon";
+import { dashboard as dashboardContent } from "@/content/dashboard";
+
+import DashboardUserData from "./DashboardUserData";
+
 export const metadata: Metadata = {
-  title: "Дашборд",
+  title: dashboardContent.meta.title,
 };
 
 export default async function DashboardPage() {
   await connection();
+
   return (
-    <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-      <header className="space-y-2">
-        <p className="text-sm font-medium text-blue-600">UastJi</p>
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          Дашборд
-        </h1>
-        <p className="text-slate-600">
-          Кратко о вашем аккаунте и быстрый доступ к клиентам.
-        </p>
+    <>
+      <header className="u-page-head">
+        <div className="u-page-head__text">
+          <p className="u-eyebrow">{dashboardContent.kicker}</p>
+          <h1 className="u-page-title">{dashboardContent.title}</h1>
+          <p className="u-lead">{dashboardContent.lead}</p>
+        </div>
+
+        <Link href="/dashboard/clients" className="u-btn u-btn--primary">
+          <Icon name="plus" size={16} />
+          {dashboardContent.quick.clients}
+        </Link>
       </header>
 
-      <div className="mt-8 grid items-start gap-6 lg:grid-cols-3">
+      <div className="mt-6 grid items-start gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
           <Suspense fallback={<ProfileSkeleton />}>
-            <UserData />
+            <DashboardUserData />
           </Suspense>
         </div>
 
-        <aside className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h2 className="text-lg font-semibold text-slate-900">
-            Быстрые действия
-          </h2>
-          <p className="mt-1 text-sm text-slate-500">
-            Перейдите к работе с клиентами.
+        <aside className="u-card u-card--pad">
+          <h2 className="u-h3">{dashboardContent.quick.title}</h2>
+          <p className="mt-1 text-[0.78rem] text-[var(--u-color-subtle)]">
+            {dashboardContent.quick.description}
           </p>
 
-          <div className="mt-5 space-y-3">
+          <div className="mt-4 flex flex-col gap-2.5">
             <Link
               href="/dashboard/clients"
-              className="flex items-center justify-between rounded-xl bg-blue-600 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              className="u-card u-card--soft flex items-center gap-3 p-3.5 transition-colors hover:border-[var(--u-color-brand)]"
             >
-              Клиенты
-              <span aria-hidden="true">→</span>
+              <span className="grid h-9 w-9 place-items-center rounded-[var(--u-radius-sm)] bg-[var(--u-color-brand-soft)] text-[var(--u-color-brand)]">
+                <Icon name="users" size={17} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.82rem] font-semibold">
+                  {dashboardContent.quick.clients}
+                </span>
+                <span className="mt-0.5 block text-[0.7rem] text-[var(--u-color-subtle)]">
+                  {dashboardContent.quick.clientsHint}
+                </span>
+              </span>
+              <Icon
+                name="chevron-right"
+                size={15}
+                className="text-[var(--u-color-faint)]"
+              />
             </Link>
+
             <Link
               href="/dashboard/notifications"
-              className="flex items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              className="u-card u-card--soft flex items-center gap-3 p-3.5 transition-colors hover:border-[var(--u-color-brand)]"
             >
-              Уведомления
-              <span aria-hidden="true">→</span>
+              <span className="grid h-9 w-9 place-items-center rounded-[var(--u-radius-sm)] bg-[var(--u-color-warning-soft)] text-[var(--u-color-warning)]">
+                <Icon name="bell" size={17} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.82rem] font-semibold">
+                  {dashboardContent.quick.notifications}
+                </span>
+                <span className="mt-0.5 block text-[0.7rem] text-[var(--u-color-subtle)]">
+                  {dashboardContent.quick.notificationsHint}
+                </span>
+              </span>
+              <Icon
+                name="chevron-right"
+                size={15}
+                className="text-[var(--u-color-faint)]"
+              />
             </Link>
+
             <Link
               href="/"
-              className="flex items-center justify-between rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+              className="u-card u-card--soft flex items-center gap-3 p-3.5 transition-colors hover:border-[var(--u-color-brand)]"
             >
-              На главную
-              <span aria-hidden="true">→</span>
+              <span className="grid h-9 w-9 place-items-center rounded-[var(--u-radius-sm)] bg-[var(--u-color-violet-soft)] text-[var(--u-color-violet)]">
+                <Icon name="home" size={17} />
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block text-[0.82rem] font-semibold">
+                  {dashboardContent.quick.home}
+                </span>
+                <span className="mt-0.5 block text-[0.7rem] text-[var(--u-color-subtle)]">
+                  {dashboardContent.quick.homeHint}
+                </span>
+              </span>
+              <Icon
+                name="chevron-right"
+                size={15}
+                className="text-[var(--u-color-faint)]"
+              />
             </Link>
           </div>
         </aside>
       </div>
-    </div>
+    </>
   );
 }
 
 function ProfileSkeleton() {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <div className="u-card u-card--pad" aria-hidden="true">
       <div className="flex items-center gap-4">
-        <div className="h-12 w-12 animate-pulse rounded-full bg-slate-100" />
+        <div className="h-12 w-12 animate-pulse rounded-full bg-[var(--u-color-canvas-2)]" />
         <div className="space-y-2">
-          <div className="h-4 w-24 animate-pulse rounded bg-slate-100" />
-          <div className="h-3 w-32 animate-pulse rounded bg-slate-100" />
+          <div className="h-4 w-24 animate-pulse rounded bg-[var(--u-color-canvas-2)]" />
+          <div className="h-3 w-32 animate-pulse rounded bg-[var(--u-color-canvas-2)]" />
         </div>
       </div>
       <div className="mt-6 space-y-3">
-        <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
-        <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
-        <div className="h-12 animate-pulse rounded-xl bg-slate-100" />
+        <div className="h-12 animate-pulse rounded-xl bg-[var(--u-color-canvas-2)]" />
+        <div className="h-12 animate-pulse rounded-xl bg-[var(--u-color-canvas-2)]" />
+        <div className="h-12 animate-pulse rounded-xl bg-[var(--u-color-canvas-2)]" />
       </div>
     </div>
   );

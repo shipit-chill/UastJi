@@ -1,8 +1,13 @@
 "use client";
-import Button from "@/app/components/Button";
 import { useEffect, useState, useTransition } from "react";
+
+import Button from "@/app/components/Button";
 import { useErrorNotifications } from "@/app/components/NotificationProvider";
+import { notifications as notificationsContent } from "@/content/notifications";
+
 import { setEmailNotifications } from "../actions/setEmailNotifications";
+
+const content = notificationsContent.subscribe;
 
 const SubscribeNotificationsBtn = ({ subscribed }: { subscribed: boolean }) => {
   const [subscribe, setSubscribe] = useState<boolean>(subscribed);
@@ -32,7 +37,7 @@ const SubscribeNotificationsBtn = ({ subscribed }: { subscribed: boolean }) => {
       loading={isPending}
       onClick={handleClick}
     >
-      {subscribe ? "Отписаться от уведомлений" : "Подписаться на уведомления"}
+      {subscribe ? content.unsubscribe : content.subscribe}
     </Button>
   );
 };

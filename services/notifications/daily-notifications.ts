@@ -1,5 +1,8 @@
+import { DAY_MS, NOTIFICATION_TYPE } from "@/lib/constants";
+
 import prisma from "~/lib/prisma";
-import { DAY_MS, NOTIFICATION_TYPE, RULES } from "./notifications";
+
+import { RULES } from "./notifications";
 
 function toDateKey(date: Date): string {
   const year = date.getUTCFullYear();

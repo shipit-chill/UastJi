@@ -1,12 +1,26 @@
+import { Suspense } from "react";
+
 import HeaderNav from "./HeaderNav";
 import Logo from "./Logo";
+import MobileMenu from "./MobileMenu";
+import NavFallback from "./NavFallback";
+import SessionLinks from "./SessionLinks";
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3 sm:px-6">
+    <header className="site-header">
+      <div className="u-container site-header__inner">
         <Logo />
-        <HeaderNav />
+
+        <MobileMenu>
+          <HeaderNav />
+
+          <div className="site-header__actions">
+            <Suspense fallback={<NavFallback />}>
+              <SessionLinks />
+            </Suspense>
+          </div>
+        </MobileMenu>
       </div>
     </header>
   );

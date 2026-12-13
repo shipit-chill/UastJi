@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -42,7 +43,10 @@ next-env.d.ts
 
 
 # md files
+REWIEW.md
 QUESTS.md
+AGENT_TASKS.md
+ComparisonProfessionals.md
 node_modules/
 dist/
 .env
@@ -55,4 +59,11 @@ dist/
 
 /src/generated/prisma
 
-.vercel
+/design
+
+opencode.json
+.opencode/
+*.pem
+*.cer
+*gigachat*
+*gpt2giga*

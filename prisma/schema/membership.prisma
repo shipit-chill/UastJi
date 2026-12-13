@@ -1,0 +1,16 @@
+model Membership {
+  id                String         @id @default(cuid())
+  clientId          String
+  client            Client         @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name              String         @default("Без имени")
+  totalSessions     Int
+  remainingSessions Int
+  createdAt         DateTime       @default(now()) @db.Date
+  expiresAt         DateTime       @db.Date
+  lastNotifiedAt    DateTime?      @db.Date
+  sessions          Session[]      @relation("MembershipSessions")
+  purchases         Purchase[]     @relation("MembershipPurchases")
+  notifications     Notification[]
+
+  @@map("membership")
+}

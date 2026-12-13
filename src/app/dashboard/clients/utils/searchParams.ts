@@ -1,5 +1,8 @@
-import { findClientSchema, pageSchema } from "@/schema/zod";
 import { flattenError } from "zod/v4/core";
+
+import { CLIENTS_PAGE_SIZE } from "@/lib/constants";
+import { findClientSchema, pageSchema } from "@/schema";
+
 import { FindClientFieldErrors } from "../types";
 import { firstParams } from "./firstParams";
 
@@ -9,7 +12,8 @@ export type ClientsQuery = {
   page: number | null;
   pageSize: number;
 };
-export const CLIENTS_PAGE_SIZE = 4;
+export { CLIENTS_PAGE_SIZE };
+
 export const initialClientsQuery: ClientsQuery = {
   name: "",
   phone: "",

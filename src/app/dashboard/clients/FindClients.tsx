@@ -1,10 +1,12 @@
-import Button from "@/app/components/Button";
 import Link from "next/link";
+
+import Button from "@/app/components/Button";
+import { Icon } from "@/app/components/ui/Icon";
+import { Input } from "@/components/ui/Input";
+import { clients as clientsContent } from "@/content/clients";
+
 import { findClientsFields } from "./fields";
 import { ParseResult } from "./utils/searchParams";
-
-const inputClass =
-  "w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500";
 
 const FindClients = ({
   searchParamsResult,
@@ -18,41 +20,30 @@ const FindClients = ({
   const hasPhoneError = phoneErrors.length > 0;
 
   return (
-    <div className="border-b border-slate-100 bg-slate-50/60 px-6 py-4">
+    <div className="border-b border-[var(--u-color-line-soft)] bg-[var(--u-color-raised)] px-4 py-4 sm:px-5">
       <form
         method="get"
         action="/dashboard/clients"
         key={"form-get-/dashboard/clients"}
         className="grid gap-3 sm:grid-cols-2"
       >
-        <div className="space-y-1.5">
-          <label
-            htmlFor="find-client-name"
-            className="block text-sm font-medium text-slate-700"
-          >
+        <div className="u-field">
+          <label htmlFor="find-client-name" className="u-label">
             {findClientsFields.name.label}
           </label>
-          <input
+          <Input
             id="find-client-name"
             name="name"
-            type="text"
+            type="search"
             defaultValue={name ?? ""}
             placeholder={findClientsFields.name.placeholder}
-            aria-invalid={hasNameError || undefined}
+            invalid={hasNameError}
             aria-describedby={
               hasNameError ? "find-client-name-error" : undefined
             }
-            className={`${inputClass} ${
-              hasNameError
-                ? "border-red-300 focus:border-red-400 focus:ring-red-500/20"
-                : "border-slate-300 focus:border-blue-500 focus:ring-blue-500/20"
-            }`}
           />
           {hasNameError && (
-            <div
-              id="find-client-name-error"
-              className="space-y-0.5 text-sm text-red-600"
-            >
+            <div id="find-client-name-error" className="u-error">
               {nameErrors.map((error, i) => (
                 <p key={i}>{error}</p>
               ))}
@@ -60,14 +51,11 @@ const FindClients = ({
           )}
         </div>
 
-        <div className="space-y-1.5">
-          <label
-            htmlFor="find-client-phone"
-            className="block text-sm font-medium text-slate-700"
-          >
+        <div className="u-field">
+          <label htmlFor="find-client-phone" className="u-label">
             {findClientsFields.phone.label}
           </label>
-          <input
+          <Input
             id="find-client-phone"
             name="phone"
             type="tel"
@@ -75,21 +63,13 @@ const FindClients = ({
             maxLength={findClientsFields.phone.maxLength}
             defaultValue={phone ?? ""}
             placeholder={findClientsFields.phone.placeholder}
-            aria-invalid={hasPhoneError || undefined}
+            invalid={hasPhoneError}
             aria-describedby={
               hasPhoneError ? "find-client-phone-error" : undefined
             }
-            className={`${inputClass} ${
-              hasPhoneError
-                ? "border-red-300 focus:border-red-400 focus:ring-red-500/20"
-                : "border-slate-300 focus:border-blue-500 focus:ring-blue-500/20"
-            }`}
           />
           {hasPhoneError && (
-            <div
-              id="find-client-phone-error"
-              className="space-y-0.5 text-sm text-red-600"
-            >
+            <div id="find-client-phone-error" className="u-error">
               {phoneErrors.map((error, i) => (
                 <p key={i}>{error}</p>
               ))}
@@ -98,14 +78,17 @@ const FindClients = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:col-span-2">
-          <Button type="submit">Найти</Button>
+          <Button type="submit" size="sm">
+            <Icon name="search" size={15} />
+            {clientsContent.list.all.find}
+          </Button>
           <Link
             href="/dashboard/clients"
             scroll={false}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-200/60 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+            className="u-btn u-btn--ghost u-btn--sm"
           >
             <span aria-hidden="true">↺</span>
-            Сбросить
+            {clientsContent.list.all.reset}
           </Link>
         </div>
       </form>

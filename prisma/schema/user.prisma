@@ -1,0 +1,17 @@
+model User {
+  id                 String         @id @default(cuid())
+  name               String         @default("Неизвестно")
+  email              String         @unique
+  createdAt          DateTime       @default(now()) @db.Date
+  updatedAt          DateTime       @updatedAt @db.Date
+  password           String?
+  emailNotifications Boolean        @default(true)
+  appNotifications   Boolean        @default(true)
+  provider           String?
+  providerAccountId  String?
+  clients            Client[]
+  notifications      Notification[]
+
+  @@unique([providerAccountId, provider])
+  @@map("user")
+}

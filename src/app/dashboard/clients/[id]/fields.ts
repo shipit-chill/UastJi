@@ -1,23 +1,26 @@
 import type { FormFields } from "@/app/components/UniversalForm/UniversalForm";
+import { clients as clientsContent } from "@/content/clients";
+
+const fields = clientsContent.profile.memberships.fields;
 
 export const membershipsFields = {
   sessionsCount: {
-    label: "Кол-во занятий",
+    label: fields.sessionsCount.label,
     type: "number",
-    placeholder: "Количество доступных занятий в абонементе",
+    placeholder: fields.sessionsCount.placeholder,
     required: true,
   },
   expiresAt: {
-    label: "Дата окончания",
+    label: fields.expiresAt.label,
     required: true,
     type: "date",
     inputMode: "text",
-    placeholder: "Дата истечения абонемента",
+    placeholder: fields.expiresAt.placeholder,
   },
   name: {
-    label: "Наименование абонемента",
+    label: fields.name.label,
     type: "text",
     inputMode: "text",
-    placeholder: "Наименование абонемента",
+    placeholder: fields.name.placeholder,
   },
 } satisfies FormFields;

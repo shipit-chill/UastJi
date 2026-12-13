@@ -1,7 +1,7 @@
 import HistoryList from "./components/HistoryList";
 import HistoryPagination from "./components/HistoryPagination";
 import HistoryTabs from "./components/HistoryTabs";
-import { getHistoryPageState, PAGE_SIZE } from "./utils/getHistoryPage";
+import { PAGE_SIZE, getHistoryPageState } from "./utils/getHistoryPage";
 
 export const DataClientHistory = ({
   result,
@@ -14,21 +14,30 @@ export const DataClientHistory = ({
   page: number;
   id: string;
 }) => {
-  const totalPages = Math.ceil((result?.data?.total ?? 1) / PAGE_SIZE);
+  const total = result?.data?.total ?? 0;
+  const totalPages = Math.ceil(total / PAGE_SIZE);
+
   return (
-    <div className="space-y-6">
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <HistoryTabs tab={tab} id={id} />
-        <HistoryList items={result?.data?.items} kind={tab} />
+    <div className="space-y-4">
+      <section className="u-card overflow-hidden">
+        <div className="u-panel-head border-b border-[var(--u-color-line-soft)]">
+          <HistoryTabs tab={tab} id={id} />
+        </div>
+
+        <div className="px-4 py-4 sm:px-5">
+          <HistoryList items={result?.data?.items} kind={tab} />
+        </div>
       </section>
 
-      <HistoryPagination
-        tab={tab}
-        page={page}
-        totalPages={totalPages}
-        total={result?.data?.total ?? 1}
-        id={id}
-      />
+      {total > 0 && (
+        <HistoryPagination
+          tab={tab}
+          page={page}
+          totalPages={totalPages}
+          total={total}
+          id={id}
+        />
+      )}
     </div>
   );
 };

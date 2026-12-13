@@ -1,0 +1,24 @@
+{
+  "marquee": [
+    {
+      "icon": "users",
+      "label": "Клиенты и контакты"
+    },
+    {
+      "icon": "ticket",
+      "label": "Остаток занятий"
+    },
+    {
+      "icon": "calendar-check",
+      "label": "История посещений"
+    },
+    {
+      "icon": "bell",
+      "label": "Напоминания о продлении"
+    },
+    {
+      "icon": "chart",
+      "label": "Простая аналитика"
+    }
+  ]
+}

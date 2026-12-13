@@ -1,5 +1,8 @@
-import { getCurrentUser } from "@/lib/getCurrentUser";
 import { Purchase, Session } from "@prisma/client";
+
+import { PAGE_SIZE } from "@/lib/constants";
+import { getCurrentUser } from "@/lib/getCurrentUser";
+
 import prisma from "~/lib/prisma";
 
 export interface getHistoryPageParams {
@@ -13,7 +16,7 @@ export interface getHistoryPageState {
   error: string | null;
 }
 
-export const PAGE_SIZE = 4;
+export { PAGE_SIZE };
 
 export const getHistoryPage = async ({
   clientId,

@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+coverage
+dist
+src/generated
+prisma/migrations
+package-lock.json
+*.md
+.env*
+!.env.example

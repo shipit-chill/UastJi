@@ -1,6 +1,10 @@
 "use server";
-import { getCurrentUser } from "@/lib/getCurrentUser";
+import { revalidatePath } from "next/cache";
+
 import z from "zod";
+
+import { getActionUser } from "@/lib/auth/requireUser";
+
 import prisma from "~/lib/prisma";
 
 interface State {
@@ -18,12 +22,12 @@ export const setEmailNotifications = async (
   subscribe: boolean,
 ): Promise<State> => {
   try {
-    const user = await getCurrentUser();
-    if (!user.success) {
+    const user = await getActionUser();
+    if (!user) {
       return {
         subscribe: false,
         success: false,
-        error: user.error,
+        error: "Вы не авторизованы.",
       };
     }
     const parsed = z.boolean().safeParse(subscribe);
@@ -35,10 +39,12 @@ export const setEmailNotifications = async (
       };
 
     const subscribeStatus = await prisma.user.update({
-      where: { id: user.data.id },
+      where: { id: user.id },
       data: { emailNotifications: subscribe },
       select: { emailNotifications: true },
     });
+
+    revalidatePath("/dashboard/notifications");
 
     return {
       ...initialState,

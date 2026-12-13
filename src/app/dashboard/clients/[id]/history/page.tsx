@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { parseHistoryQuery } from "./utils/parseHistoryQuery";
 import { notFound } from "next/navigation";
+
+import { Icon } from "@/app/components/ui/Icon";
+import { clients as clientsContent } from "@/content/clients";
+
 import { DataClientHistory } from "./DataClientHistory";
 import { getHistoryPage } from "./utils/getHistoryPage";
+import { parseHistoryQuery } from "./utils/parseHistoryQuery";
 
 export const metadata: Metadata = {
-  title: "История клиента",
+  title: clientsContent.meta.historyTitle,
 };
 
 interface IProps {
@@ -24,28 +28,23 @@ const ClientHistoryPage = async ({ params, searchParams }: IProps) => {
   if (!result.success || !id) notFound();
 
   return (
-    <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
-      <Link
-        href={`/dashboard/clients/${id}`}
-        className="inline-flex items-center gap-1.5 rounded-lg text-sm font-medium text-slate-500 transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
-      >
-        <span aria-hidden="true">←</span>
-        Профиль клиента
-      </Link>
-
-      <header className="mt-4 space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900">
-          История клиента
-        </h1>
-        <p className="text-slate-600">
-          Все покупки абонементов и посещения занятий клиента.
-        </p>
+    <>
+      <header className="u-page-head">
+        <div className="u-page-head__text">
+          <Link href={`/dashboard/clients/${id}`} className="u-back">
+            <Icon name="arrow-left" size={15} />
+            {clientsContent.history.back}
+          </Link>
+          <p className="u-eyebrow mt-1">{clientsContent.profile.kicker}</p>
+          <h1 className="u-page-title">{clientsContent.history.title}</h1>
+          <p className="u-lead">{clientsContent.history.lead}</p>
+        </div>
       </header>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <DataClientHistory result={result} tab={kind} page={page} id={id} />
       </div>
-    </div>
+    </>
   );
 };
 

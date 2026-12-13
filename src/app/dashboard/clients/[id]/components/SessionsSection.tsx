@@ -1,76 +1,70 @@
-import type { Session } from "@prisma/client";
-import { formattedDate } from "@/app/utils/date";
-import EmptyState from "./EmptyState";
-import WriteOffSession from "./WriteOffSession";
-import { TAKE_LIMIT } from "../utils/getData";
 import Link from "next/link";
+
+import type { Session } from "@prisma/client";
+
+import EmptyState from "@/app/components/EmptyState";
+import { Icon } from "@/app/components/ui/Icon";
+import { clients as clientsContent } from "@/content/clients";
+import { TAKE_LIMIT } from "@/lib/constants";
+import { formattedDate } from "@/lib/date";
+
+import WriteOffSession from "./WriteOffSession";
 
 type SessionsSectionProps = {
   sessionData: { session: Session[]; sessionCount: number };
   clientId: string | undefined;
 };
 
+const content = clientsContent.profile.sessions;
+
 export default function SessionsSection({
   clientId: id,
   sessionData,
 }: SessionsSectionProps) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <div className="border-b border-slate-100 pb-4">
-        <h2 className="text-lg font-semibold text-slate-900">Посещения</h2>
-        <p className="mt-1 text-sm text-slate-500">
-          Занятия, которые посетил клиент.
-        </p>
-        <div className="mt-4">
-          <WriteOffSession clientId={id} />
+    <section className="u-card overflow-hidden">
+      <div className="u-panel-head border-b border-[var(--u-color-line-soft)]">
+        <div>
+          <h2>{content.title}</h2>
+          <p>{content.subtitle}</p>
         </div>
       </div>
 
+      <div className="px-4 pt-4 sm:px-5">
+        <WriteOffSession clientId={id} />
+      </div>
+
       {sessionData.session.length === 0 ? (
-        <EmptyState
-          title="Посещений пока нет"
-          description="Здесь появится история занятий клиента."
-        />
+        <div className="px-4 pb-5 sm:px-5">
+          <EmptyState
+            title={content.emptyTitle}
+            description={content.emptyDescription}
+          />
+        </div>
       ) : (
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-4 space-y-2.5 px-4 pb-4 sm:px-5">
           {sessionData.session.map((item, i) => {
             const sessionCreated = formattedDate(item.createdAt);
 
             return (
               <li
                 key={item.id}
-                className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/60 p-4"
+                className="flex items-start gap-3 rounded-[var(--u-radius-md)] border border-[var(--u-color-line-soft)] bg-[var(--u-color-raised)] p-3.5"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-600"
-                >
-                  <svg
-                    className="h-4 w-4"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <rect x="3" y="4" width="18" height="18" rx="2" />
-                    <path d="M16 2v4" />
-                    <path d="M8 2v4" />
-                    <path d="M3 10h18" />
-                  </svg>
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[var(--u-radius-sm)] bg-[var(--u-color-brand-soft)] text-[var(--u-color-brand)]">
+                  <Icon name="calendar-check" size={16} />
                 </span>
 
                 <div className="min-w-0">
-                  <p className="font-medium text-slate-900">
-                    Занятие{" "}
-                    <span className="mt-1 text-xs text-slate-400">
+                  <p className="text-[0.82rem] font-medium text-[var(--u-color-ink)]">
+                    {content.item}{" "}
+                    <span className="text-[0.7rem] font-normal text-[var(--u-color-faint)]">
                       #{i + 1}
                     </span>
                   </p>
 
-                  <p className="mt-1 text-xs text-slate-400">
-                    Запись создана: {sessionCreated}
+                  <p className="mt-0.5 text-[0.72rem] text-[var(--u-color-faint)]">
+                    {content.created}: {sessionCreated}
                   </p>
                 </div>
               </li>
@@ -80,19 +74,19 @@ export default function SessionsSection({
       )}
 
       {sessionData.sessionCount > TAKE_LIMIT && (
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
-          <p className="text-sm text-slate-500">
-            Ещё посещений:{" "}
-            <span className="font-medium text-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--u-color-line-soft)] px-4 py-3.5 sm:px-5">
+          <p className="text-[0.78rem] text-[var(--u-color-subtle)]">
+            {content.more}:{" "}
+            <span className="font-medium text-[var(--u-color-ink)]">
               {sessionData.sessionCount - TAKE_LIMIT}
             </span>
           </p>
           <Link
-            href={`/dashboard/clients/${id}/history`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40"
+            href={`/dashboard/clients/${id}/history?tab=sessions`}
+            className="u-btn u-btn--secondary u-btn--sm"
           >
-            Показать всю историю
-            <span aria-hidden="true">→</span>
+            {content.all}
+            <Icon name="arrow-right" size={14} />
           </Link>
         </div>
       )}
