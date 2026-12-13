@@ -1,5 +1,9 @@
 # UastJi
 
+
+## The open-source
+
+
 **UastJi** is a lightweight CRM (Customer Relationship Management) system designed specifically for coaches, personal trainers, and fitness studios. It helps you manage your clients, track memberships, handle class bookings, and automate email reminders — all in one place.
 
 ![Main screen UastJi](./.github/assets/main_screen.png)
