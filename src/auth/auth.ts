@@ -20,35 +20,35 @@ import prisma from "~/lib/prisma";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: [
-    Credentials({
-      credentials: {
-        email: { label: "Email", type: "email" },
-        password: { label: "Password", type: "password" },
-      },
-      authorize: async (credentials) => {
-        const parsed = signInSchema.safeParse(credentials);
-        if (!parsed.success) {
-          return null;
-        }
+    // Credentials({
+    //   credentials: {
+    //     email: { label: "Email", type: "email" },
+    //     password: { label: "Password", type: "password" },
+    //   },
+    //   authorize: async (credentials) => {
+    //     const parsed = signInSchema.safeParse(credentials);
+    //     if (!parsed.success) {
+    //       return null;
+    //     }
 
-        const { email, password } = parsed.data;
-        const user = await getUserFromDb(email);
-        const hash =
-          user?.password ??
-          "$2b$10$AQZUq3LcV.R3ziCW2c9A0uDKJIkzR7ZHXck2vknsWbcpN3jiw39pC";
-        const isValid = await bcrypt.compare(password, hash);
+    //     const { email, password } = parsed.data;
+    //     const user = await getUserFromDb(email);
+    //     const hash =
+    //       user?.password ??
+    //       "$2b$10$AQZUq3LcV.R3ziCW2c9A0uDKJIkzR7ZHXck2vknsWbcpN3jiw39pC";
+    //     const isValid = await bcrypt.compare(password, hash);
 
-        if (!user || !user.password || !isValid) return null;
+    //     if (!user || !user.password || !isValid) return null;
 
-        return {
-          name: user.name,
-          id: user.id,
-          email: user.email,
-          createdAt: user.createdAt,
-          updatedAt: user.updatedAt,
-        };
-      },
-    }),
+    //     return {
+    //       name: user.name,
+    //       id: user.id,
+    //       email: user.email,
+    //       createdAt: user.createdAt,
+    //       updatedAt: user.updatedAt,
+    //     };
+    //   },
+    // }),
     Github,
     Google,
   ],

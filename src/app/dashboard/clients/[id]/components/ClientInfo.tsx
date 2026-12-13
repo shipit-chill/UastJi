@@ -30,7 +30,7 @@ export default function ClientInfo({ client, createdDate }: ClientInfoProps) {
           <div className="min-w-0">
             <p className="u-eyebrow">{clientsContent.profile.kicker}</p>
             <h2 className="mt-1 truncate font-[family-name:var(--u-font-display)] text-2xl font-bold tracking-tight text-[var(--u-color-ink)]">
-              {name}
+              {name.toUpperCase()}
             </h2>
             <p className="mt-1 flex items-center gap-1.5 text-[0.82rem] text-[var(--u-color-subtle)]">
               <Icon name="phone" size={14} />

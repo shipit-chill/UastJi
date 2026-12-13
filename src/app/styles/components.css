@@ -589,6 +589,7 @@ body {
   display: flex;
   align-items: center;
   margin-left: auto;
+  justify-content: end;
 }
 
 .site-menu__toggle {

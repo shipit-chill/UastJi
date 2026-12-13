@@ -15,10 +15,7 @@ export default async function SessionLinks() {
   if (!user.success) {
     return (
       <>
-        <Link href="/login" className="u-btn u-btn--ghost u-btn--sm">
-          {common.nav.login}
-        </Link>
-        <Link href="/registration" className="u-btn u-btn--primary u-btn--sm">
+        <Link href="/login" className="u-btn u-btn--primary u-btn--sm">
           {common.actions.start}
         </Link>
       </>

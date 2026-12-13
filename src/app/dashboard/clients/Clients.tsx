@@ -84,10 +84,10 @@ const Clients = async ({
 
                 <div className="min-w-0">
                   <p className="truncate text-[0.86rem] font-semibold text-[var(--u-color-ink)] group-hover:text-[var(--u-color-brand-strong)]">
-                    {item.name}
+                    {item.name.toUpperCase()}
                   </p>
                   <p className="truncate text-[0.74rem] text-[var(--u-color-subtle)]">
-                    {item.phone || clientsContent.list.all.emptyDescription}
+                    {item.phone || clientsContent.list.all.emptyPhone}
                   </p>
                 </div>
               </div>

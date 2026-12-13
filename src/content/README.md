@@ -1,24 +1,24 @@
-# Контент и тексты UastJi
+# UastJi Content and Texts
 
-В этой папке лежат **все пользовательские тексты интерфейса** в виде JSON-конфигов.
-Компоненты не должны содержать захардкоженные подписи, заголовки, подсказки и
-тексты ошибок — они берут их отсюда.
+This folder contains **all user-facing interface texts** as JSON configuration files.
+Components must not contain hardcoded labels, headings, placeholders, or error
+messages — they pull them from here.
 
-Такое разделение позволяет:
+This separation allows you to:
 
-- менять тексты без правок компонентов;
-- держать единый словарь терминов (клиент, абонемент, посещение);
-- переиспользовать общие строки (кнопки, статусы, ошибки);
-- позже добавить вторую локаль, заменив только JSON-файлы.
+- Change texts without modifying components.
+- Maintain a unified dictionary of terms (client, membership, visit).
+- Reuse common strings (buttons, statuses, errors).
+- Add a second locale later by simply replacing the JSON files.
 
 ---
 
-## Структура
+## Structure
 
 ```
 src/content/
 ├── README.md
-├── common/           # общие строки для всего приложения
+├── common/           # Common strings used across the app
 │   ├── actions.json
 │   ├── brand.json
 │   ├── errors.json
@@ -26,7 +26,7 @@ src/content/
 │   ├── navigation.json
 │   ├── statuses.json
 │   └── index.ts
-├── landing/          # публичный лендинг
+├── landing/          # Public landing page
 │   ├── cta.json
 │   ├── features.json
 │   ├── footer.json
@@ -38,47 +38,39 @@ src/content/
 │   ├── stats.json
 │   ├── steps.json
 │   └── index.ts
-├── auth/             # вход и регистрация
+├── auth/             # Sign-in and registration
 │   ├── aside.json
 │   ├── login.json
 │   ├── registration.json
 │   └── index.ts
-├── dashboard/        # кабинет и его оболочка
+├── dashboard/        # Dashboard and its shell
 │   ├── dashboard.json
 │   ├── profile.json
 │   ├── quick.json
 │   ├── shell.json
 │   └── index.ts
-├── clients/          # клиенты, профиль, история, 404
+├── clients/          # Clients, profile, history, 404
 │   ├── history.json
 │   ├── list.json
 │   ├── meta.json
 │   ├── notFound.json
 │   ├── profile.json
 │   └── index.ts
-└── notifications/    # уведомления и подписка
+└── notifications/    # Notifications and subscription
     ├── meta.json
     ├── notifications.json
     ├── subscribe.json
     └── index.ts
 ```
 
-Каждая папка — отдельный домен. Внутри неё JSON-файлы по смыслу, а `index.ts`
-собирает их в один объект, чтобы в коде было удобно импортировать:
 
-```tsx
-import { landing } from "@/content/landing";
-
-landing.hero.titleLead;
-landing.features.items;
-```
 
 ---
 
-## Как устроены `index.ts`
+## How `index.ts` Files Work
 
-`index.ts` — это не отдельный источник текстов, а **сборщик**. Он импортирует
-JSON-файлы и объединяет их в один объект, сохраняя прежнюю форму данных:
+`index.ts` is not a separate source of truth, but a **barrel file**. It imports
+JSON files and merges them into a single object, preserving the data shape:
 
 ```ts
 // src/content/common/index.ts
@@ -91,11 +83,11 @@ export const common = {
 };
 ```
 
-Поэтому в компонентах по-прежнему можно писать `common.brand.name` или
-`common.nav.login`. Сами тексты лежат только в JSON.
+This allows components to keep using dot notation like `common.brand.name` or
+`common.nav.login`. The actual texts remain in the JSON files.
 
-> Важно: у каждого JSON-файла есть один или несколько **верхнеуровневых ключей**
-> (например `{ "hero": { ... } }`). Именно они и склеиваются в `index.ts`.
+> **Note:** Each JSON file has one or more **top-level keys** (e.g., `{ "hero": { ... } }`).
+> These are the keys that get merged in `index.ts`.
 
 ---
 
@@ -103,148 +95,147 @@ export const common = {
 
 ### `common/`
 
-Общие строки, которые используются на нескольких страницах.
+Common strings used across multiple pages.
 
-| Файл                 | Ключ                         | Что внутри                                                                 |
-| -------------------- | ---------------------------- | -------------------------------------------------------------------------- |
-| `brand.json`         | `brand`                      | Название, слоган и описание продукта для метаданных.                        |
-| `navigation.json`    | `nav`                        | Подписи навигации: главная, дашборд, клиенты, уведомления, вход, выход.      |
-| `actions.json`       | `actions`                    | Тексты кнопок и действий: «Войти», «Сбросить», «Списать занятие» и т. п.     |
-| `statuses.json`      | `status`, `membershipStatus`, `unknown` | Статусы отправки, статусы абонементов и заглушки «неизвестно».   |
-| `errors.json`        | `notificationsToast`, `errors` | Заголовок и регион тоста с ошибкой, тексты ошибок по умолчанию.            |
-| `footer.json`        | `footer`                     | Копирайт и подпись в подвале.                                              |
+| File | Key | Description |
+| :--- | :--- | :--- |
+| `brand.json` | `brand` | Product name, tagline, and description for metadata. |
+| `navigation.json` | `nav` | Navigation labels: Home, Dashboard, Clients, Notifications, Sign In, Sign Out. |
+| `actions.json` | `actions` | Button and action texts: "Sign In", "Reset", "Write off session", etc. |
+| `statuses.json` | `status`, `membershipStatus`, `unknown` | Sending statuses, membership statuses, and "unknown" placeholders. |
+| `errors.json` | `notificationsToast`, `errors` | Error toast header/region and default error messages. |
+| `footer.json` | `footer` | Copyright and footer signature. |
 
 ```tsx
 import { common } from "@/content/common";
 
-common.actions.start; // «Начать бесплатно»
-common.membershipStatus.active; // «Активен»
-common.errors.default; // текст ошибки по умолчанию
+common.actions.start; // "Start for free"
+common.membershipStatus.active; // "Active"
+common.errors.default; // default error message
 ```
 
 ### `landing/`
 
-Публичная страница `/`. Разбита по секциям, чтобы правки были точечными.
+The public landing page `/`. Split by sections for targeted edits.
 
-| Файл              | Ключ      | Секция страницы                                         |
-| ----------------- | --------- | ------------------------------------------------------- |
-| `meta.json`       | `meta`    | `title` и `description` для `<Metadata>`.               |
-| `navigation.json` | `nav`     | Пункты верхнего меню.                                   |
-| `hero.json`       | `hero`    | Первый экран: заголовок, описание, кнопки, преимущества.|
-| `preview.json`    | `preview` | Демо-карточка продукта в герое (клиенты, статистика).    |
-| `marquee.json`    | `marquee` | Строка возможностей под героем.                         |
-| `features.json`   | `features`| Блок «Возможности» и карточки.                          |
-| `stats.json`      | `stats`   | Тёмный блок со статистикой и графиком.                  |
-| `steps.json`      | `steps`   | Блок «Как начать» из трёх шагов.                        |
-| `cta.json`        | `cta`     | Финальный призыв к регистрации.                         |
-| `footer.json`     | `footer`  | Описание и колонки ссылок в подвале лендинга.           |
+| File | Key | Page Section |
+| :--- | :--- | :--- |
+| `meta.json` | `meta` | `title` and `description` for `<Metadata>`. |
+| `navigation.json` | `nav` | Top menu items. |
+| `hero.json` | `hero` | First screen: headline, description, buttons, benefits. |
+| `preview.json` | `preview` | Product demo card in hero (clients, stats). |
+| `marquee.json` | `marquee` | Feature row below hero. |
+| `features.json` | `features` | "Features" block and cards. |
+| `stats.json` | `stats` | Dark block with statistics and chart. |
+| `steps.json` | `steps` | "How to start" block (3 steps). |
+| `cta.json` | `cta` | Final call to action for registration. |
+| `footer.json` | `footer` | Description and link columns in the landing footer. |
 
 ```tsx
 import { landing } from "@/content/landing";
 
-landing.hero.titleAccent; // «в одном месте»
-landing.cta.secondary; // «Войти»
+landing.hero.titleAccent; // "in one place"
+landing.cta.secondary; // "Sign In"
 ```
 
 ### `auth/`
 
-Страницы `/login` и `/registration` и общая боковая панель.
+The `/login` and `/registration` pages and the shared sidebar.
 
-| Файл                | Ключ           | Что внутри                                                     |
-| ------------------- | -------------- | -------------------------------------------------------------- |
-| `login.json`        | `login`        | Заголовок, описание, OAuth-провайдеры, ссылка на регистрацию.    |
-| `registration.json` | `registration` | Тексты формы регистрации и подписи полей (`fields`).            |
-| `aside.json`        | `aside`        | Цитата, автор, преимущества и мини-статистика на боковой панели. |
+| File | Key | Description |
+| :--- | :--- | :--- |
+| `login.json` | `login` | Page title, description, OAuth providers, link to registration. |
+| `registration.json` | `registration` | Registration form texts and field labels (`fields`). |
+| `aside.json` | `aside` | Quote, author, benefits, and mini-stats on the sidebar. |
 
 ```tsx
 import { auth } from "@/content/auth";
 
-auth.login.providers.github; // «Продолжить через GitHub»
-auth.registration.fields.email.label; // «Email»
+auth.login.providers.github; // "Continue with GitHub"
+auth.registration.fields.email.label; // "Email"
 ```
 
 ### `dashboard/`
 
-Кабинет `/dashboard` и оболочка с сайдбаром.
+The `/dashboard` page and its shell.
 
-| Файл             | Ключ                   | Что внутри                                                    |
-| ---------------- | ---------------------- | ------------------------------------------------------------- |
-| `dashboard.json` | `meta`, `kicker`, `title`, `lead` | Заголовок страницы дашборда.                       |
-| `profile.json`   | `profile`              | Подписи карточки профиля (имя, email, дата регистрации).       |
-| `quick.json`     | `quick`                | Блок «Быстрые действия» и его ссылки.                          |
-| `shell.json`     | `sidebar`, `topbar`    | Меню сайдбара, подписи поиска, кнопка меню, роль пользователя. |
+| File | Key | Description |
+| :--- | :--- | :--- |
+| `dashboard.json` | `meta`, `kicker`, `title`, `lead` | Dashboard page title and lead text. |
+| `profile.json` | `profile` | Profile card labels (name, email, registration date). |
+| `quick.json` | `quick` | "Quick Actions" block and its links. |
+| `shell.json` | `sidebar`, `topbar` | Sidebar menu, search placeholders, menu button, user role. |
 
 ```tsx
 import { dashboard as dashboardContent } from "@/content/dashboard";
 
-dashboardContent.quick.clients; // «Клиенты»
+dashboardContent.quick.clients; // "Clients"
 dashboardContent.topbar.searchPlaceholder;
 ```
 
 ### `clients/`
 
-Список клиентов, профиль клиента, история и экран 404.
+Client list, client profile, history, and 404 page.
 
-| Файл            | Ключ       | Что внутри                                                          |
-| --------------- | ---------- | ------------------------------------------------------------------- |
-| `meta.json`     | `meta`     | `title` для списка, профиля и истории.                              |
-| `list.json`     | `list`     | Список: форма создания, поиск, пагинация, пустые состояния.          |
-| `profile.json`  | `profile`  | Профиль: абонементы, посещения, покупки, поля и подтверждения.       |
-| `history.json`  | `history`  | История: вкладки, пустые состояния, пагинация.                       |
-| `notFound.json` | `notFound` | Экран «Клиент не найден» и кнопки возврата.                          |
+| File | Key | Description |
+| :--- | :--- | :--- |
+| `meta.json` | `meta` | `title` for list, profile, and history pages. |
+| `list.json` | `list` | List view: create form, search, pagination, empty states. |
+| `profile.json` | `profile` | Profile: memberships, visits, purchases, fields, and confirmations. |
+| `history.json` | `history` | History: tabs, empty states, pagination. |
+| `notFound.json` | `notFound` | "Client not found" screen and return buttons. |
 
 ```tsx
 import { clients as clientsContent } from "@/content/clients";
 
-clientsContent.list.create.submit; // «Записать»
-clientsContent.profile.sessions.writeOff; // «Списать занятие (x1)»
+clientsContent.list.create.submit; // "Create"
+clientsContent.profile.sessions.writeOff; // "Write off session (x1)"
 ```
 
 ### `notifications/`
 
-Страница `/dashboard/notifications`.
+The `/dashboard/notifications` page.
 
-| Файл                 | Ключ                | Что внутри                                                   |
-| -------------------- | ------------------- | ------------------------------------------------------------ |
-| `meta.json`          | `meta`              | `title` и `description` страницы.                            |
-| `notifications.json` | `kicker`, `title`, `lead`, `historyTitle`, `emptyTitle`, `errorTitle`, `created`, `sent`, `recipient`, `membershipRemaining`, `membershipDeleted` | Заголовки, статусы и подписи истории. |
-| `subscribe.json`     | `subscribe`         | Блок email-подписки: состояния, кнопки, «как это работает».   |
+| File | Key | Description |
+| :--- | :--- | :--- |
+| `meta.json` | `meta` | Page `title` and `description`. |
+| `notifications.json` | `kicker`, `title`, `lead`, `historyTitle`, `emptyTitle`, `errorTitle`, `created`, `sent`, `recipient`, `membershipRemaining`, `membershipDeleted` | Headings, statuses, and history labels. |
+| `subscribe.json` | `subscribe` | Email subscription block: states, buttons, "how it works". |
 
 ```tsx
 import { notifications as notificationsContent } from "@/content/notifications";
 
 notificationsContent.subscribe.unsubscribe;
-notificationsContent.recipient; // «Получатель»
+notificationsContent.recipient; // "Recipient"
 ```
 
 ---
+## Rules
 
-## Правила
-
-1. **Не хардкодьте тексты в компонентах.** Любая видимая пользователю строка
-   должна лежать в `src/content`.
-2. **Общее — в `common`.** Если строка встречается на двух и более страницах,
-   выносите её в `common`, а не дублируйте.
-3. **Один домен — одна папка.** Новый раздел приложения получает собственную
-   папку и `index.ts`.
-4. **Ключи не переименовывайте без необходимости.** На них завязаны компоненты.
-   При переименовании обновите и `index.ts`, и место использования.
-5. **JSON должен быть валидным.** После правок запустите `npm run typecheck` —
-   TypeScript проверит форму импортируемых данных.
-6. **Тексты без разметки.** В JSON не должно быть JSX/HTML. Если нужна
-   подсветка части фразы, храните части отдельными ключами (пример:
+1. **Don't hardcode texts in components.** Any user-visible string
+   must live in `src/content`.
+2. **Shared — in `common`.** If a string appears on two or more pages,
+   put it in `common` rather than duplicating it.
+3. **One domain — one folder.** A new section of the app gets its own
+   folder and `index.ts`.
+4. **Don't rename keys without necessity.** Components depend on them.
+   When renaming, update both `index.ts` and the place of use.
+5. **JSON must be valid.** After edits, run `npm run typecheck` —
+   TypeScript will check the shape of the imported data.
+6. **Texts without markup.** JSON must not contain JSX/HTML. If you need
+   to highlight part of a phrase, store the parts as separate keys (example:
    `hero.titleLead` + `hero.titleAccent`).
-7. **Склонения и форматирование — в коде.** Даты, числа и окончания
-   форматируются в компонентах/утилитах, а не в конфиге.
+7. **Declensions and formatting — in code.** Dates, numbers, and endings
+   are formatted in components/utilities, not in the config.
 
 ---
 
-## Как добавить новую страницу
+## How to add a new page
 
-1. Создайте папку `src/content/<page>/`.
-2. Разложите тексты по смыслу: `meta.json`, `hero.json`, `faq.json` и т. д.
-   В каждом файле — один или несколько верхнеуровневых ключей.
-3. Создайте `src/content/<page>/index.ts`:
+1. Create a folder `src/content/<page>/`.
+2. Lay out the texts by meaning: `meta.json`, `hero.json`, `faq.json`, etc.
+   Each file contains one or more top-level keys.
+3. Create `src/content/<page>/index.ts`:
 
    ```ts
    import meta from "./meta.json";
@@ -256,26 +247,12 @@ notificationsContent.recipient; // «Получатель»
    };
    ```
 
-4. Импортируйте в компоненте:
+4. Import it in the component:
 
    ```tsx
    import { page } from "@/content/page";
    ```
 
-5. Запустите `npm run typecheck` и `npm run lint`.
+5. Run `npm run typecheck` and `npm run lint`.
 
 ---
-
-## Частые вопросы
-
-**Почему JSON, а не `.ts`?**
-JSON нельзя случайно «оживить» логикой, он легко читается не-разработчиками и
-удобен для будущего перевода. Сборка и типы обеспечиваются `index.ts`.
-
-**Можно ли импортировать JSON напрямую?**
-Технически да. Но используйте `index.ts`-баррели: так форма данных остаётся
-стабильной, а импорты — короткими.
-
-**Где тексты ошибок серверных actions?**
-В `common/errors.json` и в схемах/actions, где ошибка относится к конкретному
-действию. Общие сообщения держите в `common`.

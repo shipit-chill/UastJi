@@ -256,17 +256,14 @@ export default function Home() {
               <p className="landing-cta__text">{landing.cta.description}</p>
             </div>
             <div className="landing-cta__actions">
-              <Link
-                href="/registration"
-                className="u-btn u-btn--lg u-btn--on-brand"
-              >
+              <Link href="/login" className="u-btn u-btn--lg u-btn--on-brand">
                 {landing.cta.primary}
                 <Icon name="arrow-right" size={16} />
               </Link>
-              <p className="landing-cta__hint">
+              {/* <p className="landing-cta__hint">
                 {landing.cta.secondaryPrefix}{" "}
                 <Link href="/login">{landing.cta.secondary}</Link>
-              </p>
+              </p> */}
             </div>
           </div>
         </div>

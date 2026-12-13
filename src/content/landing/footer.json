@@ -5,6 +5,7 @@
       {
         "title": "Продукт",
         "links": [
+          { "label": "О проекте", "href": "/" },
           { "label": "Возможности", "href": "/#features" },
           { "label": "Как начать", "href": "/#steps" },
           { "label": "Демо", "href": "/#clients" }
@@ -19,11 +20,12 @@
         ]
       },
       {
-        "title": "Компания",
+        "title": "Контакты",
         "links": [
-          { "label": "О проекте", "href": "/" },
-          { "label": "Контакты", "href": "/" },
-          { "label": "Политика", "href": "/" }
+          {
+            "label": "Cсылка на профиль Github",
+            "href": "https://github.com/shipit-chill"
+          }
         ]
       }
     ]

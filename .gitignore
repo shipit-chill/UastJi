@@ -60,3 +60,10 @@ dist/
 /src/generated/prisma
 
 /design
+
+opencode.json
+.opencode/
+*.pem
+*.cer
+*gigachat*
+*gpt2giga*
